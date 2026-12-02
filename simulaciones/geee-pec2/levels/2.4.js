@@ -4,7 +4,7 @@ import { h, fmt, clamp, raiz, caja, lectura, deslizador, opciones, curvaIV, reco
 const NOMBRE = { bat: 'batería', cor: 'carga de corriente', res: 'resistencia' };
 const MODO = { corriente: 'Modo corriente: el panel actúa como fuente de corriente', tension: 'Modo tensión: el panel actúa como fuente de tensión', sin_suministro: 'Sin suministro: la carga excede lo que da el panel' };
 
-export default {
+const nivel = {
   id: '2.4',
   montar(cont, ctx) {
     const { panel: P } = ctx.motor;
@@ -82,3 +82,7 @@ export default {
     return { destruir() { ac.abort(); plot.destruir(); raizEl.remove(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

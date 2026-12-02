@@ -5,7 +5,7 @@ const ORDENES = [1, 3, 5, 7, 9, 11];
 const OBJETIVOS = [0.30, 0.26, 0.23, 0.21]; // error eficaz máximo, en fracción de A
 const F = 50, N = 240;
 
-export default {
+const nivel = {
   id: '3.1',
   montar(cont, ctx) {
     const k = kit(ctx);
@@ -107,3 +107,7 @@ export default {
     return { destruir() { k.destruir(); espectro.destruir(); onda.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

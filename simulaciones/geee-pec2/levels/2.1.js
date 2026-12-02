@@ -2,7 +2,7 @@
 import { h, fmt, clamp, raiz, caja, lectura, deslizador, curvaIV, curvaPV, recortar, redondear, err, aDist } from './b2-comun.js';
 import { panelDeSemilla } from './b2-comun.js';
 
-export default {
+const nivel = {
   id: '2.1',
   montar(cont, ctx) {
     const { panel: P } = ctx.motor;
@@ -87,3 +87,7 @@ export default {
     return { destruir() { ac.abort(); plotIV.destruir(); plotPV.destruir(); raizEl.remove(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

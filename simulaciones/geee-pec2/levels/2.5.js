@@ -1,7 +1,7 @@
 // Nivel 2.5 El convertidor de corriente: hipérbola v·i = Pin y las dos raíces de cada cuadrática.
 import { h, fmt, raiz, caja, lectura, deslizador, curvaIV, recortar, aspa, redondear, err, aDist, panelDeSemilla } from './b2-comun.js';
 
-export default {
+const nivel = {
   id: '2.5',
   montar(cont, ctx) {
     const { panel: P } = ctx.motor;
@@ -75,3 +75,7 @@ export default {
     return { destruir() { ac.abort(); plot.destruir(); raizEl.remove(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

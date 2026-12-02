@@ -1,7 +1,7 @@
 // Nivel 2.3 Equivalentes Norton y Thevenin: elegir tramo, colocar la fuente y la resistencia.
 import { h, fmt, clamp, raiz, caja, lectura, deslizador, opciones, curvaIV, recortar, redondear, err, aDist, panelDeSemilla } from './b2-comun.js';
 
-export default {
+const nivel = {
   id: '2.3',
   montar(cont, ctx) {
     const { panel: P } = ctx.motor;
@@ -76,3 +76,7 @@ export default {
     return { destruir() { ac.abort(); plot.destruir(); raizEl.remove(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

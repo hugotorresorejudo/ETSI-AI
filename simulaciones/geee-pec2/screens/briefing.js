@@ -50,7 +50,7 @@ export function montar(cont, ctx) {
       acciones)));
 
   const seguro = (p) => Promise.resolve(p).catch(() => null); // un fallo no bloquea: el host lo avisará
-  const tareas = [seguro(import('../level-host.js')), seguro(cargarEjercicios(m.bloque))];
+  const tareas = [seguro(import('../mision-host.js')), seguro(cargarEjercicios(m.bloque))];
   if (m.lab && LAB[m.lab]) tareas.push(seguro(import(LAB[m.lab])));
   let vivo = true, hechas = 0;
   const pintar = (f) => { const p = Math.round(f * 100); relleno.style.width = p + '%'; barra.setAttribute('aria-valuenow', p); };

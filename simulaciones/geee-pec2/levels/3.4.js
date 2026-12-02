@@ -3,7 +3,7 @@ import { kit } from './b3-comun.js';
 
 const F_RED = 50, VRED = 230, N = 360;
 
-export default {
+const nivel = {
   id: '3.4',
   montar(cont, ctx) {
     const k = kit(ctx);
@@ -85,3 +85,7 @@ export default {
     return { destruir() { k.destruir(); fasor.destruir(); esp.destruir(); onda.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

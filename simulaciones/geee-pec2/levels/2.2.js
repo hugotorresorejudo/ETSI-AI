@@ -3,7 +3,7 @@ import { h, fmt, clamp, raiz, caja, lectura, curvaIV, redondear, panelDeSemilla 
 
 const NS_MAX = 5, NP_MAX = 4;
 
-export default {
+const nivel = {
   id: '2.2',
   montar(cont, ctx) {
     const { panel: P } = ctx.motor;
@@ -47,3 +47,7 @@ export default {
     return { destruir() { plot.destruir(); grid.destruir(); raizEl.remove(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

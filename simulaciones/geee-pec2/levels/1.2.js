@@ -3,7 +3,7 @@ import { estilos, crearRng, distRel, lecturas, deslizador, avisar, h, fmt, clamp
 
 const CMAX = 25, TMAXH = 100;
 
-export default {
+const nivel = {
   id: '1.2',
   montar(cont, ctx) {
     estilos();
@@ -101,3 +101,7 @@ export default {
     return { destruir() { ac.abort(); plot.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

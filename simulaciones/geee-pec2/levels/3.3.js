@@ -8,7 +8,7 @@ const FORMAS = [
   { valor: 'alfa', etiqueta: 'Cuadrada con ángulo α' },
 ];
 
-export default {
+const nivel = {
   id: '3.3',
   montar(cont, ctx) {
     const k = kit(ctx);
@@ -89,3 +89,7 @@ export default {
     return { destruir() { k.destruir(); onda.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

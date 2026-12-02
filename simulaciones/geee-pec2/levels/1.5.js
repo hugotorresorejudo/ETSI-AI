@@ -4,7 +4,7 @@ import { estilos, crearRng, lecturas, avisar, h, fmt } from './b1-comun.js';
 const NS_MAX = 8, NP_MAX = 12;
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
-export default {
+const nivel = {
   id: '1.5',
   montar(cont, ctx) {
     estilos();
@@ -77,3 +77,7 @@ export default {
     return { destruir() { grid.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

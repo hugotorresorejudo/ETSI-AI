@@ -1,7 +1,7 @@
 // Nivel 1.4: descarga del supercondensador y energía útil entre Vmax y Vmin.
 import { estilos, crearRng, distRel, lecturas, deslizador, avisar, h, fmt, clamp } from './b1-comun.js';
 
-export default {
+const nivel = {
   id: '1.4',
   montar(cont, ctx) {
     estilos();
@@ -82,3 +82,7 @@ export default {
     return { destruir() { ac.abort(); plot.destruir(); cont.replaceChildren(); } };
   },
 };
+
+export default nivel;
+// Laboratorio: se explora sin objetivo ni medidor (el anfitrión pasa ganchos vacíos).
+export const montarLab = (cont, ctx) => nivel.montar(cont, ctx);

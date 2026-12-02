@@ -5,16 +5,14 @@ import { h, enfocarTitulo, parsearHash, redireccion } from './screens/comun.js';
 
 export { parsearHash };
 
-// Hasta que existan las pantallas de laboratorio, reto y corrección, esas fases de #/mision/<id> usan el host v1 (level-host).
 const esBriefing = (q) => (q.get('fase') || 'briefing') === 'briefing';
 const RUTAS = {
   titulo: { mod: './screens/titulo.js', neg: true },
   mapa: { mod: './screens/mapa.js' },
   diario: { mod: './screens/diario.js' },
-  mision: { mod: (q) => (esBriefing(q) ? './screens/briefing.js' : './level-host.js'), neg: esBriefing },
+  mision: { mod: (q) => (esBriefing(q) ? './screens/briefing.js' : './mision-host.js'), neg: esBriefing },
   resultados: { mod: './screens/resultados.js', neg: true },
   ajustes: { mod: './screens/ajustes.js' },
-  nivel: { mod: './level-host.js', pendiente: true },
   ejercicio: { mod: './exam-view.js', pendiente: true },
   simulacro: { mod: './screens/simulacro.js', pendiente: true },
 };
