@@ -137,7 +137,8 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
       const mod = await import(`./levels/${ARCHIVO_LAB[id] || id}.js`);
       if (!vivo) return;
       // Sin objetivo ni medidor: el laboratorio solo se explora.
-      lab = await mod.montarLab(zonaLab, { seed, motor, ui, textos: datosNivel(niveles, id) || {}, onObjetivo() {}, onCompletar() {}, setParams() {} });
+      const inst = await mod.montarLab(zonaLab, { seed, motor, ui, textos: datosNivel(niveles, id) || {}, onObjetivo() {}, onCompletar() {}, setParams() {} });
+      if (vivo) lab = inst; else inst?.destruir?.();
     }).catch((err) => { console.warn('[geee-pec2] laboratorio no disponible:', err && err.message); zonaLab.replaceChildren(h('p', { class: 'nota' }, d.laboratorio?.que || '')); });
   }
 
@@ -218,6 +219,8 @@ export function montar(cont, ctx) {
   let s = ctx.query.get('s');
   if (!s) { s = nuevaSemilla(); history.replaceState(null, '', `#/mision/${ctx.arg}?fase=${ctx.query.get('fase') || 'reto'}&s=${s}`); }
   const f = ctx.query.get('fase');
+  // Sin respuestas en memoria no hay corrección que mostrar: la URL pasa a fase=reto.
+  if (f === 'correccion') history.replaceState(null, '', `#/mision/${ctx.arg}?fase=reto&s=${s}&modo=${ctx.query.get('modo') || 'campana'}`);
   return montarMision(cont, { id: ctx.arg, fase: f === 'lab' ? 'lab' : 'reto', semilla: s, modo: ctx.query.get('modo') || 'campana', textos: ctx.textos, niveles: ctx.niveles, ir: ctx.ir });
 }
 

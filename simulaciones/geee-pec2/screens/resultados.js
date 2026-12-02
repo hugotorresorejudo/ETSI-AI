@@ -4,7 +4,7 @@ import { nuevaSemilla } from '../engine/rng.js';
 import { cargar } from '../state.js';
 import { fmt } from '../engine/num.js';
 
-// Forma de ultimoResultado (la escriben level-host, exam-view y simulacro con guardarResultado):
+// Forma de ultimoResultado (la escriben mision-host, exam-view y simulacro con guardarResultado):
 // { tipo: 'nivel'|'ejercicio'|'simulacro', id?, bloque?, variante?, modo?, estrellas?, nota?, puntos?,
 //   pasos?: { [pasoId]: 'ok'|'fallo'|'vacio' | { estado } }, errores?: string[] }
 export function montar(cont, ctx) {
@@ -26,10 +26,10 @@ export function montar(cont, ctx) {
   const modo = r.modo || 'bloques';
   const acciones = h('div', { class: 'acciones' });
   if (r.tipo === 'nivel' && r.id) {
-    acciones.append(h('a', { class: 'btn btn--sky', href: rutaCarga(`/nivel/${r.id}?modo=${modo}&s=${nuevaSemilla()}`) }, t.repetir));
+    acciones.append(h('a', { class: 'btn btn--sky', href: rutaCarga(`/mision/${r.id}?fase=reto&modo=${modo}&s=${nuevaSemilla()}`) }, t.repetir));
     const lista = NIVELES[bloque] || [];
     const sig = lista[lista.indexOf(r.id) + 1];
-    if (sig) acciones.append(h('a', { class: 'btn btn--neg', href: rutaCarga(`/nivel/${sig}?modo=${modo}&s=${nuevaSemilla()}`) }, t.siguiente));
+    if (sig) acciones.append(h('a', { class: 'btn btn--neg', href: rutaCarga(`/mision/${sig}?fase=briefing&modo=${modo}`) }, t.siguiente));
   } else if (r.tipo === 'ejercicio' && bloque) {
     const v = r.variante ? `v=${r.variante}&` : '';
     acciones.append(h('a', { class: 'btn btn--sky', href: rutaCarga(`/ejercicio/${bloque}?${v}s=${nuevaSemilla()}`) }, t.repetir));

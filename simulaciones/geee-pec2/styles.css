@@ -404,3 +404,5 @@ a.mfila:hover .mfila__t { text-decoration: underline; }
 .mision-juego .acciones { flex-direction: row; flex-wrap: wrap; }
 .pantalla--mision { display: block; }
 .mision-juego .acciones .btn { flex: 0 0 auto; }
+/* Laboratorio sin puntuación: se oculta el objetivo propio de cada banco. */
+.mision-lab .b1-caja--obj, .mision-lab .b3-meta, .mision-lab .b2__reto { display: none; }

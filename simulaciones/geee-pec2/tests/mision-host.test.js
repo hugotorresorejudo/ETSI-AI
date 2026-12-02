@@ -27,3 +27,11 @@ test('Enviar vacío: nota 0 sin lanzar y un intento por semilla', () => {
   assert.ok(registrarEnvio({ id: '1.1', seed: 's2', ...r }));
   assert.equal(cargar().misiones['1.1'].intentos, 2);
 });
+
+import { readFileSync } from 'node:fs';
+test('sin referencias muertas a level-host ni #/nivel', () => {
+  for (const f of ['app.js', 'state.js', 'exam-view.js', 'screens/resultados.js', 'screens/briefing.js']) {
+    const s = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    assert.ok(!/level-host|\/nivel\//.test(s), f);
+  }
+});

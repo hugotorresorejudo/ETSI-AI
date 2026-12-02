@@ -1,4 +1,4 @@
-// Router por hash. Rutas: #/titulo, #/mapa?modo=, #/mision/<id>?fase=&s=, #/diario, #/nivel/<id>, #/ejercicio/<b>, #/simulacro, #/resultados, #/ajustes
+// Router por hash. Rutas: #/titulo, #/mapa?modo=, #/mision/<id>?fase=&s=, #/diario, #/ejercicio/<b>, #/simulacro, #/resultados, #/ajustes
 import { cargarTextos } from './content.js';
 import { cargar } from './state.js';
 import { h, enfocarTitulo, parsearHash, redireccion } from './screens/comun.js';

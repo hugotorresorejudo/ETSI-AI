@@ -1,4 +1,4 @@
-// Vista de ejercicio paso a paso (ruta #/ejercicio/<b1|b2|b3>) y bloque reutilizable por level-host (niveles 1.6, 2.6 y 3.5)
+// Vista de ejercicio paso a paso (ruta #/ejercicio/<b1|b2|b3>) y bloque reutilizable por las misiones de examen
 // y por el simulacro (S11). La lógica pura (recoger respuestas, estrellas, resumen) se exporta para probarla en Node.
 import { h } from './screens/comun.js';
 import { estrellas as pintarEstrellas } from './screens/comun.js';

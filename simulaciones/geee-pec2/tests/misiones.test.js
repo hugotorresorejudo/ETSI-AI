@@ -50,7 +50,7 @@ test('parsearHash: rutas nuevas y antiguas', () => {
   assert.equal(r.query.get('fase'), 'briefing'); assert.equal(r.query.get('s'), '48213');
   assert.equal(parsearHash('#/mapa?modo=bloques').query.get('modo'), 'bloques');
   assert.equal(parsearHash('').nombre, 'titulo');
-  assert.equal(parsearHash('#/nivel/1.3').arg, '1.3');
+  assert.equal(parsearHash('#/mision/1.3?fase=reto').arg, '1.3');
 });
 
 import { redireccion } from '../screens/comun.js';
@@ -71,7 +71,7 @@ test('redirecciones de rutas retiradas', () => {
   const q = (s) => parsearHash('#/x?' + s).query;
   assert.equal(redireccion('menu', q('')), '#/mapa');
   assert.equal(redireccion('progreso', q('')), '#/diario');
-  assert.equal(redireccion('carga', q('to=' + encodeURIComponent('/nivel/1.3?modo=campana&s=5'))), '#/nivel/1.3?modo=campana&s=5');
+  assert.equal(redireccion('carga', q('to=' + encodeURIComponent('/mision/1.3?fase=reto&s=5'))), '#/mision/1.3?fase=reto&s=5');
   assert.equal(redireccion('carga', q('')), '#/mapa');
   assert.equal(redireccion('mapa', q('')), null);
 });

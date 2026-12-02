@@ -1,4 +1,4 @@
-// Forma de ultimoResultado (r), que escriben level-host, exam-view y simulacro con guardarResultado(r)
+// Forma de ultimoResultado (r), que escriben mision-host, exam-view y simulacro con guardarResultado(r)
 // y que lee #/resultados:
 //   { tipo: 'nivel' | 'ejercicio' | 'simulacro', id?: '1.2', bloque?: 'b1', variante?: string, modo?: 'campana' | 'bloques',
 //     estrellas?: 0..3, nota?: number, puntos?: number,
