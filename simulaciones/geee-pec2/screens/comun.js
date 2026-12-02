@@ -81,3 +81,11 @@ export function parsearHash(hash) {
   const [nombre, ...resto] = ruta.split('/');
   return { nombre: nombre || 'titulo', arg: decodeURIComponent(resto.join('/')), query: new URLSearchParams(qs) };
 }
+
+// Rutas retiradas que redirigen: #/menu, #/progreso y #/carga?to=<destino>. null si la ruta no redirige.
+export function redireccion(nombre, query) {
+  if (nombre === 'menu') return '#/mapa';
+  if (nombre === 'progreso') return '#/diario';
+  if (nombre === 'carga') { const to = query.get('to'); return to ? '#' + to.replace(/^#/, '') : '#/mapa'; }
+  return null;
+}

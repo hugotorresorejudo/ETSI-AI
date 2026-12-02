@@ -57,7 +57,7 @@ export const UI_DEFECTO = {
 };
 
 export const NARRATIVA_DEFECTO = {
-  mentora: { nombre: 'Irene Calvo Ruiz', rol: 'Ingeniera del laboratorio' },
+  mentora: { nombre: 'Ing. Vega', rol: 'Ingeniera del laboratorio' },
   titulo: { titulo: 'Estación Solar ETSI', subtitulo: 'GEEE | PEC2 | Laboratorio interactivo', boton: 'Empezar' },
   campana: { intro: [], zonas: {}, auditoria: { intro: [], cierre: [] } },
 };

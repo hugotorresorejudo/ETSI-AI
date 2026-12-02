@@ -52,3 +52,26 @@ test('parsearHash: rutas nuevas y antiguas', () => {
   assert.equal(parsearHash('').nombre, 'titulo');
   assert.equal(parsearHash('#/nivel/1.3').arg, '1.3');
 });
+
+import { redireccion } from '../screens/comun.js';
+
+test('misionAbierta: id desconocido y modo raro', () => {
+  assert.equal(misionAbierta('x', {}, 'campana'), false);
+  assert.equal(misionAbierta('1.2', undefined), false);
+  assert.equal(misionAbierta('1.2', {}, 'raro'), true);
+});
+
+test('parsearHash: parámetros defectuosos', () => {
+  assert.equal(parsearHash(undefined).nombre, 'titulo');
+  assert.equal(parsearHash('#/mapa?').query.get('modo'), null);
+  assert.equal(parsearHash('#/mision/1.2?fase').query.get('fase'), '');
+});
+
+test('redirecciones de rutas retiradas', () => {
+  const q = (s) => parsearHash('#/x?' + s).query;
+  assert.equal(redireccion('menu', q('')), '#/mapa');
+  assert.equal(redireccion('progreso', q('')), '#/diario');
+  assert.equal(redireccion('carga', q('to=' + encodeURIComponent('/nivel/1.3?modo=campana&s=5'))), '#/nivel/1.3?modo=campana&s=5');
+  assert.equal(redireccion('carga', q('')), '#/mapa');
+  assert.equal(redireccion('mapa', q('')), null);
+});

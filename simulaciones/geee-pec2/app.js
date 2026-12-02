@@ -1,7 +1,7 @@
 // Router por hash. Rutas: #/titulo, #/mapa?modo=, #/mision/<id>?fase=&s=, #/diario, #/nivel/<id>, #/ejercicio/<b>, #/simulacro, #/resultados, #/ajustes
 import { cargarTextos } from './content.js';
 import { cargar } from './state.js';
-import { h, enfocarTitulo, parsearHash } from './screens/comun.js';
+import { h, enfocarTitulo, parsearHash, redireccion } from './screens/comun.js';
 
 export { parsearHash };
 
@@ -12,8 +12,6 @@ const RUTAS = {
   mapa: { mod: './screens/mapa.js' },
   diario: { mod: './screens/diario.js' },
   mision: { mod: (q) => (esBriefing(q) ? './screens/briefing.js' : './level-host.js'), neg: esBriefing },
-  menu: { redir: '#/mapa' },
-  progreso: { redir: '#/diario' },
   resultados: { mod: './screens/resultados.js', neg: true },
   ajustes: { mod: './screens/ajustes.js' },
   nivel: { mod: './level-host.js', pendiente: true },
@@ -44,7 +42,8 @@ async function pintar() {
   const mio = ++pase;
   const { nombre, arg, query } = parsearHash(location.hash);
   const def = RUTAS[nombre];
-  if (def?.redir) { ir(def.redir, { replace: true }); return; }
+  const destino = redireccion(nombre, query);
+  if (destino) { ir(destino, { replace: true }); return; }
   if (actual) { try { actual.destruir?.(); } catch { /* ignorar */ } actual = null; }
   raiz.replaceChildren();
   raiz.classList.toggle('app--neg', typeof def?.neg === 'function' ? def.neg(query) : !!def?.neg);
