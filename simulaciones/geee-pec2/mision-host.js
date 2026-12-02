@@ -40,6 +40,8 @@ const T = {
 export const estrellasMision = ({ pistas, resolucion = false, nota }) => estrellasEjercicio({ nota, puntos: 1, pistas, resolucion });
 
 // Corrige el envío (cajas vacías incluidas: nota 0) y resume lo que hay que registrar.
+export const envioVacio = (dados) => !dados || Object.keys(dados).length === 0;
+
 export function corregirEnvio(ej, ids, respuestas, pistas) {
   const resultado = corregirSub(ej, ids, respuestas || {});
   const erroresIds = [...new Set(Object.values(resultado.pasos).map((p) => p.errorId).filter(Boolean))];
@@ -163,7 +165,7 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
   function pintarReto() {
     marco.setPaso(`${ids.length} ${T.pasos}`);
     pintarPistas(false);
-    const enun = m.esExamen ? textos.ejercicios?.enunciados?.[ej.variante] : d.enunciado;
+    const enun = (!m.esExamen && d.enunciado) || textos.ejercicios?.enunciados?.[ej.variante];
     const cir = circuito(), gra = grafica();
     const figuras = h('div', { class: 'corr-figuras' }, cir ? figura(T.circuito, circuitoASvg(cir)) : null, gra ? figura(T.perfil, gra) : null);
     const zonaResp = h('div');
@@ -175,8 +177,14 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
 
   function enviarRespuestas(resp, boton) {
     if (enviado) return;
-    enviado = true; boton.disabled = true; resp.bloquear();
     const dados = resp.leer();
+    if (envioVacio(dados)) { // sin cajas rellenas no hay intento: ni semilla gastada ni solución
+      let av = juego.querySelector('.mision-vacio');
+      if (!av) { av = h('div', { class: 'mentora-globo mision-vacio', role: 'alert' }); boton.parentElement.before(av); }
+      av.textContent = fr.alEnviarVacio || '';
+      return;
+    }
+    enviado = true; boton.disabled = true; resp.bloquear();
     const r = corregirEnvio(ej, ids, dados, pistasVistas);
     const reg = registrarEnvio({ id, seed, estrellas: r.estrellas, nota: r.nota, erroresIds: r.erroresIds });
     history.replaceState(null, '', enlace('correccion'));
@@ -186,12 +194,10 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
     const resolucion = Object.fromEntries(ids.map((pid) => [pid, rellenar(ex.pasos?.[pid]?.explicacion, { param: ej.params, paso: vals })]));
     const nombres = textos.ui?.diario?.errores_ids || {};
     const estados = Object.values(r.resultado.pasos);
-    const vacio = Object.keys(dados).length === 0;
     const fallos = estados.filter((p) => p.estado !== 'ok');
     const conArrastre = estados.some((p) => p.arrastre);
     let msg;
-    if (vacio) msg = fr.alEnviarVacio;
-    else if (!fallos.length) msg = conArrastre ? fr.tras?.soloArrastre : fr.tras?.todoOk;
+    if (!fallos.length) msg = conArrastre ? fr.tras?.soloArrastre : fr.tras?.todoOk;
     else msg = (r.erroresIds[0] && fr.porError?.[r.erroresIds[0]]) || fr.tras?.conFallos;
     pintarCorreccion(juego, {
       pasos: pasoDef, resultado: r.resultado, respuestas: dados, circuito: circuito(), grafica: grafica() && svgEn(grafica()),
