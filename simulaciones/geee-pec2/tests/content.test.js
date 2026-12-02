@@ -59,3 +59,55 @@ test('lista de niveles y variantes del contrato', () => {
   assert.deepEqual(VARIANTES.b3.map((v) => v.id), ['cuadrada', 'cuasicuadrada', 'inverso_phi']);
   assert.equal(bloqueDeNivel('2.4'), 'b2');
 });
+
+// --- Mentora y misiones ---
+const leerJson = async (ruta) => JSON.parse(await readFile(fileURLToPath(new URL(ruta, import.meta.url)), 'utf8'));
+const textos = (obj) => typeof obj === 'string' ? [obj]
+  : Array.isArray(obj) ? obj.flatMap(textos)
+    : obj && typeof obj === 'object' ? Object.values(obj).flatMap(textos) : [];
+const sinHuecos = (t) => t.replace(/\{[^{}]*\}/g, '');
+const huecos = (t) => [...t.matchAll(/\{((?:param|paso)\.[A-Za-z0-9_.]+)\}/g)].map((m) => m[1]);
+
+test('mentora: cada errorId del motor tiene su frase', async () => {
+  const motor = await readFile(fileURLToPath(new URL('../engine/ejercicios.js', import.meta.url)), 'utf8');
+  const ids = [...new Set([...motor.matchAll(/id: '(b[123]\.[A-Za-z0-9_]+)'/g)].map((m) => m[1]))];
+  assert.ok(ids.length >= 14, `solo ${ids.length} errorId en el motor`);
+  const mentora = await leerJson('../content/es/mentora.json');
+  for (const id of ids) assert.equal(typeof mentora.frases.porError[id], 'string', `falta frase para ${id}`);
+});
+
+test('misiones: las 17 del contrato tienen todos sus campos y 3 pistas', async () => {
+  const m = await leerJson('../content/es/misiones.json');
+  const ids = [...NIVELES.b1, ...NIVELES.b2, ...NIVELES.b3];
+  assert.equal(ids.length, 17);
+  assert.deepEqual(Object.keys(m).sort(), [...ids].sort());
+  for (const id of ids) {
+    const x = m[id];
+    assert.equal(typeof x.briefing.objetivo, 'string', `${id} briefing.objetivo`);
+    assert.ok(Array.isArray(x.briefing.previos) && x.briefing.previos.length > 0, `${id} briefing.previos`);
+    assert.equal(typeof x.briefing.duracion, 'string', `${id} briefing.duracion`);
+    for (const c of ['concepto', 'enunciado', 'resumen']) assert.equal(typeof x[c], 'string', `${id}.${c}`);
+    assert.equal(typeof x.laboratorio.titulo, 'string', `${id} laboratorio.titulo`);
+    assert.equal(typeof x.laboratorio.que, 'string', `${id} laboratorio.que`);
+    assert.equal(x.pistas.length, 3, `${id} debe tener 3 pistas`);
+  }
+});
+
+test('mentora y misiones: ningún texto contiene cifras fuera de huecos', async () => {
+  for (const f of ['../content/es/mentora.json', '../content/es/misiones.json']) {
+    for (const t of textos(await leerJson(f))) {
+      assert.doesNotMatch(sinHuecos(t), /[0-9²³¹⁰-⁹¼-¾₀-₉]/, t);
+    }
+  }
+});
+
+test('misiones: los huecos existen en los enunciados de su bloque', async () => {
+  const m = await leerJson('../content/es/misiones.json');
+  for (const b of ['b1', 'b2', 'b3']) {
+    const ej = await leerJson(`../content/es/ejercicios/${b}.json`);
+    const validos = new Set(textos(ej.enunciados).flatMap(huecos));
+    for (const id of NIVELES[b]) {
+      for (const h of huecos(textos(m[id]).join(' '))) assert.ok(validos.has(h), `${id}: hueco ${h} no existe en ${b}`);
+    }
+  }
+});

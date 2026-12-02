@@ -1,0 +1,43 @@
+{
+  "nombre": "Ing. Vega",
+  "estados": {
+    "explica": "Explica",
+    "avisa": "Avisa",
+    "celebra": "Celebra"
+  },
+  "titulo": {
+    "b1": "Nodo sensor",
+    "b2": "Cubierta solar",
+    "b3": "Conexión a red"
+  },
+  "frases": {
+    "bienvenida": [
+      "Soy la Ing. Vega y te acompañaré en cada misión del laboratorio.",
+      "Te guiaré, pero no te daré resultados. Los calculas tú y los compruebo contigo.",
+      "Empieza siempre por el briefing: te dice qué necesitas saber antes de tocar nada."
+    ],
+    "planHoy": "Hoy toca cerrar el bloque: repasa la ficha, resuelve cada misión y comprueba el resultado antes de seguir.",
+    "alEnviarVacio": "Aún no has escrito ningún valor. Piensa qué magnitud te pide el enunciado y vuelve a intentarlo.",
+    "tras": {
+      "todoOk": "Todo cuadra. Pasa a la siguiente misión cuando quieras.",
+      "conFallos": "Hay pasos que no cuadran. Lee el aviso de cada uno: el fallo suele estar en una magnitud o en una unidad.",
+      "soloArrastre": "Solo arrastras un error de un paso anterior. Corrige ese paso y el resto se recalcula con tu valor."
+    },
+    "porError": {
+      "b1.sin_vmin": "Revisa el límite inferior de tensión. El supercondensador no se descarga hasta cero: solo entrega la energía entre sus dos tensiones de trabajo.",
+      "b1.vnom_por_vmax": "La diferencia de cuadrados es de las tensiones del supercondensador, no de la batería. Comprueba qué tensión has metido en esa resta.",
+      "b1.ns_por_np": "Estás mezclando dos condiciones. Las celdas en serie salen de la tensión y las ramas en paralelo salen de la capacidad. Separa los dos cálculos.",
+      "b1.np_sin_redondear": "El número de ramas tiene que ser entero. Piensa en qué sentido hay que redondear para no quedarte corto de capacidad.",
+      "b1.energia_en_wh": "Revisa las unidades. La fórmula de la capacidad total del banco trabaja en julios, no en vatios hora.",
+      "b1.imax_con_ns": "La corriente máxima del banco no depende de las celdas en serie. Piensa qué magnitud se suma en paralelo.",
+      "b2.sin_eta": "Olvidas el rendimiento del convertidor. La potencia que sale del panel es mayor que la que llega a la batería.",
+      "b2.raiz_fuera": "Has elegido una raíz que cae fuera de su tramo. Comprueba en qué intervalo trabaja cada modo y descarta la que no encaja.",
+      "b2.tramo_equivocado": "Has supuesto el modo contrario al que corresponde al punto. Compara la tensión con la del codo antes de aplicar la ecuación de ese tramo.",
+      "b3.pico_por_eficaz": "Estás mezclando amplitud pico con valor eficaz. Mira si la fórmula te da el pico y, en ese caso, conviértelo a eficaz antes de usarlo.",
+      "b3.xl_sin_n": "La reactancia de un armónico de orden alto no es la del fundamental. Recuerda cómo cambia con el orden.",
+      "b3.p_con_armonico": "La potencia activa de la red solo la aporta el fundamental. Quita de la suma los armónicos que no tienen tensión de red de su misma frecuencia.",
+      "b3.fp_con_i1": "El factor de potencia usa la corriente eficaz total, no solo la del fundamental. Revisa qué corriente metes en el denominador.",
+      "b3.vinv_v1": "La tensión que corresponde al factor de potencia del inversor es la eficaz de su onda, no la del armónico fundamental."
+    }
+  }
+}
