@@ -48,7 +48,7 @@ function completar(raw) {
   const origen = objeto(raw.misiones) || objeto(raw.niveles) || {};
   for (const m of MISIONES) {
     const x = objeto(origen[m.id]);
-    if (x) misiones[m.id] = { estrellas: Math.min(3, Math.max(0, Number(x.estrellas) || 0)), intentos: Number(x.intentos) || 0, mejorNota: Number(x.mejorNota) || 0 };
+    if (x) misiones[m.id] = { estrellas: Math.min(3, Math.max(0, Math.round(Number(x.estrellas)) || 0)), intentos: Number(x.intentos) || 0, mejorNota: Number(x.mejorNota) || 0 };
   }
   return {
     ...base,
@@ -75,9 +75,8 @@ const vista = (e) => ({ ...clonar(e), niveles: clonar(e.misiones) });
 
 export function cargar() {
   // v2 si existe; si no, migra v1 (que se conserva); si no, la memoria o el estado por defecto.
-  const e = leer(CLAVE_V2) || leer(CLAVE);
-  if (e) memoria = e;
-  if (!memoria) memoria = porDefecto();
+  // El almacén solo se lee mientras no hay memoria: si la escritura falla, la memoria es la fuente de verdad.
+  if (!memoria) memoria = leer(CLAVE_V2) || leer(CLAVE) || porDefecto();
   return vista(memoria);
 }
 
@@ -120,7 +119,7 @@ export function guardarResultado(r) {
   return guardar(e);
 }
 
-// Borra estrellas, intentos y simulacros; conserva los ajustes.
+// Borra misiones, xp, errores, insignias y simulacros; conserva los ajustes.
 export function reiniciar() {
   const e = cargar();
   return guardar({ ...porDefecto(), ajustes: e.ajustes });

@@ -164,5 +164,19 @@ test('registrarIntento da XP, insignia al completar zona y cuenta errores', () =
 test('registrarIntento funciona con localStorage roto', () => {
   globalThis.localStorage = almacenRoto();
   _olvidarMemoria();
-  assert.equal(registrarIntento({ id: '3.1', estrellas: 3, nota: 1, erroresIds: [] }).xpGanado, 80 / 1);
+  assert.equal(registrarIntento({ id: '3.1', estrellas: 3, nota: 1, erroresIds: [] }).xpGanado, 80);
+});
+
+test('lectura que funciona y escritura que falla: el progreso se acumula', () => {
+  globalThis.localStorage = { getItem: () => null, setItem: () => { throw new Error('QuotaExceeded'); }, removeItem() {} };
+  _olvidarMemoria();
+  registrarIntento({ id: '1.1', estrellas: 3, nota: 1, erroresIds: [] });
+  registrarIntento({ id: '1.2', estrellas: 3, nota: 1, erroresIds: [] });
+  assert.equal(cargar().xp, 100);
+});
+
+test('las 17 misiones a 3 estrellas suman 1000 de XP', () => {
+  const ids = ['1.1','1.2','1.3','1.4','1.5','1.6','2.1','2.2','2.3','2.4','2.5','2.6','3.1','3.2','3.3','3.4','3.5'];
+  const total = ids.reduce((s, id) => s + registrarIntento({ id, estrellas: 3, nota: 1, erroresIds: [] }).xpGanado, 0);
+  assert.equal(total, 1000);
 });
