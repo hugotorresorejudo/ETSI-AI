@@ -29,3 +29,26 @@ for (const m of MISIONES) {
     }
   });
 }
+
+import { misionAbierta } from '../engine/misiones.js';
+import { parsearHash } from '../screens/comun.js';
+
+test('misionAbierta: campaña encadena por zona, otros modos abren todo', () => {
+  const e = { misiones: { '1.1': { estrellas: 1 } } };
+  assert.equal(misionAbierta('1.1', {}), true);
+  assert.equal(misionAbierta('1.2', e), true);
+  assert.equal(misionAbierta('1.3', e), false);
+  assert.equal(misionAbierta('2.1', {}), true);
+  assert.equal(misionAbierta('3.5', {}, 'bloques'), true);
+  assert.equal(misionAbierta('9.9', {}, 'suelto'), true);
+  assert.equal(misionAbierta('9.9', {}), false);
+});
+
+test('parsearHash: rutas nuevas y antiguas', () => {
+  const r = parsearHash('#/mision/1.2?fase=briefing&s=48213');
+  assert.equal(r.nombre, 'mision'); assert.equal(r.arg, '1.2');
+  assert.equal(r.query.get('fase'), 'briefing'); assert.equal(r.query.get('s'), '48213');
+  assert.equal(parsearHash('#/mapa?modo=bloques').query.get('modo'), 'bloques');
+  assert.equal(parsearHash('').nombre, 'titulo');
+  assert.equal(parsearHash('#/nivel/1.3').arg, '1.3');
+});

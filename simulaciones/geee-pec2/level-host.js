@@ -95,7 +95,7 @@ export async function montarNivel(id, ctx) {
   cont.append(raiz);
 
   if (!datos) {
-    dentro.append(h('h1', { class: 'titular titular--claro' }, T.noExiste), h('div', { class: 'acciones' }, h('a', { class: 'btn', href: '#/menu' }, T.menu)));
+    dentro.append(h('h1', { class: 'titular titular--claro' }, T.noExiste), h('div', { class: 'acciones' }, h('a', { class: 'btn', href: '#/mapa' }, T.menu)));
     return { destruir() {} };
   }
 
@@ -160,7 +160,7 @@ export async function montarNivel(id, ctx) {
       },
     });
     destruibles.push(ex);
-    dentro.append(h('div', { class: 'banco banco--examen' }, ex.el), h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/menu' }, T.menu)));
+    dentro.append(h('div', { class: 'banco banco--examen' }, ex.el), h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.menu)));
     return { destruir() { vivo = false; destruibles.forEach((d) => d.destruir?.()); } };
   }
 
@@ -238,7 +238,7 @@ export async function montarNivel(id, ctx) {
     const cuerpo = detRes.querySelector('.resolucion__cuerpo');
     cuerpo.replaceChildren(...resolucionNivel(datos, refs).map((l) => h('div', { class: 'res-nivel' }, h('p', { class: 'res-nivel__t' }, l.titulo), conPlantilla('p', {}, l.texto))));
   });
-  dentro.append(detRes, h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/menu' }, T.menu)));
+  dentro.append(detRes, h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.menu)));
 
   function desbloquear() {
     if (alcanzado) return;

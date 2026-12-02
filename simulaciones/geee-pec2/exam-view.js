@@ -377,7 +377,7 @@ export async function montar(cont, ctx) {
   raiz.append(dentro);
   cont.append(raiz);
   if (!GENERADORES[bloque]) {
-    dentro.append(h('h1', { class: 'titular titular--claro' }, ctx.ui.errores.rutaDesconocida), h('div', { class: 'acciones' }, h('a', { class: 'btn', href: '#/menu' }, T.volver)));
+    dentro.append(h('h1', { class: 'titular titular--claro' }, ctx.ui.errores.rutaDesconocida), h('div', { class: 'acciones' }, h('a', { class: 'btn', href: '#/mapa' }, T.volver)));
     return { destruir() {} };
   }
   const v = ctx.query.get('v');
@@ -400,7 +400,7 @@ export async function montar(cont, ctx) {
     h('p', { class: 'etq' }, T.etiqueta),
     h('h1', { class: 'titular titular--claro' }, `${BLOQUES[bloque].nombre}: ${nombreVariante(bloque, ex.ejercicio.variante)}`),
     ex.el,
-    h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/menu' }, T.volver)));
+    h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.volver)));
   return { destruir() { ex.destruir(); } };
 }
 

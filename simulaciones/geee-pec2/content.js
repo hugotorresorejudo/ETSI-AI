@@ -117,14 +117,17 @@ export const cargarNiveles = (b, o) => cargarContenido(`niveles/${b}.json`, o);
 export const cargarEjercicios = (b, o) => cargarContenido(`ejercicios/${b}.json`, o);
 
 export async function cargarTextos(o) {
-  const [ui, narrativa, b1, b2, b3] = await Promise.all([
+  const [ui, narrativa, b1, b2, b3, mentora, misiones] = await Promise.all([
     cargarContenido('ui.json', o), cargarContenido('narrativa.json', o),
     cargarNiveles('b1', o), cargarNiveles('b2', o), cargarNiveles('b3', o),
+    cargarContenido('mentora.json', o), cargarContenido('misiones.json', o),
   ]);
   return {
     ui: mezclar(UI_DEFECTO, ui || {}),
     narrativa: mezclar(NARRATIVA_DEFECTO, narrativa || {}),
     niveles: { b1, b2, b3 },
+    mentora: mentora || { frases: {} },
+    misiones: misiones || {},
     faltan: [!ui && 'ui', !narrativa && 'narrativa', !b1 && 'niveles/b1', !b2 && 'niveles/b2', !b3 && 'niveles/b3'].filter(Boolean),
   };
 }

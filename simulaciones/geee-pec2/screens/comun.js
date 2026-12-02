@@ -70,6 +70,14 @@ export function enfocarTitulo(cont) {
   if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
 }
 
+// La pantalla de carga genérica se retiró: el briefing de cada misión hace de carga. Se conserva el nombre por los llamadores.
 export function rutaCarga(destino) {
-  return `#/carga?to=${encodeURIComponent(destino.replace(/^#/, ''))}`;
+  return '#' + destino.replace(/^#/, '');
+}
+
+export function parsearHash(hash) {
+  const limpio = String(hash || '').replace(/^#\/?/, '');
+  const [ruta, qs = ''] = limpio.split('?');
+  const [nombre, ...resto] = ruta.split('/');
+  return { nombre: nombre || 'titulo', arg: decodeURIComponent(resto.join('/')), query: new URLSearchParams(qs) };
 }

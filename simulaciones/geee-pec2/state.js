@@ -14,6 +14,7 @@ export const CLAVE_V2 = 'etsiai.geee-pec2.v2';
 const PESO_ZONA = { 1: 300, 2: 300, 3: 400 };
 const RANGOS = [[1000, 'Jefa de estación'], [600, 'Ingeniera sénior'], [250, 'Ingeniera'], [0, 'Ingeniera junior']];
 
+export const UMBRALES = [250, 600, 1000]; // XP de los rangos 2, 3 y 4
 export const rangoDe = (xp) => RANGOS.find(([u]) => xp >= u)[1];
 export const xpMision = (estrellas, zona) =>
   (PESO_ZONA[zona] * estrellas) / 3 / MISIONES.filter((m) => m.zona === zona).length;

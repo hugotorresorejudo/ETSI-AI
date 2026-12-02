@@ -89,7 +89,7 @@ export function montar(cont, ctx) {
       h('p', { class: 'resumen' }, ajustes.cronometro ? `${T.tiempoRestante}: ${formatoTiempo(DURACION_MS)}` : T.sinLimite),
       h('div', { class: 'acciones' },
         h('button', { type: 'button', class: 'btn btn--sky', id: 'sim-empezar', onclick: empezar }, T.empezar),
-        h('a', { class: 'btn btn--ghost', href: '#/menu' }, T.menu)));
+        h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.menu)));
   }
 
   function empezar() {
@@ -197,7 +197,7 @@ export function montar(cont, ctx) {
     dentro.replaceChildren(h('h1', { class: 'titular titular--claro' }, T.titulo), cab, h('div', { class: 'sim__ejercicios' }, ...secs),
       h('div', { class: 'acciones' },
         h('button', { type: 'button', class: 'btn btn--sky', onclick: () => { vistas.forEach((v) => v.destruir()); vistas = []; empezar(); } }, T.nuevo),
-        h('a', { class: 'btn btn--ghost', href: '#/menu' }, T.menu)));
+        h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.menu)));
     window.scrollTo(0, 0);
   }
 

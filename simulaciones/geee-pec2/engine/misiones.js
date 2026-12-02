@@ -34,3 +34,13 @@ export function generarReto(id, seed) {
   const ej = GENERADORES[m.bloque](seed, m.variante ? { variante: m.variante } : undefined);
   return { ej, pasos: m.pasos.length ? m.pasos : ej.pasos.map((p) => p.id) };
 }
+
+// Desbloqueo: en campaña cada misión exige haber puntuado la anterior de su zona; en bloques y suelto todo está abierto.
+export function misionAbierta(id, estado, modo = 'campana') {
+  if (modo !== 'campana') return true;
+  const m = misionPorId(id);
+  if (!m) return false;
+  const zona = MISIONES.filter((x) => x.zona === m.zona);
+  const i = zona.indexOf(m);
+  return i === 0 || (estado?.misiones?.[zona[i - 1].id]?.estrellas || 0) > 0;
+}

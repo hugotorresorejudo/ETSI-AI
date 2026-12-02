@@ -31,6 +31,6 @@ export function montar(cont, ctx) {
     h('h1', { class: 'titular titular--claro' }, t.titulo),
     h('div', { class: 'ajustes' }, interruptor('narrativa', t.narrativa), interruptor('cronometro', t.cronometro)),
     zona, aviso,
-    h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/menu' }, ctx.ui.nivel.menu)))));
+    h('div', { class: 'acciones' }, h('a', { class: 'btn btn--ghost', href: '#/mapa' }, ctx.ui.nivel.menu)))));
   return { destruir() {} };
 }

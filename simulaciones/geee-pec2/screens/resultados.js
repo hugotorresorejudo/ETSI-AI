@@ -16,7 +16,7 @@ export function montar(cont, ctx) {
   cont.append(raiz);
   let vivo = true;
 
-  const volver = h('a', { class: 'btn btn--neg', href: '#/menu' }, t.volverMenu);
+  const volver = h('a', { class: 'btn btn--neg', href: '#/mapa' }, t.volverMenu);
   if (!r) {
     dentro.append(h('h1', { class: 'titular' }, t.titulo), h('p', { class: 'subtitulo' }, t.sinResultado), h('div', { class: 'acciones' }, volver));
     return { destruir() {} };

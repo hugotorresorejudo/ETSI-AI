@@ -64,5 +64,86 @@
   },
   "errores": {
     "noNumero": "Introduce un número"
+  },
+  "titulo": {
+    "eyebrow": "ETSI-AI Open Lab | GEEE PEC2",
+    "texto": "Misiones de ingeniería para dominar almacenamiento, panel fotovoltaico e inversor a red. Cada reto tiene su esquema, su corrección y su resolución en papel.",
+    "empezar": "Empezar misión",
+    "continuar": "Continuar",
+    "mentora": "tu mentora",
+    "saludo": "Bienvenido a la estación. Te voy diciendo qué hacer y apunto tus errores para que no se repitan.",
+    "aviso": "Elaborado con IA a partir del material de la asignatura. Material no oficial."
+  },
+  "mapa": {
+    "cabecera": "✦ Estación Solar ETSI | Mapa",
+    "rango": "Rango",
+    "modo": "Modo",
+    "modos": {
+      "campana": "Campaña",
+      "bloques": "Por bloque",
+      "suelto": "Ejercicio suelto"
+    },
+    "simulacro": "Simulacro PEC2",
+    "zona": "Zona",
+    "zonas": {
+      "b1": "Batería y supercondensadores",
+      "b2": "Panel FV y punto de trabajo",
+      "b3": "Inversor, armónicos, P y FP"
+    },
+    "bloqueada": "Bloqueada",
+    "iniciar": "Iniciar misión",
+    "insignias": "Insignias",
+    "puntoDebil": "Punto débil",
+    "sinDebil": "Aún no hay errores registrados.",
+    "veces": "veces",
+    "diario": "Abrir diario",
+    "xp": "XP",
+    "insignia": "Insignia de la zona"
+  },
+  "diario": {
+    "cabecera": "✦ Diario de la mentora",
+    "volver": "Volver al mapa",
+    "titulo": "Dónde estás y qué repasar",
+    "errores": "Tus errores típicos, de más a menos frecuentes",
+    "sinErrores": "Todavía no has cometido errores registrados.",
+    "simulacros": "Simulacros PEC2",
+    "intento": "intento",
+    "sinHacer": "sin hacer",
+    "plan": "Plan para hoy",
+    "planError": "repasa «{error}»",
+    "planMision": "misión {id} {titulo}",
+    "planFin": "Has completado todas las misiones: haz un simulacro.",
+    "empezarPlan": "Empezar plan",
+    "errores_ids": {
+      "b1.sin_vmin": "Falta Vmin en la energía del supercondensador",
+      "b1.vnom_por_vmax": "Vnominal en lugar de Vmax",
+      "b1.ns_por_np": "ns y np mezclados",
+      "b1.np_sin_redondear": "np sin redondear hacia arriba",
+      "b1.energia_en_wh": "Energía en Wh en lugar de J",
+      "b1.imax_con_ns": "Imax calculada con ns",
+      "b2.sin_eta": "Rendimiento del convertidor olvidado",
+      "b2.raiz_fuera": "Raíz fuera de su tramo",
+      "b2.tramo_equivocado": "Modo del panel equivocado",
+      "b3.pico_por_eficaz": "Pico en lugar de eficaz",
+      "b3.xl_sin_n": "Reactancia sin el orden armónico",
+      "b3.p_con_armonico": "P con armónicos sin tensión de red",
+      "b3.fp_con_i1": "FP con la corriente del fundamental",
+      "b3.vinv_v1": "Vinv confundida con V1"
+    }
+  },
+  "briefing": {
+    "eyebrow": "Misión",
+    "objetivo": "Objetivo",
+    "previos": "Antes de ir",
+    "duracion": "Duración",
+    "pasos": "pasos",
+    "pistas": "pistas",
+    "cargando": "Cargando esquema y datos del reto",
+    "semilla": "semilla",
+    "concepto": "Concepto clave",
+    "entrar": "Entrar al reto",
+    "laboratorio": "Laboratorio",
+    "irReto": "Ir al reto",
+    "noExiste": "Esa misión no existe."
   }
 }
