@@ -6,6 +6,8 @@ import { mentora } from './Mentora.js';
 
 const MARCAS = { ok: '✓', arrastre: '✓', fallo: '✗', vacio: '✗' };
 
+const VEREDICTOS = { ok: 'Correcto', arrastre: 'Válido con arrastre', fallo: 'Incorrecto', vacio: 'Sin respuesta' };
+
 // Datos puros de una tarjeta. textos: {resolucion:{id:string}, errores:{errorId:string}, arrastre:string, vacio:string}.
 export function tarjetaCorreccion(paso, res, dado, textos = {}) {
   const marca = res.estado === 'ok' ? (res.arrastre ? 'arrastre' : 'ok') : (res.estado === 'vacio' ? 'vacio' : 'fallo');
@@ -13,6 +15,7 @@ export function tarjetaCorreccion(paso, res, dado, textos = {}) {
   const u = paso.unidad ? ` ${paso.unidad}` : '';
   const resol = (textos.resolucion || {})[paso.id] || '';
   return {
+    veredicto: VEREDICTOS[marca],
     id: paso.id, etiqueta: paso.etiqueta, marca,
     respuesta: dado === undefined ? 'sin respuesta' : f(dado) + u,
     esperado: f(res.esperado) + u,
@@ -33,7 +36,7 @@ export function pintarCorreccion(cont, { pasos, resultado, respuestas = {}, text
     tarjetas.append(h('div', { class: `corr-tarjeta corr-tarjeta--${t.marca}`, 'data-paso': t.id },
       h('div', { class: 'corr-marca', 'aria-hidden': 'true' }, MARCAS[t.marca]),
       h('div', { class: 'corr-cuerpo' },
-        h('b', null, t.etiqueta), h('br'),
+        h('b', null, t.etiqueta), h('span', { class: 'sr-only' }, ` (${t.veredicto})`), h('br'),
         h('span', { class: 'corr-vs' }, 'Tu respuesta ', h('b', null, t.respuesta), ' | correcto ', h('b', null, t.esperado)),
         t.marca === 'arrastre' ? h('div', { class: 'corr-nota' }, 'Válido con arrastre: ', t.texto) : (t.texto ? h('div', { class: 'corr-nota' }, t.texto) : null),
         t.sello ? h('div', { class: 'corr-sello' }, 'Error típico: ', t.sello) : null)));

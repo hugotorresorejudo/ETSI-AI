@@ -286,3 +286,4 @@ a.fila .fila__estado { color: var(--ink); }
 .corr-nota { color: var(--ink-muted); margin-top: 3px; }
 .corr-sello { display: inline-block; margin-top: 5px; background: var(--navy); color: var(--on-navy); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px; }
 @media (max-width: 700px) { .corr-figuras, .corr-rejilla { grid-template-columns: minmax(0, 1fr); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

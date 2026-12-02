@@ -22,3 +22,7 @@ test('tarjetaCorreccion: marcas, arrastre y sello', () => {
   const v = tarjetaCorreccion(p, { estado: 'vacio', esperado: 1, errorId: null, arrastre: false }, undefined, t);
   assert.equal(v.marca, 'vacio'); assert.equal(v.respuesta, 'sin respuesta');
 });
+
+test('int no redondea', () => {
+  assert.equal(leerRespuestas({ n: '3,4' }, pasos).n, 3.4);
+});

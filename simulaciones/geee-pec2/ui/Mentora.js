@@ -6,5 +6,5 @@ const AVATAR = '<svg viewBox="0 0 96 96" width="52" height="52" aria-hidden="tru
 export function mentora(estado, texto) {
   const av = h('span', { class: 'mentora-av' });
   av.innerHTML = AVATAR; // constante, sin datos de usuario
-  return h('div', { class: `mentora mentora--${estado}`, 'data-estado': estado }, av, h('div', { class: 'mentora-globo' }, texto));
+  return h('div', { class: `mentora mentora--${estado}`, 'data-estado': estado, 'aria-live': 'polite' }, av, h('div', { class: 'mentora-globo' }, texto));
 }

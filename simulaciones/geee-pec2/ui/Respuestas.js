@@ -21,7 +21,7 @@ export function leerRespuestas(crudo, pasos) {
 
 function caja(etiqueta, unidad, ph, onCambio) {
   return h('div', { class: 'resp-caja' },
-    h('input', { class: 'resp-in', 'aria-label': etiqueta, inputmode: 'decimal', autocomplete: 'off', placeholder: ph, onInput: onCambio }),
+    h('input', { class: 'resp-in', 'aria-label': etiqueta, inputmode: 'text', autocomplete: 'off', placeholder: ph, onInput: onCambio }),
     unidad ? h('span', { class: 'resp-unidad' }, unidad) : null);
 }
 
