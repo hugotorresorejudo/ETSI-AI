@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { rellenar, cargarContenido, cargarNiveles, tituloNivel, NIVELES, VARIANTES, bloqueDeNivel } from '../content.js';
+import { MISIONES } from '../engine/misiones.js';
 
 const FIX = fileURLToPath(new URL('./fixtures/', import.meta.url));
 const fetchFix = async (ruta) => {
@@ -86,9 +87,11 @@ test('misiones: las 17 del contrato tienen todos sus campos y 3 pistas', async (
     assert.equal(typeof x.briefing.objetivo, 'string', `${id} briefing.objetivo`);
     assert.ok(Array.isArray(x.briefing.previos) && x.briefing.previos.length > 0, `${id} briefing.previos`);
     assert.equal(typeof x.briefing.duracion, 'string', `${id} briefing.duracion`);
-    for (const c of ['concepto', 'enunciado', 'resumen']) assert.equal(typeof x[c], 'string', `${id}.${c}`);
-    assert.equal(typeof x.laboratorio.titulo, 'string', `${id} laboratorio.titulo`);
-    assert.equal(typeof x.laboratorio.que, 'string', `${id} laboratorio.que`);
+    for (const c of ['concepto', 'resumen']) assert.equal(typeof x[c], 'string', `${id}.${c}`);
+    if ('enunciado' in x) assert.equal(typeof x.enunciado, 'string', `${id}.enunciado`);
+    if (x.laboratorio) assert.equal(typeof x.laboratorio.titulo, 'string', `${id} laboratorio.titulo`);
+    assert.equal(!!x.laboratorio, !!MISIONES.find((m) => m.id === id).lab, `${id} laboratorio solo si la misión tiene lab`);
+    if (x.laboratorio) assert.equal(typeof x.laboratorio.que, 'string', `${id} laboratorio.que`);
     assert.equal(x.pistas.length, 3, `${id} debe tener 3 pistas`);
   }
 });

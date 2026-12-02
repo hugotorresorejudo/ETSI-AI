@@ -18,9 +18,9 @@ export const MISIONES = [
   M('2.4', 'b2', 2, 'Panel con batería', 'bateria', ['v', 'i', 'modo'], 'panel_carga', 'panel', 25),
   M('2.5', 'b2', 2, 'Panel con convertidor', 'convertidor', ['Pout', 'Pin', 'v_fc', 'i_fc', 'i_ft', 'v_ft'], 'convertidor', 'panel', 30),
   M('2.6', 'b2', 2, 'Examen de panel', null, [], 'panel_carga', 'panel', 40, true),
-  M('3.1', 'b3', 3, 'Tensiones armónicas', null, ['V1', 'Vk'], 'inversor_red', null, 15),
-  M('3.2', 'b3', 3, 'Corrientes y potencia', null, ['I1', 'Ik', 'P'], 'inversor_red', null, 20),
-  M('3.3', 'b3', 3, 'Factores de potencia', null, ['FP_inv', 'FP_red'], 'inversor_red', null, 20),
+  M('3.1', 'b3', 3, 'Tensiones armónicas', 'cuasicuadrada', ['V1', 'Vk'], 'inversor_red', null, 15),
+  M('3.2', 'b3', 3, 'Corrientes y potencia', 'cuasicuadrada', ['I1', 'Ik', 'P'], 'inversor_red', null, 20),
+  M('3.3', 'b3', 3, 'Factores de potencia', 'cuasicuadrada', ['FP_inv', 'FP_red'], 'inversor_red', null, 20),
   // 'phi' solo existe en la variante inverso_phi, no en cuadrada.
   M('3.4', 'b3', 3, 'Onda cuadrada completa', 'cuadrada', ['V1', 'Vk', 'I1', 'Ik', 'P', 'FP_inv', 'FP_red'], 'inversor_red', null, 30),
   M('3.5', 'b3', 3, 'Examen de inversor', null, [], 'inversor_red', null, 40, true),

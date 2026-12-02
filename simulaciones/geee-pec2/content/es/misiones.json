@@ -6,10 +6,6 @@
       "duracion": "unos diez minutos"
     },
     "concepto": "El nodo sensor no consume de forma constante: alterna modos con potencias distintas. La potencia media del ciclo es la energía consumida en un ciclo dividida por su duración total, así que cada modo pesa según el tiempo que dura. Un modo sin consumo cuenta en el tiempo, pero no aporta energía.",
-    "laboratorio": {
-      "titulo": "Línea temporal del ciclo",
-      "que": "Arrastra los bloques de modo para componer el ciclo. La gráfica muestra la energía acumulada y la potencia media que resulta."
-    },
     "enunciado": "El nodo sensor sigue este ciclo, que se repite sin interrupción: {param.modos}. Calcula la potencia media del ciclo en vatios y comprueba que la energía acumulada en un ciclo coincide con la suma de la energía de cada modo.",
     "pistas": [
       "Pregúntate qué modos consumen energía y cuánto dura el ciclo completo.",
@@ -25,10 +21,6 @@
       "duracion": "unos diez minutos"
     },
     "concepto": "La capacidad de una batería se mide en amperios hora: es la carga que puede entregar hasta agotarse. Con tensión aproximadamente constante, la energía del ciclo dividida por la tensión da la capacidad necesaria. La tensión en bornes baja con el estado de descarga y con la caída en la resistencia serie, así que el cálculo se hace con la tensión nominal.",
-    "laboratorio": {
-      "titulo": "Descarga de la batería",
-      "que": "Ajusta la capacidad hasta que la descarga llegue a la autonomía pedida sin agotarse antes."
-    },
     "enunciado": "El nodo sensor sigue el ciclo {param.modos} y lo alimenta una batería de tensión nominal {param.Vbat} V. Con la potencia media que has obtenido en la misión anterior, calcula la capacidad necesaria en amperios hora para que la batería dure {param.horas} h.",
     "pistas": [
       "Piensa en la batería como un depósito: la capacidad es cuánta carga cabe y la autonomía es cuánto dura.",
@@ -48,7 +40,6 @@
       "titulo": "Rejilla de celdas",
       "que": "Monta el pack añadiendo celdas en serie y ramas en paralelo. Compara su tensión, su capacidad y su corriente máxima con las de una sola celda."
     },
-    "enunciado": "La celda tiene una tensión nominal de {param.celda.V} V, una capacidad de {param.celda.C} F, una corriente máxima de {param.celda.Imax} A y una masa de {param.celda.m_g} g. Monta un pack que alcance una tensión máxima de {param.Vmax} V. Indica cuántas celdas van en serie en cada rama, cuántas ramas hay en paralelo y calcula la corriente máxima del conjunto.",
     "pistas": [
       "Piensa qué magnitud se suma en cada tipo de conexión: en serie acumula tensión y en paralelo acumula capacidad.",
       "La tensión del pack es el número de celdas en serie por la tensión de una celda. La corriente máxima es el número de ramas por la de una celda.",
@@ -63,11 +54,6 @@
       "duracion": "unos quince minutos"
     },
     "concepto": "La corriente de un supercondensador es su capacidad por la derivada de la tensión. Su tensión cae al entregar carga, así que no entrega la energía que almacena a tensión máxima, sino la que hay entre su tensión máxima y su tensión mínima de trabajo. Esa energía es la mitad de la capacidad por la diferencia entre los cuadrados de ambas tensiones.",
-    "laboratorio": {
-      "titulo": "Descarga a corriente variable",
-      "que": "Observa la caída de tensión del supercondensador al entregar carga y compara la energía almacenada con la energía útil entre dos tensiones."
-    },
-    "enunciado": "Un supercondensador de {param.celda.C} F trabaja entre una tensión máxima de {param.Vmax} V y una tensión mínima de {param.Vmin} V. Calcula la energía útil que puede entregar, en julios.",
     "pistas": [
       "Mira cómo cae la tensión a medida que el supercondensador entrega carga: no es constante.",
       "La energía útil es la mitad de la capacidad por la diferencia entre el cuadrado de la tensión máxima y el de la tensión mínima.",
@@ -120,11 +106,6 @@
       "duracion": "unos diez minutos"
     },
     "concepto": "La curva de un panel tiene dos tramos. A la izquierda el panel se comporta como fuente de corriente, con una corriente casi constante. A la derecha se comporta como fuente de tensión. El codo que los une es el punto de máxima potencia, donde el producto de tensión y corriente es mayor.",
-    "laboratorio": {
-      "titulo": "Curva I-V y P-V",
-      "que": "Mueve el codo de la curva y observa la curva de potencia. El punto de máxima potencia es el máximo de la curva P-V."
-    },
-    "enunciado": "El panel tiene una corriente de cortocircuito de {param.Isc} A, un codo con una tensión de {param.V1} V y una corriente de {param.I1} A, y una tensión de circuito abierto de {param.Voc} V. Localiza el punto de máxima potencia y calcula la potencia que entrega en ese punto.",
     "pistas": [
       "Mira la forma de la curva: hay un punto donde deja de ser un tramo de corriente y pasa a ser un tramo de tensión.",
       "La potencia en cada punto es la tensión por la corriente. En el codo, se obtiene con la tensión y la corriente del codo.",
@@ -143,7 +124,6 @@
       "titulo": "Asociación de módulos",
       "que": "Cambia el número de módulos en serie y en paralelo y compara la curva resultante con la curva objetivo."
     },
-    "enunciado": "Cada módulo tiene una tensión en el codo de {param.V1} V y una corriente en el codo de {param.I1} A. Asocia módulos iguales para que la curva resultante alcance el objetivo de tensión de {param.Voc} V y de corriente de {param.Isc} A. Indica cuántos módulos van en serie y cuántas ramas hay en paralelo.",
     "pistas": [
       "Piensa cómo se suman las tensiones cuando los módulos van uno detrás de otro, y qué pasa con la corriente.",
       "En serie, la tensión del conjunto es el número de módulos en serie por la tensión de uno. En paralelo, la corriente es el número de ramas por la de uno.",
@@ -162,7 +142,6 @@
       "titulo": "Equivalentes del panel",
       "que": "Elige un punto de la curva, ajusta la fuente y la resistencia del equivalente y comprueba que la curva equivalente coincide con la del panel en ese tramo."
     },
-    "enunciado": "El panel tiene una corriente de cortocircuito de {param.Isc} A, un codo con una tensión de {param.V1} V y una corriente de {param.I1} A, y una tensión de circuito abierto de {param.Voc} V. Calcula la resistencia del equivalente Norton del panel e indica en qué tramo de la curva es válido.",
     "pistas": [
       "El equivalente Norton tiene una fuente de corriente en paralelo con una resistencia. Esa resistencia sale de la pendiente del tramo de corriente.",
       "La resistencia Norton es la tensión del codo entre la diferencia de la corriente de cortocircuito y la corriente del codo. Para el Thevenin, cambia la corriente por la tensión de circuito abierto.",
@@ -234,11 +213,6 @@
       "duracion": "unos diez minutos"
     },
     "concepto": "Una onda cuadrada simétrica se descompone en senoidales de orden impar. La amplitud pico del armónico de orden n es cuatro veces la amplitud de la cuadrada entre n pi. El valor eficaz total es la raíz de la suma de los cuadrados de los eficaces de cada armónico, y la distorsión armónica total compara los armónicos con el fundamental.",
-    "laboratorio": {
-      "titulo": "Suma de armónicos",
-      "que": "Activa los armónicos uno a uno y compara la suma con la onda cuadrada de referencia. Observa cómo baja la amplitud al subir el orden."
-    },
-    "enunciado": "Un inversor genera una onda cuadrada de amplitud {param.VDC} V, que oscila entre esa tensión positiva y su opuesta. Descompón la onda en armónicos y calcula la amplitud pico del fundamental y la del armónico de orden {param.k}. Indica qué órdenes aparecen en la serie.",
     "pistas": [
       "Fíjate en el espectro: solo aparecen barras en los órdenes impares.",
       "La amplitud pico del armónico de orden n es cuatro veces la amplitud de la cuadrada entre n pi. Para el fundamental, n vale uno.",
@@ -253,11 +227,6 @@
       "duracion": "unos quince minutos"
     },
     "concepto": "Con armónicos, la potencia activa no se obtiene multiplicando tensión y corriente eficaces. Cada orden aporta potencia solo si aparece en tensión y en corriente, y la potencia activa total es la suma de las potencias de cada orden. Un armónico que no tiene pareja en la otra magnitud no aporta potencia media.",
-    "laboratorio": {
-      "titulo": "Emparejar armónicos",
-      "que": "Elige los armónicos de tensión y de corriente con sus desfases. La potencia se acumula orden a orden y muestra qué pareja aporta."
-    },
-    "enunciado": "Una tensión tiene fundamental y tercer armónico, y una corriente tiene solo el fundamental. El objetivo es una potencia activa de {param.P} W. Ajusta los valores eficaces y los desfases, calcula la potencia activa total y justifica qué armónico no aporta potencia.",
     "pistas": [
       "Pregunta primero si los dos armónicos que comparas tienen la misma frecuencia.",
       "La potencia activa es la suma, orden a orden, del producto de tensión, corriente y coseno del desfase, solo para los órdenes presentes en ambas magnitudes.",
@@ -272,11 +241,6 @@
       "duracion": "unos quince minutos"
     },
     "concepto": "El factor de potencia es la relación entre la potencia activa y la aparente. Con tensión senoidal se descompone en un factor de distorsión, que relaciona la corriente del fundamental con la eficaz total, y un factor de desplazamiento, que es el coseno del desfase del fundamental. Aunque el fundamental esté en fase, la distorsión reduce el factor de potencia.",
-    "laboratorio": {
-      "titulo": "Forma de la corriente",
-      "que": "Compara la corriente senoidal desfasada, la cuadrada y la cuadrada con ángulo alfa. Observa cómo cambian la distorsión y el factor de potencia al variar cada una."
-    },
-    "enunciado": "La corriente de un rectificador es una cuadrada con un tramo nulo de {param.alpha} grados en cada extremo del semiciclo, y su fundamental está desfasado {param.phi} grados respecto a la tensión de red. Calcula el factor de potencia y explica qué parte de su caída se debe al desfase y qué parte a la distorsión.",
     "pistas": [
       "Piensa qué parte de la corriente transporta potencia activa y cuál solo aumenta la aparente.",
       "El factor de potencia es el coseno del desfase del fundamental dividido por la raíz de uno más la distorsión total, elevada al cuadrado.",
@@ -291,10 +255,6 @@
       "duracion": "unos veinte minutos"
     },
     "concepto": "La bobina actúa como impedancia de acoplo entre el inversor y la red. La corriente del fundamental es la diferencia fasorial entre la tensión del inversor y la de red, dividida por la reactancia de la bobina. Solo el fundamental aporta potencia activa, porque la red es senoidal.",
-    "laboratorio": {
-      "titulo": "Inversor conectado a red",
-      "que": "Mueve el ángulo del inversor y observa a la vez el diagrama fasorial, la corriente y la potencia que se entrega a la red."
-    },
     "enunciado": "Un inversor de onda cuadrada de amplitud {param.VDC} V se conecta a una red de {param.Vred} V eficaces y {param.f} Hz a través de una bobina de {param.L_mH} mH. Su onda va desfasada {param.phi} grados respecto a la red. Calcula la potencia activa entregada a la red y los factores de potencia del inversor y de la red.",
     "pistas": [
       "Dibuja los fasores de la tensión del inversor y de la red, y mira cuál es su diferencia.",
@@ -310,10 +270,6 @@
       "duracion": "unos veinte minutos"
     },
     "concepto": "En el examen, el ejercicio del inversor se resuelve en un orden fijo: tensiones de cada armónico, corrientes del fundamental y del armónico, potencia activa y, por último, los dos factores de potencia. Cada apartado tiene su peso en la nota.",
-    "laboratorio": {
-      "titulo": "Ejercicio completo",
-      "que": "Resuelve el ejercicio del inversor de principio a fin. El sistema solo señala los errores cuando compruebas cada apartado."
-    },
     "enunciado": "Un inversor genera una onda cuadrada de amplitud {param.VDC} V con un tramo nulo de {param.alpha} grados en cada extremo de semiciclo. La onda se conecta a una red de {param.Vred} V eficaces y {param.f} Hz mediante una bobina de {param.L_mH} mH, con un desfase de {param.phi} grados respecto a la red. Calcula la tensión eficaz del fundamental, la del armónico de orden {param.k}, las corrientes eficaces del fundamental y de ese armónico, la potencia activa y los factores de potencia del inversor y de la red. Para la corriente eficaz total usa solo los dos primeros armónicos no nulos.",
     "pistas": [
       "Repasa el enunciado: qué pide cada apartado y cuál es su peso en la nota.",
