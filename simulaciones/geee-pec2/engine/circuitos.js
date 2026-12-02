@@ -154,13 +154,13 @@ function panel_tres_cargas(p = {}) {
 }
 
 function convertidor(p = {}) {
-  return circ('convertidor', 13, 6, [
+  return circ('convertidor', 12, 6, [
     sym('pv1', 'pv', [1, 1.5], [1, 4.5]), texto('tp', 2.6, 3, quita(u(p, 'Isc', 'A', 'I_sc'), u(p, 'Voc', 'V', 'V_oc'))),
-    wire('w1', [1, 1.5], [4, 1.5]), wire('w2', [1, 4.5], [4, 4.5]),
-    box('box1', 4, 0.8, 3.2, 4.4, ['Convertidor', 'DC/DC', p.eta == null ? 'η' : `η = ${fmt(p.eta)} %`]),
-    wire('w3', [7.2, 1.5], [10, 1.5]), wire('w4', [7.2, 4.5], [10, 4.5]),
-    flecha('i1', [8, 1.05], [9.2, 1.05]), texto('ti', 8.6, 0.5, [p.Iout == null ? 'I_out' : `I_out = ${fmt(p.Iout)} A`]),
-    sym('bat1', 'battery', [10, 1.5], [10, 4.5], u(p, 'Vbat', 'V', 'V_bat'), 'abajo'),
+    wire('w1', [1, 1.5], [3.8, 1.5]), wire('w2', [1, 4.5], [3.8, 4.5]),
+    box('box1', 3.8, 0.8, 2.8, 4.4, ['Convertidor', 'DC/DC', p.eta == null ? 'η' : `η = ${fmt(p.eta)} %`]),
+    wire('w3', [6.6, 1.5], [9.2, 1.5]), wire('w4', [6.6, 4.5], [9.2, 4.5]),
+    flecha('i1', [7.4, 1.05], [8.6, 1.05]), texto('ti', 8, 0.5, [p.Iout == null ? 'I_out' : `I_out = ${fmt(p.Iout)} A`]),
+    sym('bat1', 'battery', [9.2, 1.5], [9.2, 4.5], u(p, 'Vbat', 'V', 'V_bat'), 'abajo'),
   ], { Pout: ['bat1', 'box1'], Pin: ['pv1', 'box1'], v_fc: ['pv1'], i_fc: ['pv1'], v_ft: ['box1'], i_ft: ['box1'] });
 }
 
@@ -186,18 +186,19 @@ function armonicos(p = {}) {
 }
 
 function inversor_red(p = {}) {
-  return circ('inversor_red', 17, 6, [
+  return circ('inversor_red', 12.5, 6.25, [
     sym('bat1', 'battery', [1, 1.5], [1, 4.5], u(p, 'VDC', 'V', 'V_DC'), 'abajo'),
-    wire('w1', [1, 1.5], [4.2, 1.5]), wire('w2', [1, 4.5], [4.2, 4.5]),
-    box('box1', 4.2, 0.8, 3, 4.4, ['Inversor', 'onda', 'cuadrada']),
-    wire('w3', [7.2, 1.5], [7.8, 1.5]),
-    sym('L1', 'L', [7.8, 1.5], [10.8, 1.5], p.L_mH == null ? 'L' : `L = ${fmt(p.L_mH)} mH`, 'arriba'),
-    flecha('i1', [8.6, 2.1], [10, 2.1]), texto('ti', 9.3, 2.6, ['i_1']),
-    wire('w4', [10.8, 1.5], [12.2, 1.5]),
-    sym('red', 'ac', [12.2, 1.5], [12.2, 4.5], quita(u(p, 'Vred', 'V', 'v_red'), p.f == null ? null : `${fmt(p.f)} Hz`).join(', ') || 'v_red', 'abajo'),
-    wire('w5', [7.2, 4.5], [12.2, 4.5]),
-    texto('tv', 7.7, 3, ['v_inv']),
-  ], { V1: ['box1'], Vk: ['box1'], I1: ['L1', 'i1'], Ik: ['L1', 'i1'], P: ['red'], FP_inv: ['box1'], FP_red: ['red'], phi: ['L1'] });
+    wire('w1', [1, 1.5], [3.6, 1.5]), wire('w2', [1, 4.5], [3.6, 4.5]),
+    box('box1', 3.6, 0.8, 2.3, 4.4, ['Inversor', 'onda', 'cuadrada']),
+    wire('w3', [5.9, 1.5], [6.4, 1.5]),
+    sym('L1', 'L', [6.4, 1.5], [8.8, 1.5], p.L_mH == null ? 'L' : `L = ${fmt(p.L_mH)} mH`, 'arriba'),
+    flecha('i1', [7, 2.1], [8.2, 2.1]), texto('ti', 7.6, 2.6, ['i_1']),
+    wire('w4', [8.8, 1.5], [9.2, 1.5]),
+    sym('red', 'ac', [9.2, 1.5], [9.2, 4.5], u(p, 'Vred', 'V', 'v_red') || 'v_red', 'abajo'),
+    texto('tf', 10.4, 3.6, p.f == null ? [] : [`${fmt(p.f)} Hz`]),
+    wire('w5', [5.9, 4.5], [9.2, 4.5]),
+    texto('tv', 6.5, 3, ['v_inv']),
+  ].filter((e) => e.t !== 'texto' || e.lineas.length), { V1: ['box1'], Vk: ['box1'], I1: ['L1', 'i1'], Ik: ['L1', 'i1'], P: ['red'], FP_inv: ['box1'], FP_red: ['red'], phi: ['L1'] });
 }
 
 export const CIRCUITOS = { nodo, pack, celda_sc, banco_sc, panel_carga, modulos, equivalentes, panel_tres_cargas, convertidor, puente, armonicos, inversor_red };

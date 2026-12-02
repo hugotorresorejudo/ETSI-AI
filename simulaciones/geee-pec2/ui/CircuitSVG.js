@@ -7,7 +7,7 @@ const n = (v) => Math.round(v * 100) / 100;
 
 // "V_bat" -> V con subíndice bat.
 function rico(s) {
-  return esc(s).replace(/_([A-Za-z0-9]+)/g, '<tspan font-size="9" dy="3">$1</tspan><tspan dy="-3"></tspan>');
+  return esc(s).replace(/_([A-Za-z0-9]+)/g, '<tspan font-size="11.5" dy="3">$1</tspan><tspan dy="-3"></tspan>');
 }
 function txt(x, y, lineas, ancla, color, tam = 12) {
   const y0 = y - ((lineas.length - 1) * ALTO_LINEA) / 2;
@@ -57,7 +57,7 @@ function dibuja(e, col, sw) {
 export function circuitoASvg(c, { destacar = [], ancho } = {}) {
   const set = new Set(destacar);
   const W = c.w * PX, H = c.h * PX;
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${ancho ? ` width="${ancho}"` : ''} role="img" aria-label="${esc(`Esquema del circuito ${c.id}`)}" font-family="Inter, system-ui, sans-serif">`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${ancho ? ` width="${ancho}"` : ` style="width:100%;max-width:${W}px;min-width:${Math.round(W * 0.9)}px;max-height:none"`} role="img" aria-label="${esc(`Esquema del circuito ${c.id}`)}" font-family="Inter, system-ui, sans-serif">`;
   s += `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
   for (const e of c.elementos) {
     const hl = set.has(e.id);

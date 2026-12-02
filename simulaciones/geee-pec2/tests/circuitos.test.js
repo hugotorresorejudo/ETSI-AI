@@ -71,3 +71,7 @@ test('pack: rejilla 2x2 genérica o min(n,3) con pie exacto', () => {
 test('equivalentes tiene bornes abiertos', () => {
   assert.equal(tipos(CIRCUITOS.equivalentes({})).filter((x) => x === 'borne').length, 4);
 });
+
+test('esquemas de las misiones: relación de aspecto como máximo 2:1', () => {
+  for (const m of MISIONES) { const c = CIRCUITOS[m.circuito](EJ); assert.ok(c.w / c.h <= 2, `${m.circuito} ${c.w}x${c.h}`); }
+});
