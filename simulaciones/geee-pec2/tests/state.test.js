@@ -1,6 +1,6 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { cargar, guardar, marcarNivel, registrarSimulacro, reiniciar, guardarResultado, _olvidarMemoria, CLAVE } from '../state.js';
+import { cargar, guardar, marcarNivel, registrarSimulacro, reiniciar, guardarResultado, _olvidarMemoria, CLAVE, CLAVE_V2, registrarIntento, rangoDe, xpMision, erroresFrecuentes } from '../state.js';
 
 function almacenFalso() {
   const m = new Map();
@@ -28,7 +28,7 @@ test('guardar y cargar hacen un viaje de ida y vuelta por el almacén', () => {
   const e = cargar();
   e.ajustes.narrativa = false;
   guardar(e);
-  assert.ok(globalThis.localStorage._m.has(CLAVE));
+  assert.ok(globalThis.localStorage._m.has(CLAVE_V2));
   _olvidarMemoria();
   assert.equal(cargar().ajustes.narrativa, false);
 });
@@ -52,7 +52,7 @@ test('sin localStorage definido tampoco falla', () => {
 });
 
 test('JSON corrupto en el almacén cae al estado por defecto', () => {
-  globalThis.localStorage.setItem(CLAVE, '{no es json');
+  globalThis.localStorage.setItem(CLAVE_V2, '{no es json');
   _olvidarMemoria();
   assert.deepEqual(cargar().niveles, {});
 });
@@ -108,4 +108,61 @@ test('cargar rellena los campos que falten en datos antiguos', () => {
   const e = cargar();
   assert.deepEqual(e.ajustes, { narrativa: true, cronometro: true });
   assert.equal(e.niveles['1.1'].estrellas, 1);
+});
+
+const v1 = { niveles: { '1.1': { estrellas: 3, intentos: 2 }, '9.9': { estrellas: 3, intentos: 1 } },
+  simulacros: [{ seeds: ['a'], respuestas: {}, nota: 6, fecha: '2026-11-01' }], ajustes: { narrativa: false, cronometro: true } };
+
+test('migra v1 a v2 sin borrar la clave v1', () => {
+  const txt = JSON.stringify(v1);
+  globalThis.localStorage.setItem(CLAVE, txt);
+  const e = cargar();
+  assert.equal(e.v, 2);
+  assert.equal(e.misiones['1.1'].estrellas, 3);
+  assert.equal(e.misiones['9.9'], undefined);
+  assert.equal(e.simulacros.length, 1);
+  assert.equal(e.ajustes.narrativa, false);
+  assert.equal(e.xp, 50);
+  guardar(e);
+  assert.equal(globalThis.localStorage.getItem(CLAVE), txt);
+});
+
+test('migra el fixture v1 real', async () => {
+  const { readFileSync } = await import('node:fs');
+  const dir = new URL('./fixtures/state-v1.json', import.meta.url);
+  globalThis.localStorage.setItem(CLAVE, readFileSync(dir, 'utf8'));
+  assert.equal(cargar().misiones['2.1'].estrellas, 2);
+});
+
+test('v2 corrupto cae a v1', () => {
+  globalThis.localStorage.setItem(CLAVE_V2, '{roto');
+  globalThis.localStorage.setItem(CLAVE, JSON.stringify(v1));
+  assert.equal(cargar().misiones['1.1'].estrellas, 3);
+});
+
+test('rangos y xp', () => {
+  assert.equal(rangoDe(0), 'Ingeniera junior');
+  assert.equal(rangoDe(250), 'Ingeniera');
+  assert.equal(rangoDe(600), 'Ingeniera sénior');
+  assert.equal(rangoDe(999), 'Ingeniera sénior');
+  assert.equal(rangoDe(1000), 'Jefa de estación');
+  assert.equal(xpMision(3, 1), 50);
+  assert.equal(xpMision(3, 3), 80);
+});
+
+test('registrarIntento da XP, insignia al completar zona y cuenta errores', () => {
+  const ids = ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'];
+  let r;
+  ids.forEach((id, i) => { r = registrarIntento({ id, estrellas: 2, nota: 0.7, erroresIds: i ? [] : ['b1.sin_vmin'] }); });
+  assert.equal(r.insigniaNueva, 'b1');
+  assert.equal(r.xpGanado, 33);
+  assert.equal(cargar().xp, 200);
+  assert.equal(registrarIntento({ id: '1.1', estrellas: 3, nota: 1, erroresIds: ['b1.sin_vmin'] }).insigniaNueva, null);
+  assert.deepEqual(erroresFrecuentes(1), [{ id: 'b1.sin_vmin', veces: 2 }]);
+});
+
+test('registrarIntento funciona con localStorage roto', () => {
+  globalThis.localStorage = almacenRoto();
+  _olvidarMemoria();
+  assert.equal(registrarIntento({ id: '3.1', estrellas: 3, nota: 1, erroresIds: [] }).xpGanado, 80 / 1);
 });
