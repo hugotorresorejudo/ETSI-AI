@@ -35,6 +35,7 @@ function dibuja(e, col, sw) {
     return r + txt(e.x + e.w / 2, e.y + e.h / 2, e.lineas, 'middle', MARINO);
   }
   if (e.t === 'texto') return txt(e.x, e.y, e.lineas, 'middle', MARINO);
+  if (e.t === 'borne') return `<circle cx="${e.pts[0][0] * PX}" cy="${e.pts[0][1] * PX}" r="3.5" fill="#FFFFFF" ${a}/>`;
   const [x0, y0] = e.de.map((v) => v * PX), [x1, y1] = e.a.map((v) => v * PX);
   if (e.t === 'flecha') {
     const d = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / d, uy = (y1 - y0) / d;

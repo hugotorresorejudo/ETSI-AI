@@ -11,6 +11,7 @@ const wire = (id, ...pts) => ({ id, t: 'wire', pts });
 const sym = (id, t, de, a, etiqueta, lado) => ({ id, t, de, a, ...(etiqueta ? { etiqueta } : {}), ...(lado ? { lado } : {}) });
 const box = (id, x, y, w, h, lineas) => ({ id, t: 'box', x, y, w, h, lineas });
 const texto = (id, x, y, lineas) => ({ id, t: 'texto', x, y, lineas });
+const borne = (id, x, y) => ({ id, t: 'borne', pts: [[x, y]] });
 const flecha = (id, de, a) => ({ id, t: 'flecha', de, a });
 const circ = (id, w, h, elementos, pasos = {}) => ({ id, w, h, elementos, pasos });
 
@@ -56,21 +57,29 @@ function nodo(p = {}) {
 }
 
 function pack(p = {}) {
-  return circ('pack', 10, 6, [
-    sym('bat1', 'battery', [1, 1.5], [1, 4.5], u(p, 'Vbat', 'V', 'V_bat'), 'abajo'),
-    wire('w0', [1, 1.5], [6, 1.5]), wire('w2', [1, 4.5], [6, 4.5]),
-    box('box1', 6, 0.7, 3, 4.5, ['Nodo', 'sensor', 'P(t)']),
-    ...(p.horas == null ? [] : [texto('th', 3.5, 5.4, [`Autonomía ${fmt(p.horas)} h`])]),
-  ], { Pmed: ['box1'], C_Ah: ['bat1'] });
+  const ns = p.ns ? Math.min(p.ns, 3) : 2, np = p.np ? Math.min(p.np, 3) : 2;
+  const els = [];
+  for (let j = 0; j < np; j++) {
+    const x = 1 + j * 1.8;
+    for (let i = 0; i < ns; i++) els.push(sym(`B${j}_${i}`, 'battery', [x, 1.5 + i * 1.5], [x, 3 + i * 1.5]));
+  }
+  const yb = 1.5 + ns * 1.5, xf = 1 + (np - 1) * 1.8, xl = xf + 2.4;
+  els.push(wire('wt', [1, 1.5], [xl, 1.5]), wire('wb', [1, yb], [xl, yb]), sym('carga', 'R', [xl, 1.5], [xl, yb], 'Carga', 'abajo'));
+  els.push(texto('tn', (1 + xf) / 2 + 0.3, yb + 0.8, [p.ns && p.np ? `n_s = ${p.ns}, n_p = ${p.np}` : 'n_s x n_p']));
+  if (p.Vbat != null) els.push(texto('tv', (1 + xf) / 2 + 0.3, 0.7, [u(p, 'Vbat', 'V', 'V_bat')]));
+  return circ('pack', xl + 3, yb + 1.5, els, { Pmed: ['carga'], C_Ah: ['B0_0'] });
 }
 
 function celda_sc(p = {}) {
   const c = p.celda || {};
-  const l = quita(u(c, 'V', 'V'), u(c, 'C', 'F'), u(c, 'Imax', 'A', 'I_max'), u(c, 'm_g', 'g', 'm'));
-  return circ('celda_sc', 8, 5, [
-    sym('C1', 'C', [1.5, 1], [1.5, 4]), wire('w1', [1.5, 1], [3, 1]), wire('w2', [1.5, 4], [3, 4]),
-    texto('tc', 5, 2.5, l.length ? l : ['Celda']),
-  ], { ns: ['C1'], np: ['C1'], n: ['C1'], peso: ['C1'], Imax: ['C1'] });
+  const fuente = c.V == null ? 'V' : u(c, 'V', 'V');
+  return circ('celda_sc', 11, 6, [
+    sym('V1', 'V', [1, 1.5], [1, 4.5], fuente, 'abajo'),
+    sym('Rs', 'R', [1, 1.5], [5, 1.5], p.Rs == null ? 'R_s' : u(p, 'Rs', 'Ω', 'R_s'), 'arriba'),
+    wire('w1', [5, 1.5], [8, 1.5]), sym('C1', 'C', [8, 1.5], [8, 4.5], u(c, 'C', 'F', 'C'), 'abajo'),
+    wire('w2', [1, 4.5], [8, 4.5]),
+    ...(c.Imax == null ? [] : [texto('ti', 5, 3, [u(c, 'Imax', 'A', 'I_max')])]),
+  ], { ns: ['C1'], np: ['C1'], n: ['C1'], peso: ['C1'], Imax: ['C1', 'Rs'] });
 }
 
 function banco_sc(p = {}) {
@@ -126,22 +135,22 @@ function equivalentes(p = {}) {
   return circ('equivalentes', 15, 6, [
     sym('IN', 'I', [1, 1.5], [1, 4.5], 'I_N = I_sc', 'abajo'),
     wire('a1', [1, 1.5], [3.5, 1.5]), sym('RN', 'R', [3.5, 1.5], [3.5, 4.5], 'R_N', 'abajo'), wire('a2', [3.5, 4.5], [1, 4.5]),
-    wire('a3', [3.5, 1.5], [5.5, 1.5]), wire('a4', [3.5, 4.5], [5.5, 4.5]),
+    wire('a3', [3.5, 1.5], [5.5, 1.5]), wire('a4', [3.5, 4.5], [5.5, 4.5]), borne('o1', 5.5, 1.5), borne('o2', 5.5, 4.5),
     texto('tN', 3, 5.5, ['Equivalente Norton']),
     sym('Vth', 'V', [8.5, 1.5], [8.5, 4.5], 'V_th = V_oc', 'abajo'),
     sym('Rth', 'R', [8.5, 1.5], [12.5, 1.5], 'R_th', 'arriba'), wire('b1', [12.5, 1.5], [13.5, 1.5]),
-    wire('b2', [8.5, 4.5], [13.5, 4.5]), texto('tT', 11, 5.5, ['Equivalente Thevenin']),
+    wire('b2', [8.5, 4.5], [13.5, 4.5]), borne('o3', 13.5, 1.5), borne('o4', 13.5, 4.5), texto('tT', 11, 5.5, ['Equivalente Thevenin']),
   ]);
 }
 
 function panel_tres_cargas(p = {}) {
-  return circ('panel_tres_cargas', 12, 6, [
-    sym('pv1', 'pv', [1, 1.5], [1, 4.5]),
-    wire('w1', [1, 1.5], [10, 1.5]), wire('w2', [1, 4.5], [10, 4.5]),
-    sym('R1', 'R', [4, 1.5], [4, 4.5], 'R', 'abajo'),
-    sym('I1', 'I', [7, 1.5], [7, 4.5], 'I_L', 'abajo'),
-    sym('B1', 'battery', [10, 1.5], [10, 4.5], 'V_bat', 'arriba'),
-  ], { v: ['pv1'], i: ['pv1'], modo: ['B1'] });
+  const t = p.carga;
+  const carga = t === 'corriente' ? sym('carga', 'I', [6, 1.5], [6, 4.5], u(p, 'IL', 'A', 'I_L') || 'I_L', 'abajo')
+    : t === 'resistencia' ? sym('carga', 'R', [6, 1.5], [6, 4.5], u(p, 'RL', 'Ω', 'R') || 'R', 'abajo')
+    : sym('carga', 'battery', [6, 1.5], [6, 4.5], u(p, 'Vbat', 'V', 'V_bat') || 'V_bat', 'abajo');
+  return circ('panel_tres_cargas', 10, 6, [
+    sym('pv1', 'pv', [1, 1.5], [1, 4.5]), wire('w1', [1, 1.5], [6, 1.5]), wire('w2', [1, 4.5], [6, 4.5]), carga,
+  ], { v: ['pv1', 'carga'], i: ['pv1', 'carga'], modo: ['carga'] });
 }
 
 function convertidor(p = {}) {
@@ -166,11 +175,14 @@ function puente(p = {}) {
 }
 
 function armonicos(p = {}) {
-  return circ('armonicos', 11, 5, [
-    box('box1', 1, 0.8, 4, 3.4, ['Onda cuadrada', u(p, 'VDC', 'V', 'V_DC') || 'V_DC', `Armónico ${p.k == null ? 'k' : 'k = ' + fmt(p.k)}`]),
-    wire('w1', [5, 2.5], [7, 2.5]), flecha('f1', [5.3, 2], [6.7, 2]),
-    texto('tk', 8.5, 2.5, ['V_k', 'k = 1, 3, 5...']),
-  ], { V1: ['box1'], Vk: ['box1', 'tk'] });
+  return circ('armonicos', 15, 6, [
+    sym('src', 'ac', [1, 1.5], [1, 4.5], quita(u(p, 'VDC', 'V', 'V_DC')).join('') || 'v(t)', 'abajo'),
+    sym('L1', 'L', [1, 1.5], [5, 1.5], p.L_mH == null ? 'L' : `L = ${fmt(p.L_mH)} mH`, 'arriba'),
+    wire('w1', [5, 1.5], [7, 1.5]), sym('R1', 'R', [7, 1.5], [7, 4.5], p.R == null ? 'R' : u(p, 'R', 'Ω'), 'abajo'),
+    wire('w2', [1, 4.5], [7, 4.5]),
+    flecha('i1', [2.3, 2.05], [3.7, 2.05]), texto('ti', 3, 2.55, ['i(t)']),
+    texto('tv', 11, 3, ['v(t) = Σ v_k', p.k == null ? 'k = 1, 3, 5...' : `k = ${fmt(p.k)}`]),
+  ], { V1: ['src'], Vk: ['src', 'tv'], I1: ['L1', 'i1'], Ik: ['L1', 'i1'] });
 }
 
 function inversor_red(p = {}) {

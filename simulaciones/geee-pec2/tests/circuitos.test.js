@@ -41,3 +41,33 @@ test('los pasos apuntan a elementos existentes', () => {
     for (const [paso, els] of Object.entries(c.pasos)) for (const e of els) assert.ok(ids.has(e), `${id}.${paso}.${e}`);
   }
 });
+
+const tipos = (c) => c.elementos.map((e) => e.t);
+test('celda_sc: lazo cerrado fuente + Rs + C', () => {
+  const t = tipos(CIRCUITOS.celda_sc(EJ));
+  for (const k of ['V', 'R', 'C']) assert.ok(t.includes(k), k);
+});
+test('armonicos: fuente ac + L + flecha i(t) + v(t) = Σ v_k', () => {
+  const c = CIRCUITOS.armonicos(EJ), t = tipos(c);
+  for (const k of ['ac', 'L', 'flecha']) assert.ok(t.includes(k), k);
+  assert.ok(JSON.stringify(c).includes('Σ v_k'));
+});
+test('panel_tres_cargas dibuja solo la carga pedida', () => {
+  for (const [carga, t] of [[undefined, 'battery'], ['bateria', 'battery'], ['corriente', 'I'], ['resistencia', 'R']]) {
+    const ts = tipos(CIRCUITOS.panel_tres_cargas({ ...EJ, carga })).filter((x) => ['battery', 'I', 'R'].includes(x));
+    assert.deepEqual(ts, [t]);
+  }
+});
+test('pack: rejilla 2x2 genérica o min(n,3) con pie exacto', () => {
+  const cuenta = (c) => c.elementos.filter((e) => e.t === 'battery').length;
+  const g = CIRCUITOS.pack({});
+  assert.equal(cuenta(g), 4);
+  assert.ok(JSON.stringify(g).includes('n_s x n_p'));
+  assert.ok(!JSON.stringify(g).includes('Nodo'));
+  const c = CIRCUITOS.pack({ ns: 5, np: 2 });
+  assert.equal(cuenta(c), 6);
+  assert.ok(JSON.stringify(c).includes('n_s = 5, n_p = 2'));
+});
+test('equivalentes tiene bornes abiertos', () => {
+  assert.equal(tipos(CIRCUITOS.equivalentes({})).filter((x) => x === 'borne').length, 4);
+});
