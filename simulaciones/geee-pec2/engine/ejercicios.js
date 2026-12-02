@@ -356,3 +356,12 @@ export function corregir(ej, respuestas = {}) {
   }
   return { pasos, nota: Math.min(ej.puntos, Math.round(nota * 1e9) / 1e9) };
 }
+
+// Corrección de un subconjunto de pasos (misiones): los pasos ocultos no puntúan y el peso se renormaliza.
+export function corregirSub(ej, ids, respuestas = {}) {
+  const r = corregir(ej, Object.fromEntries(ids.map((id) => [id, respuestas ? respuestas[id] : undefined])));
+  const vis = ej.pasos.filter((p) => ids.includes(p.id));
+  const total = vis.reduce((s, p) => s + p.peso, 0);
+  const ganado = vis.reduce((s, p) => s + (r.pasos[p.id].estado === 'ok' ? p.peso : 0), 0);
+  return { pasos: Object.fromEntries(vis.map((p) => [p.id, r.pasos[p.id]])), nota: total > 0 ? Math.min(1, ganado / total) : 0 };
+}
