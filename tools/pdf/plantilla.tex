@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{helvet}\usepackage{sansmath}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,xcolor,graphicx,fancyhdr,tcolorbox,array}
+\definecolor{navy}{HTML}{0B2545}\definecolor{sky}{HTML}{00A8E8}\definecolor{gris}{HTML}{4F6279}
+\definecolor{tarjeta}{HTML}{F3F6F9}\definecolor{linea}{HTML}{DCE3EA}
+\usepackage[american]{circuitikz}
+\ctikzset{bipoles/length=0.95cm,voltage=straight,current/distance=1}
+\color{navy}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sansmath
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{gris}\scriptsize @@CAB@@}\fancyhead[R]{\color{gris}\scriptsize @@TIPO@@}
+\renewcommand{\headrulewidth}{1.2pt}\renewcommand{\headrule}{\hbox to\headwidth{\color{sky}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\color{gris}\scriptsize Material no oficial}\fancyfoot[R]{\color{gris}\scriptsize Versión v1.0 | pág. \thepage}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\seccion}[1]{\par\vspace{4pt}{\color{gris}\scriptsize\bfseries\MakeUppercase{#1}}\par\nopagebreak}
+\newtcolorbox{tarjeta}{colback=tarjeta,colframe=linea,boxrule=0.6pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{marco}{colback=white,colframe=linea,boxrule=0.6pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+% iconos de la portada (trazo marino)
+\newcommand{\ico}[1]{\begin{tikzpicture}[line width=0.7pt,color=navy,baseline=-0.6ex]\ifcase#1\relax
+\draw (0,-.3) rectangle (.5,.3) (.12,-.3)--(.12,.3);\or
+\foreach \y in {-.2,0,.2}{\draw (0,\y)--(.5,\y);}\or
+\draw (.25,.25)--(.55,.1)--(.25,-.05)--(-.05,.1)--cycle (.1,-.03)--(.1,-.2)..controls (.2,-.3) and (.3,-.3)..(.4,-.2)--(.4,-.03);\or
+\draw (0,-.3) rectangle (.5,.05) (-.03,.05)--(.25,.3)--(.53,.05) \foreach \x in {.1,.25,.4}{(\x,-.3)--(\x,.05)};\or
+\draw (.25,.12) circle (.1) (.05,-.3)..controls (.05,-.05) and (.45,-.05)..(.45,-.3);\or
+\draw (0,-.3) rectangle (.5,.25) (0,.1)--(.5,.1) (.12,.2)--(.12,.32) (.38,.2)--(.38,.32);\fi\end{tikzpicture}}
+\newcommand{\fila}[2]{\noindent\makebox[1.1cm][l]{\ico{#1}}{\bfseries\small #2}\par\vspace{6pt}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\includegraphics[height=1.55cm]{@@LOGO@@}\hfill{\color{gris}\scriptsize\bfseries Biblioteca Virtual MUIEN}\par
+{\color{sky}\rule{\linewidth}{0.8pt}}\par\vspace{18pt}
+{\fontsize{26}{30}\selectfont\bfseries @@PORTADA_TITULO@@}\par\vspace{16pt}
+@@FILAS@@
+\vfill
+{\color{navy}\rule{\linewidth}{0.5pt}}\par\vspace{-3pt}
+{\scriptsize\bfseries ETSI-AI Open Lab | Biblioteca Virtual MUIEN}\par\vspace{-4pt}
+{\fontsize{6}{8}\selectfont Elaborado con IA a partir del material de la asignatura. Material no oficial.\hfill\bfseries Versión v1.0}
+\newpage
+@@CUERPO@@
+\end{document}
