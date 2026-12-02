@@ -9,6 +9,7 @@ import { rellenar } from '../../simulaciones/geee-pec2/content.js';
 import { MISIONES, misionPorId, generarReto } from '../../simulaciones/geee-pec2/engine/misiones.js';
 import { GENERADORES } from '../../simulaciones/geee-pec2/engine/ejercicios.js';
 import { CIRCUITOS } from '../../simulaciones/geee-pec2/engine/circuitos.js';
+import { SEMILLAS_SIM } from '../../simulaciones/geee-pec2/screens/simulacro.js';
 import { tx, circuitoEntorno } from './circuitikz.js';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -64,7 +65,7 @@ export function reto2tex(id, seed = `pec2-${id}`, { logo = LOGO } = {}) {
     cuerpo: ejercicioTex(ej, pasos, m.circuito, `Reto ${id}. ${tx(m.titulo)}`) });
 }
 
-const SIM = [['b1', 'pec2-sim-b1', 'banco_sc'], ['b2', 'pec2-sim-b2', 'panel_carga'], ['b3', 'pec2-sim-b3', 'inversor_red']];
+const SIM = [['b1', SEMILLAS_SIM.b1, 'banco_sc'], ['b2', SEMILLAS_SIM.b2, 'panel_carga'], ['b3', SEMILLAS_SIM.b3, 'inversor_red']];
 export function simulacro2tex({ logo = LOGO } = {}) {
   const cuerpo = SIM.map(([b, seed, c], i) => {
     const ej = GENERADORES[b](seed);
