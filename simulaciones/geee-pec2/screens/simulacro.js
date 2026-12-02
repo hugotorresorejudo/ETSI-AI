@@ -1,5 +1,6 @@
 // Auditoría PEC2: tres ejercicios generados, cronómetro opcional y nota sobre 10.
 import { h } from './comun.js';
+import { montarMarco } from '../ui/Marco.js';
 import { cargar, guardar, registrarSimulacro, guardarResultado } from '../state.js';
 import { nuevaSemilla } from '../engine/rng.js';
 import { corregir } from '../engine/ejercicios.js';
@@ -9,6 +10,10 @@ import { montarEjercicio, renderTex, resumenResultado, textosEjercicio } from '.
 
 export const BLOQUES_SIM = ['b1', 'b2', 'b3'];
 export const PESOS = { b1: 3, b2: 3, b3: 4 };
+// Semillas canónicas: coinciden con las del PDF resuelto del simulacro (tools/pdf).
+export const SEMILLAS_SIM = { b1: 'pec2-sim-b1', b2: 'pec2-sim-b2', b3: 'pec2-sim-b3' };
+// Marcador: el PDF real llega en la tarea 10.
+export const PDF_SIMULACRO = '#pdf-simulacro-pendiente';
 export const DURACION_MS = 90 * 60 * 1000;
 
 // ---------- Lógica pura ----------
@@ -61,7 +66,7 @@ const TXT = {
   instrucciones: 'Tres ejercicios generados, con pesos de 3, 3 y 4 puntos. Sin pistas ni medidores. Al entregar verás la nota y la resolución de cada paso.',
   empezar: 'Empezar simulacro', entregar: 'Entregar', tiempoRestante: 'Tiempo restante', sinLimite: 'Sin límite de tiempo',
   nota: 'Nota', desglose: 'Desglose por apartado', verResolucion: 'Ver resolución completa', ejercicio: 'Ejercicio', puntos: 'puntos',
-  nuevo: 'Nuevo simulacro', menu: 'Volver al menú', terminado: 'Se acabó el tiempo: el simulacro se ha entregado.', cargando: 'Cargando',
+  nuevo: 'Repetir simulacro', pdf: 'Simulacro resuelto (PDF)', sinPistas: 'Sin pistas ni medidores. La corrección llega al entregar.', marco: 'Simulacro', lateralTit: 'Pesos', paso: 'Auditoría', menu: 'Volver al menú', terminado: 'Se acabó el tiempo: el simulacro se ha entregado.', cargando: 'Cargando',
   confirmar: 'Quedan apartados sin responder. ¿Entregar igualmente?', esperado: 'Valor esperado',
 };
 
@@ -69,8 +74,11 @@ export function montar(cont, ctx) {
   const T = { ...TXT, ...(ctx.ui?.simulacro || {}) };
   const ajustes = cargar().ajustes;
   const raiz = h('section', { class: 'pantalla pantalla--clara pantalla--simulacro' });
-  const dentro = h('div', { class: 'pantalla__in' });
-  raiz.append(dentro);
+  const dentro = h('div', { class: 'mision-juego' });
+  const lateral = h('div', { class: 'mision-lateral' },
+    h('div', { class: 'etq-mini' }, T.lateralTit), h('p', { class: 'nota' }, BLOQUES_SIM.map((b) => `${BLOQUES[b].nombre}: ${PESOS[b]}`).join(' | ')), h('p', { class: 'nota' }, T.sinPistas));
+  const marco = montarMarco(h('div'), { titulo: T.titulo, paso: T.paso, guia: h('p', { class: 'nota' }, T.instrucciones), lateral, juego: dentro });
+  raiz.append(marco.juego.closest('.marco'));
   cont.append(raiz);
   let vivo = true;
   let temporizador = null;
@@ -82,8 +90,6 @@ export function montar(cont, ctx) {
   function intro() {
     const globos = ajustes.narrativa ? (ctx.narrativa?.campana?.auditoria?.intro || []) : [];
     dentro.replaceChildren(
-      h('p', { class: 'etq' }, 'GEEE PEC2'),
-      h('h1', { class: 'titular titular--claro' }, T.titulo),
       h('p', { class: 'resumen' }, T.instrucciones),
       ...globos.map((g) => h('p', { class: 'resumen sim__globo' }, g.texto)),
       h('p', { class: 'resumen' }, ajustes.cronometro ? `${T.tiempoRestante}: ${formatoTiempo(DURACION_MS)}` : T.sinLimite),
@@ -95,7 +101,7 @@ export function montar(cont, ctx) {
   function empezar() {
     const e = cargar();
     e.simulacroEnCurso = {
-      seeds: semillasNuevas(),
+      seeds: { ...SEMILLAS_SIM },
       respuestas: {},
       finEpochMs: e.ajustes.cronometro ? finDesdeInicio(Date.now()) : null,
     };
@@ -133,7 +139,7 @@ export function montar(cont, ctx) {
         h('h2', { class: 'sim__ej-t' }, `${T.ejercicio} ${i + 1}: ${BLOQUES[b].nombre}`, h('span', { class: 'sim__pts' }, `${PESOS[b]} ${T.puntos}`)),
         v.el));
     });
-    dentro.replaceChildren(h('h1', { class: 'titular titular--claro' }, T.titulo), barra, cuerpo);
+    dentro.replaceChildren(h('h2', { class: 'etq-mini' }, T.titulo), barra, cuerpo);
 
     const pintarTiempo = () => {
       const rest = tiempoRestanteMs(sim.finEpochMs);
@@ -160,6 +166,9 @@ export function montar(cont, ctx) {
       registrarSimulacro({ seeds: sim.seeds, respuestas, nota, fecha: new Date().toISOString() });
       const errores = [];
       for (const b of BLOQUES_SIM) for (const id of resumenResultado(correcciones[b]).errores) if (!errores.includes(id)) errores.push(id);
+      const e = cargar();
+      for (const id of errores) e.errores[id] = (e.errores[id] || 0) + 1; // diario: errores típicos del simulacro
+      guardar(e);
       guardarResultado({ tipo: 'simulacro', nota, puntos: 10, errores });
       resultado(nota, notas, correcciones, porTiempo);
     }
@@ -194,8 +203,9 @@ export function montar(cont, ctx) {
         h('h2', { class: 'sim__ej-t' }, `${T.ejercicio} ${i + 1}: ${BLOQUES[b].nombre}`, h('span', { class: 'sim__pts' }, `${fmt(notas[b])} / ${PESOS[b]}`)),
         vistas[i].el, resolucion(vistas[i].ejercicio, textosBloques[b]));
     });
-    dentro.replaceChildren(h('h1', { class: 'titular titular--claro' }, T.titulo), cab, h('div', { class: 'sim__ejercicios' }, ...secs),
+    dentro.replaceChildren(h('h2', { class: 'etq-mini' }, T.titulo), cab, h('div', { class: 'sim__ejercicios' }, ...secs),
       h('div', { class: 'acciones' },
+        h('a', { class: 'btn', id: 'sim-pdf', href: PDF_SIMULACRO, target: '_blank', rel: 'noopener' }, T.pdf),
         h('button', { type: 'button', class: 'btn btn--sky', onclick: () => { vistas.forEach((v) => v.destruir()); vistas = []; empezar(); } }, T.nuevo),
         h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.menu)));
     window.scrollTo(0, 0);

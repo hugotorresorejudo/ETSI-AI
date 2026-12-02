@@ -406,3 +406,6 @@ a.mfila:hover .mfila__t { text-decoration: underline; }
 .mision-juego .acciones .btn { flex: 0 0 auto; }
 /* Laboratorio sin puntuación: se oculta el objetivo propio de cada banco. */
 .mision-lab .b1-caja--obj, .mision-lab .b3-meta, .mision-lab .b2__reto { display: none; }
+.pantalla--simulacro .marco-juego { min-width: 0; }
+.pantalla--simulacro .sim__barra { margin: 0 0 16px; }
+.pantalla--simulacro .sim__ej { min-width: 0; overflow-x: auto; }

@@ -42,3 +42,8 @@ test('la nota se muestra con una cifra decimal y coma', () => {
   assert.equal(notaTexto(10), '10,0');
   assert.equal(notaTexto(6.25), '6,3');
 });
+
+test('semillas canónicas del simulacro coinciden con las del PDF', async () => {
+  const { SEMILLAS_SIM } = await import('../screens/simulacro.js');
+  assert.deepEqual(SEMILLAS_SIM, { b1: 'pec2-sim-b1', b2: 'pec2-sim-b2', b3: 'pec2-sim-b3' });
+});
