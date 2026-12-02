@@ -96,12 +96,12 @@ function banco_sc(p = {}) {
     }
     const yb = 1.5 + cel.ns * 1.5, xf = 2 + (cel.np - 1) * 1.6;
     els.push(wire('wt', [0.8, 1.5], [xf, 1.5]), wire('wb', [0.8, yb], [xf, yb]));
-    els.push(texto('tn', 5.5, 1.5 + cel.ns * 1.5 + 0.8, [`n_s = ${p.ns}, n_p = ${p.np}`]));
+    els.push(texto('tn', 4, 1.5 + cel.ns * 1.5 + 0.8, [`n_s = ${p.ns}, n_p = ${p.np}`]));
   } else {
     els.push(wire('wt', [0.8, 1.5], [3, 1.5]), wire('wb', [0.8, 4.5], [3, 4.5]), box('box1', 3, 0.9, 3, 4.2, ['Banco', 'n_s serie', 'n_p paralelo']));
   }
   const yb = cel ? 1.5 + cel.ns * 1.5 : 4.5;
-  els.push(texto('tv', 7, 3, quita(u(p, 'Vmax', 'V', 'V_max'), u(p, 'C_T', 'F', 'C_T'), u(p, 'E_J', 'J', 'E'))));
+  els.push(texto('tv', 7.5, cel ? (1.5 + yb) / 2 : 3, quita(u(p, 'Vmax', 'V', 'V_max'), u(p, 'C_T', 'F', 'C_T'), u(p, 'E_J', 'J', 'E'))));
   els.push({ id: 'bornes', t: 'texto', x: 0.7, y: yb + 0.6, lineas: [] });
   return circ('banco_sc', w, h, els.filter((e) => e.t !== 'texto' || e.lineas.length), { E_J: [cel ? 'wt' : 'box1', 'tv'], C_T: [cel ? 'wt' : 'box1', 'tv'] });
 }

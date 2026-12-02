@@ -12,8 +12,7 @@ export const BLOQUES_SIM = ['b1', 'b2', 'b3'];
 export const PESOS = { b1: 3, b2: 3, b3: 4 };
 // Semillas canónicas: coinciden con las del PDF resuelto del simulacro (tools/pdf).
 export const SEMILLAS_SIM = { b1: 'pec2-sim-b1', b2: 'pec2-sim-b2', b3: 'pec2-sim-b3' };
-// Marcador: el PDF real llega en la tarea 10.
-export const PDF_SIMULACRO = '#pdf-simulacro-pendiente';
+export const PDF_SIMULACRO = '/asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-simulacro.pdf';
 export const DURACION_MS = 90 * 60 * 1000;
 
 // ---------- Lógica pura ----------

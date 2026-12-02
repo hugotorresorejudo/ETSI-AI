@@ -13,6 +13,7 @@ import { montarMarco } from './ui/Marco.js';
 import { mentora } from './ui/Mentora.js';
 import { montarRespuestas } from './ui/Respuestas.js';
 import { pintarCorreccion } from './ui/Correccion.js';
+import { abrirVistaImprimible, urlPdfReto } from './ui/PrintView.js';
 import * as rng from './engine/rng.js';
 import * as num from './engine/num.js';
 import * as complex from './engine/complex.js';
@@ -32,6 +33,7 @@ const T = {
   lab: 'Laboratorio', irReto: 'Ir al reto', enviar: 'Enviar respuestas', enviarNota: 'Sin corrección en vivo: revisa el esquema y envía cuando estés seguro.',
   circuito: 'Circuito', perfil: 'Perfil de potencia', pasos: 'respuestas', correccion: 'Corrección',
   otra: 'Otra variante', mapa: 'Volver al mapa', siguiente: 'Siguiente misión', noExiste: 'No encontramos esta misión.',
+  verPapel: 'Ver este reto en papel (PDF)', descargar: 'Descargar mi variante en PDF',
   xp: 'XP ganada', rango: 'Rango', insignia: 'Insignia nueva', modo: 'Modo: 0 = corriente, 1 = tensión', intento: 'Intento ya contado para esta semilla.',
 };
 
@@ -143,6 +145,10 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
   }
 
   // ---------- Reto ----------
+  const botonesPdf = () => h('div', { class: 'acciones' },
+    h('a', { class: 'btn btn--ghost', href: urlPdfReto(id), target: '_blank', rel: 'noopener' }, T.verPapel),
+    h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => abrirVistaImprimible({ id, semilla: seed }) }, T.descargar));
+
   function pintarPistas(bloqueado) {
     const lista = d.pistas || [];
     lateral.replaceChildren(h('div', { class: 'etq-mini' }, T.pistaCab), ...lista.map((txt, i) => {
@@ -164,7 +170,7 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
     const resp = montarRespuestas(zonaResp, pasoDef);
     const enviar = h('button', { type: 'button', class: 'btn', onclick: () => enviarRespuestas(resp, enviar) }, T.enviar);
     juego.append(mentora('explica', rellenar(enun || '', params)), figuras, zonaResp,
-      h('div', { class: 'mision-enviar' }, h('span', { class: 'nota' }, T.enviarNota), enviar));
+      h('div', { class: 'mision-enviar' }, h('span', { class: 'nota' }, T.enviarNota), enviar), botonesPdf());
   }
 
   function enviarRespuestas(resp, boton) {
@@ -200,7 +206,7 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
       h('div', { class: 'acciones' },
         h('a', { class: 'btn btn--sky', href: enlace('reto', nuevaSemilla()) }, T.otra),
         sig ? h('a', { class: 'btn', href: `#/mision/${sig.id}?fase=briefing&modo=${modo}` }, T.siguiente) : null,
-        h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.mapa)));
+        h('a', { class: 'btn btn--ghost', href: '#/mapa' }, T.mapa)), botonesPdf());
     juego.scrollIntoView?.({ block: 'start' });
   }
 
