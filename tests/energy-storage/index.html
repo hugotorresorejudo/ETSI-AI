@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261204">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -417,6 +417,14 @@ document.getElementById("bAjustes").onclick = () => {
   bar.classList.toggle("open", open); document.getElementById("bAjustes").setAttribute("aria-expanded", open);
 };
 renderAll();
+window.ETSIAI_EXAM_PRINT_CONFIG = {
+  title: "Energy Storage",
+  blocks: BLOCKS,
+  exams: EXAMS,
+  questions: QS,
+  diagrams: typeof DIAG !== "undefined" ? DIAG : {}
+};
 </script>
+<script src="/assets/examen-imprimible.js?v=20261204" defer></script>
 </body>
 </html>
