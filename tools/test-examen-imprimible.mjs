@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const { generateSeededExam } = require('../assets/examen-imprimible.js');
@@ -9,8 +10,11 @@ const { generateSeededExam } = require('../assets/examen-imprimible.js');
 function extractBank(relPath) {
   const html = readFileSync(new URL(`../${relPath}`, import.meta.url), 'utf8');
   const blocks = JSON.parse(html.match(/const BLOCKS = (\[.*?\]);\r?\n/)[1]);
+  const exams = JSON.parse(html.match(/const EXAMS = (\[.*?\]);\r?\n/)[1]);
   const questions = JSON.parse(html.match(/const QS = (\[.*?\]);\r?\n/)[1]);
-  return { blocks, questions };
+  const diagMatch = html.match(/const DIAG = (\{.*?\});\r?\n/);
+  const diagrams = diagMatch ? JSON.parse(diagMatch[1]) : {};
+  return { blocks, exams, questions, diagrams };
 }
 
 test('Energy Storage: misma semilla produce exactamente el mismo examen y respuestas', () => {
@@ -60,4 +64,178 @@ test('Filtrado por examen específico en Impactos Medioambientales', () => {
   for (const item of exE2.items) {
     assert.ok(questions[item.origIndex].x.includes('e2'));
   }
+});
+
+test('Auto-inicialización en navegador: pasa root al wrapper UMD y gestiona panel y clase de impresión', () => {
+  const { blocks, exams, questions, diagrams } = extractBank('tests/impactos-medioambientales/index.html');
+  const scriptSrc = readFileSync(new URL('../assets/examen-imprimible.js', import.meta.url), 'utf8');
+
+  function makeClassList() {
+    const classes = new Set();
+    return {
+      add: (c) => classes.add(c),
+      remove: (c) => classes.delete(c),
+      contains: (c) => classes.has(c)
+    };
+  }
+
+  function makeElement(tagName) {
+    const attrs = {};
+    const listeners = {};
+    const subNodes = {};
+    let html = '';
+
+    const el = {
+      tagName: tagName.toUpperCase(),
+      id: '',
+      type: '',
+      className: '',
+      hidden: false,
+      disabled: false,
+      value: '',
+      checked: false,
+      textContent: '',
+      children: [],
+      parentNode: null,
+      nextSibling: null,
+      classList: makeClassList(),
+      setAttribute: (k, v) => { attrs[k] = String(v); },
+      getAttribute: (k) => (k in attrs ? attrs[k] : null),
+      scrollIntoView: () => {},
+      addEventListener: (ev, fn) => {
+        if (!listeners[ev]) listeners[ev] = [];
+        listeners[ev].push(fn);
+      },
+      click: () => {
+        for (const fn of listeners.click || []) fn();
+      },
+      appendChild: (child) => {
+        child.parentNode = el;
+        el.children.push(child);
+        if (child.id) nodesById.set(child.id, child);
+        return child;
+      },
+      insertBefore: (newNode, refNode) => {
+        newNode.parentNode = el;
+        const idx = refNode ? el.children.indexOf(refNode) : -1;
+        if (idx === -1) el.children.push(newNode);
+        else el.children.splice(idx, 0, newNode);
+        if (newNode.id) nodesById.set(newNode.id, newNode);
+        return newNode;
+      },
+      querySelector: (selector) => {
+        if (selector.startsWith('#')) return subNodes[selector.slice(1)] || null;
+        if (selector.startsWith('.')) {
+          return html.includes(selector.slice(1)) ? { className: selector.slice(1) } : null;
+        }
+        return null;
+      }
+    };
+
+    Object.defineProperty(el, 'innerHTML', {
+      get: () => html,
+      set: (val) => {
+        html = String(val);
+        if (html.includes('id="epSeed"')) {
+          const seedValMatch = html.match(/id="epSeed" value="([^"]*)"/);
+          const ids = [
+            'epSeed', 'epScope', 'epCount', 'epPenalty', 'epShuffleOpts',
+            'epGenerate', 'epPrint', 'epCopySeed', 'epNewSeed', 'epClose',
+            'epStatus', 'examPrintOutput'
+          ];
+          for (const id of ids) {
+            if (!subNodes[id]) subNodes[id] = makeElement('div');
+            subNodes[id].id = id;
+          }
+          subNodes.epSeed.value = seedValMatch ? seedValMatch[1] : 'ETSIAI-2026-1001';
+          subNodes.epScope.options = [{ textContent: 'Todo el banco activo' }];
+          subNodes.epScope.selectedIndex = 0;
+          subNodes.epScope.value = 'all';
+          subNodes.epCount.value = '30';
+          subNodes.epPenalty.value = 'third';
+          subNodes.epShuffleOpts.checked = true;
+        }
+      }
+    });
+
+    return el;
+  }
+
+  const nodesById = new Map();
+  const wrapper = makeElement('div');
+  const controls = makeElement('div');
+  controls.id = 'controls';
+  const setup = makeElement('div');
+  setup.id = 'setup';
+  wrapper.appendChild(controls);
+  wrapper.appendChild(setup);
+
+  const body = makeElement('body');
+  let printCalls = 0;
+
+  const sandbox = {
+    Math,
+    Date,
+    Array,
+    Number,
+    String,
+    Object,
+    RegExp,
+    navigator: {},
+    ETSIAI_EXAM_PRINT_CONFIG: {
+      title: 'Impactos Medioambientales',
+      blocks,
+      exams,
+      questions,
+      diagrams
+    },
+    document: {
+      readyState: 'complete',
+      body,
+      getElementById: (id) => nodesById.get(id) || null,
+      createElement: (tag) => makeElement(tag),
+      addEventListener: () => {}
+    },
+    print: () => {
+      printCalls += 1;
+    }
+  };
+  sandbox.globalThis = sandbox;
+  sandbox.window = sandbox;
+
+  vm.runInNewContext(scriptSrc, sandbox);
+
+  assert.ok(sandbox.ETSIAIExamPrint, 'Debe registrar ETSIAIExamPrint en el contexto global');
+  const openBtn = nodesById.get('bExamPrintOpen');
+  const panel = nodesById.get('examPrintPanel');
+  assert.ok(openBtn, 'Debe insertar el botón #bExamPrintOpen dentro de #controls');
+  assert.equal(openBtn.textContent, 'Examen imprimible (semilla)');
+  assert.ok(panel, 'Debe insertar #examPrintPanel tras #setup');
+  assert.equal(panel.hidden, true);
+
+  openBtn.click();
+  assert.equal(panel.hidden, false);
+  assert.equal(openBtn.getAttribute('aria-expanded'), 'true');
+  assert.equal(body.classList.contains('has-exam-print-sheet'), true);
+
+  const output = panel.querySelector('#examPrintOutput');
+  const printBtn = panel.querySelector('#epPrint');
+  const closeBtn = panel.querySelector('#epClose');
+  assert.ok(output.innerHTML.includes('exam-print-sheet'), 'Debe renderizar la hoja del examen');
+  assert.ok(output.innerHTML.includes('exam-print-answers'), 'Debe renderizar la hoja de soluciones');
+  assert.equal((output.innerHTML.match(/class="exam-print-q"/g) || []).length, 30);
+  assert.equal((output.innerHTML.match(/class="exam-print-sol"/g) || []).length, 30);
+  assert.equal(printBtn.disabled, false);
+
+  printBtn.click();
+  assert.equal(printCalls, 1, 'Al pulsar imprimir debe invocar root.print() sin error');
+
+  closeBtn.click();
+  assert.equal(panel.hidden, true);
+  assert.equal(openBtn.getAttribute('aria-expanded'), 'false');
+  assert.equal(body.classList.contains('has-exam-print-sheet'), false);
+
+  openBtn.click();
+  assert.equal(panel.hidden, false);
+  assert.equal(body.classList.contains('has-exam-print-sheet'), true);
 });
