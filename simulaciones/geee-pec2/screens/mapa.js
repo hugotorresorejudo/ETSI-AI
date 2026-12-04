@@ -23,9 +23,9 @@ export const porcentajeZona = (estado, zona) => {
 export function montar(cont, ctx) {
   const u = ctx.ui.mapa;
   const estado = cargar();
-  let modo = MODOS.includes(ctx.query.get('modo')) ? ctx.query.get('modo') : 'campana';
+  let modo = MODOS.includes(ctx.query.get('modo')) ? ctx.query.get('modo') : 'bloques';
   const semilla = nuevaSemilla();
-  const ruta = (id) => `#/mision/${id}?fase=briefing&s=${semilla}&modo=${modo}`;
+  const ruta = (id) => `#/mision/${id}?fase=lab&s=${semilla}&modo=${modo}`;
   const titulo = (m) => ctx.textos.misiones?.[m.id]?.titulo || m.titulo;
   const zonaNombre = (z) => ctx.textos.mentora?.titulo?.[`b${z}`] || ctx.narrativa.campana?.zonas?.[`b${z}`]?.nombre || `${u.zona} ${z}`;
 

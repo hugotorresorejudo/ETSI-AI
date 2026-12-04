@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador del diagrama de Bode | GEEE | ETSI-AI Open Lab</title>
-<meta name="description" content="Simulación interactiva para entender el diagrama de Bode: polos, ceros, asíntotas, resonancia del filtro LC y márgenes de estabilidad de un convertidor.">
+<title>Entrenador del diagrama de Bode | GEEE | ETSI-AI Open Lab</title>
+<meta name="description" content="Entrenador interactivo de examen y simulador del diagrama de Bode: parte de H(s), coloca polos y ceros, traza pendientes y compara tu dibujo con la curva real.">
 <meta name="author" content="Hugo Torres, ETSI-AI Open Lab">
 <meta name="theme-color" content="#0B2545">
 <link rel="canonical" href="https://etsiai.es/simulaciones/bode/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ETSI-AI Open Lab">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Simulador del diagrama de Bode | GEEE | ETSI-AI Open Lab">
-<meta property="og:description" content="Simulación interactiva para entender el diagrama de Bode: polos, ceros, asíntotas, resonancia del filtro LC y márgenes de estabilidad de un convertidor.">
+<meta property="og:title" content="Entrenador del diagrama de Bode | GEEE | ETSI-AI Open Lab">
+<meta property="og:description" content="Entrenador interactivo de examen y simulador del diagrama de Bode: parte de H(s), coloca polos y ceros, traza pendientes y corrige tu trazado.">
 <meta property="og:url" content="https://etsiai.es/simulaciones/bode/">
 <meta property="og:image" content="https://etsiai.es/assets/og/og-lab.png">
 <meta property="og:image:width" content="1200">
@@ -21,11 +21,11 @@
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/brand/image.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261204c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,105 +38,221 @@
   </div>
 </header>
 <div class="marco" id="contenido">
-  <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a><span class="sl" aria-hidden="true">/</span><a href="/recursos/">Repositorio MIEN</a><span class="sl" aria-hidden="true">/</span><a href="/asignaturas/gestion-electronica-energia-electrica/">GEEE</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Simulador de Bode</span></nav>
-<section class="seccion">
-  <div class="hero hero--sim">
-    <div class="hero__txt">
-      <p class="etq">Simulación interactiva | GEEE</p>
-      <h1>El diagrama de Bode, <em>a mano y en vivo</em>.</h1>
-      <p class="hero__sub">Construye una función de transferencia con polos, ceros y ganancia, y mira a la vez la curva exacta, sus asíntotas y lo que aporta cada término. Con los ejemplos del temario: filtro LC del convertidor, lazo de control con PI y con regulador tipo III.</p>
-      <div class="hero__cta"><a class="pill" href="#bode-app">Abrir el simulador</a><a class="pill pill--ghost" href="#bode-retos">Ejercicios guiados</a></div>
+  <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a><span class="sl" aria-hidden="true">/</span><a href="/recursos/">Repositorio MIEN</a><span class="sl" aria-hidden="true">/</span><a href="/asignaturas/gestion-electronica-energia-electrica/">GEEE</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Entrenador de Bode</span></nav>
+
+  <section class="seccion">
+    <div class="hero hero--sim">
+      <div class="hero__txt">
+        <p class="etq">Simulación interactiva | GEEE</p>
+        <h1>Entrenador de Bode, <em>de H(s) al papel</em>.</h1>
+        <p class="hero__sub">Practica como en el examen de GEEE: parte de una función de transferencia con semilla, fija el arranque en baja frecuencia, coloca polos y ceros sobre la gráfica y corrige tu dibujo frente a la asíntota y la curva exacta.</p>
+        <div class="hero__cta"><a class="pill" href="#bode-tabs">Empezar entrenamiento</a><a class="pill pill--ghost" href="#bode-reglas">Reglas de trazado</a></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="seccion" id="bode-banco">
-  <div class="cab" style="padding-bottom:32px"><p class="etq">El sistema físico</p><h2>Antes de las gráficas, <em>mira cómo se mueve</em>.</h2><p>Un muelle, una masa y un amortiguador forman el mismo sistema de segundo orden que el filtro LC del convertidor. Barre la frecuencia y compara los dos punteros sobre la regla: la amplitud es el módulo del Bode y el retraso, su fase.</p></div>
-  <div class="banco"><iframe id="banco-frame" src="banco.html" title="Banco de ensayo de respuesta en frecuencia (figura interactiva)" scrolling="no"></iframe></div>
-  <script>addEventListener("message",e=>{if(e.data&&e.data.banco){const f=document.getElementById("banco-frame"),h=e.data.banco+"px";if(f.style.height!==h)f.style.height=h;}});</script>
-</section>
+  <section class="seccion" id="bode-tabs">
+    <div class="tabs" role="tablist" aria-label="Modo de uso del simulador de Bode">
+      <button type="button" class="tab" role="tab" id="tabBodeExam" aria-selected="true" aria-controls="bode-exam-panel">Modo Examen: dibuja el Bode<small>Parte de H(s), coloca polos y ceros y corrige paso a paso</small></button>
+      <button type="button" class="tab" role="tab" id="tabBodeExplore" aria-selected="false" aria-controls="bode-app">Modo Explorador libre<small>Experimenta con presets del temario, deslizadores y márgenes de fase</small></button>
+    </div>
+  </section>
 
-<section class="seccion" id="bode-app">
-  <div class="bode">
-    <div class="bode__panel">
-      <label class="bode__lab" for="bode-preset">Ejemplo de partida</label>
-      <select id="bode-preset" class="bode__sel"></select>
-      <p id="bode-preset-txt" class="bode__nota"></p>
-
-      <div class="bode__fila">
-        <span class="bode__lab">Eje de frecuencia</span>
-        <div class="bode__seg" role="group" aria-label="Unidad de frecuencia">
-          <button type="button" data-unit="Hz" class="on">Hz</button><button type="button" data-unit="rad/s">rad/s</button>
+  <section class="seccion bode-exam" id="bode-exam-panel" role="tabpanel" aria-labelledby="tabBodeExam">
+    <div class="bode-exam__bar">
+      <div class="bode-exam__bar-grp">
+        <label class="bode__lab" for="ex-nivel">Dificultad</label>
+        <select id="ex-nivel" class="bode__sel bode-exam__sel">
+          <option value="1">Nivel 1: Polos y ceros reales</option>
+          <option value="2">Nivel 2: Integrador/derivador y fases</option>
+          <option value="3">Nivel 3: Polos complejos LC y cero SPD</option>
+        </select>
+      </div>
+      <div class="bode-exam__bar-grp">
+        <span class="bode__lab">Unidad</span>
+        <div class="bode__seg" role="group" aria-label="Unidad de frecuencia del entrenador">
+          <button type="button" data-ex-unit="rad/s" class="on">rad/s</button>
+          <button type="button" data-ex-unit="Hz">Hz</button>
         </div>
       </div>
-      <div class="bode__checks">
-        <label><input type="checkbox" id="chk-asym" checked> Asíntotas</label>
-        <label><input type="checkbox" id="chk-parts"> Cada término</label>
-        <label><input type="checkbox" id="chk-loop" checked> Márgenes (es un lazo)</label>
+      <div class="bode-exam__bar-grp bode-exam__seed-grp">
+        <label class="bode__lab" for="ex-seed">Semilla del ejercicio</label>
+        <div class="bode-exam__seed-row">
+          <input type="text" id="ex-seed" class="bode-exam__input" aria-label="Semilla del ejercicio">
+          <button type="button" class="btn" id="ex-load-seed">Cargar</button>
+          <button type="button" class="btn blue" id="ex-new-seed">Nuevo ejercicio</button>
+        </div>
+      </div>
+      <div class="bode-exam__score" id="ex-streak" aria-live="polite">Corregidos: <b>0</b> | Última nota: <b>--</b></div>
+    </div>
+
+    <div class="bode-tf-card">
+      <p class="etq">Enunciado del ejercicio</p>
+      <div id="ex-formula" class="bode-tf-card__eq"></div>
+      <p id="ex-range-hint" class="bode__nota"></p>
+    </div>
+
+    <div class="bode">
+      <div class="bode__panel">
+        <p class="bode__lab">Paso 1 | Baja frecuencia</p>
+        <p class="bode__nota">Define el arranque en el borde izquierdo de la gráfica (<span id="ex-xmin-lbl"></span>).</p>
+        <div class="bode-step-box">
+          <span class="bode-step-lbl">Pendiente inicial (dB/dec)</span>
+          <div class="bode-btn-grid" id="ex-slope-grp" role="group" aria-label="Pendiente inicial">
+            <button type="button" class="btn" data-slope="-40">−40</button>
+            <button type="button" class="btn" data-slope="-20">−20</button>
+            <button type="button" class="btn blue" data-slope="0" aria-pressed="true">0</button>
+            <button type="button" class="btn" data-slope="20">+20</button>
+          </div>
+          <label class="bode-step-lbl" for="ex-db0">Nivel inicial en <span id="ex-xmin-short"></span> (dB)</label>
+          <input type="number" id="ex-db0" class="bode-exam__input" step="0.5" value="0">
+          <details class="bode-mini-help">
+            <summary>Recordatorio de fórmula</summary>
+            <p>Sin integrador ni derivador: 20 log10(|K|). Con integrador a/s evaluado en el borde izquierdo: 20 log10(|K|) + 20 log10(a / borde).</p>
+          </details>
+          <span class="bode-step-lbl">Fase inicial</span>
+          <div class="bode-btn-grid" id="ex-phase-grp" role="group" aria-label="Fase inicial">
+            <button type="button" class="btn" data-phase="-180">−180°</button>
+            <button type="button" class="btn" data-phase="-90">−90°</button>
+            <button type="button" class="btn blue" data-phase="0" aria-pressed="true">0°</button>
+            <button type="button" class="btn" data-phase="90">+90°</button>
+          </div>
+        </div>
+
+        <p class="bode__lab">Paso 2 | Coloca tus polos y ceros</p>
+        <div class="bode-step-box">
+          <label class="bode-step-lbl" for="ex-add-type">Tipo de singularidad</label>
+          <select id="ex-add-type" class="bode__sel">
+            <option value="polo">Polo real (−20 dB/dec, −90°)</option>
+            <option value="cero">Cero real (+20 dB/dec, +90°)</option>
+            <option value="polo2">Polos dobles / complejos (−40 dB/dec, −180°)</option>
+            <option value="rhp">Cero en semiplano derecho (+20 dB/dec, −90°)</option>
+          </select>
+          <label class="bode-step-lbl" for="ex-add-freq">Frecuencia de corte (<span class="ex-unit-txt">rad/s</span>)</label>
+          <div class="bode-exam__seed-row">
+            <input type="number" id="ex-add-freq" class="bode-exam__input" min="0.01" step="any" placeholder="Ej. 400" value="100">
+            <button type="button" class="btn blue" id="ex-add-btn">Añadir</button>
+          </div>
+          <p class="bode__nota">Consejo: haz clic directamente sobre la gráfica de Módulo para colocar el término elegido en esa frecuencia.</p>
+        </div>
+
+        <div id="ex-sing-list" class="bode-sing-list" aria-live="polite"></div>
+
+        <p class="bode__lab">Paso 3 | Tus tramos y corrección</p>
+        <ul id="ex-tramos" class="bode-tramos"></ul>
+        <div class="bode-exam__actions">
+          <button type="button" class="pill" id="ex-grade">Corregir mi Bode</button>
+          <button type="button" class="pill pill--ghost" id="ex-reset">Limpiar trazado</button>
+        </div>
+        <div class="bode-exam__actions" id="ex-post-actions" hidden>
+          <button type="button" class="pill pill--sky" id="ex-next">Siguiente ejercicio</button>
+          <button type="button" class="pill pill--ghost" id="ex-to-explore">Abrir en Explorador</button>
+        </div>
       </div>
 
-      <p class="bode__lab">Función de transferencia</p>
-      <p id="bode-formula" class="bode__formula"></p>
-      <div id="bode-factors"></div>
-
-      <p class="bode__lab">Añadir término</p>
-      <div class="bode__add">
-        <button type="button" data-add="polo">Polo real</button>
-        <button type="button" data-add="cero">Cero real</button>
-        <button type="button" data-add="polo2">Polos complejos</button>
-        <button type="button" data-add="cero2">Ceros complejos</button>
-        <button type="button" data-add="int">Integrador</button>
-        <button type="button" data-add="der">Derivador</button>
-        <button type="button" data-add="rhp">Cero en SPD</button>
+      <div class="bode__plots">
+        <div class="bode__kpis" id="ex-kpis" aria-live="polite"></div>
+        <div class="bode__plot bode__plot--clickable">
+          <p class="bode__ttl">Módulo (dB) <span class="ex-u-lbl bode__u"></span> <span class="bode-click-hint">| clic para colocar singularidad</span></p>
+          <svg id="ex-svg-mag" role="img" aria-label="Gráfica de módulo del entrenador de Bode"></svg>
+        </div>
+        <div class="bode__plot">
+          <p class="bode__ttl">Fase (grados) <span class="ex-u-lbl bode__u"></span></p>
+          <svg id="ex-svg-ph" role="img" aria-label="Gráfica de fase del entrenador de Bode"></svg>
+        </div>
+        <p class="bode__leyenda" id="ex-leyenda"></p>
+        <p id="ex-read" class="bode__read">Haz clic en Módulo para colocar polos o ceros, o pasa el cursor para leer valores.</p>
+        <section id="ex-feedback" class="bode-feedback" hidden aria-live="polite"></section>
       </div>
     </div>
+  </section>
 
-    <div class="bode__plots">
-      <div class="bode__kpis" id="bode-kpis" aria-live="polite"></div>
-      <div class="bode__plot"><p class="bode__ttl">Módulo (dB) <span class="bode__u"></span></p><svg id="svg-mag" role="img" aria-label="Diagrama de módulo"></svg></div>
-      <div class="bode__plot"><p class="bode__ttl">Fase (grados) <span class="bode__u"></span></p><svg id="svg-ph" role="img" aria-label="Diagrama de fase"></svg></div>
-      <p class="bode__leyenda"><span class="lg lg--ex"></span>Curva exacta <span class="lg lg--as"></span>Asíntotas <span class="lg lg--pt"></span>Términos sueltos</p>
-      <p id="bode-read" class="bode__read">Pasa el ratón o el dedo por las gráficas para leer valores.</p>
+  <section class="seccion" id="bode-app" role="tabpanel" aria-labelledby="tabBodeExplore" hidden>
+    <div class="bode">
+      <div class="bode__panel">
+        <label class="bode__lab" for="bode-preset">Ejemplo de partida</label>
+        <select id="bode-preset" class="bode__sel"></select>
+        <p id="bode-preset-txt" class="bode__nota"></p>
+
+        <div class="bode__fila">
+          <span class="bode__lab">Eje de frecuencia</span>
+          <div class="bode__seg" role="group" aria-label="Unidad de frecuencia">
+            <button type="button" data-unit="Hz" class="on">Hz</button><button type="button" data-unit="rad/s">rad/s</button>
+          </div>
+        </div>
+        <div class="bode__checks">
+          <label><input type="checkbox" id="chk-asym" checked> Asíntotas</label>
+          <label><input type="checkbox" id="chk-parts"> Cada término</label>
+          <label><input type="checkbox" id="chk-loop" checked> Márgenes (es un lazo)</label>
+        </div>
+
+        <p class="bode__lab">Función de transferencia</p>
+        <p id="bode-formula" class="bode__formula"></p>
+        <div id="bode-factors"></div>
+
+        <p class="bode__lab">Añadir término</p>
+        <div class="bode__add">
+          <button type="button" data-add="polo">Polo real</button>
+          <button type="button" data-add="cero">Cero real</button>
+          <button type="button" data-add="polo2">Polos complejos</button>
+          <button type="button" data-add="cero2">Ceros complejos</button>
+          <button type="button" data-add="int">Integrador</button>
+          <button type="button" data-add="der">Derivador</button>
+          <button type="button" data-add="rhp">Cero en SPD</button>
+        </div>
+      </div>
+
+      <div class="bode__plots">
+        <div class="bode__kpis" id="bode-kpis" aria-live="polite"></div>
+        <div class="bode__plot"><p class="bode__ttl">Módulo (dB) <span class="bode__u"></span></p><svg id="svg-mag" role="img" aria-label="Diagrama de módulo"></svg></div>
+        <div class="bode__plot"><p class="bode__ttl">Fase (grados) <span class="bode__u"></span></p><svg id="svg-ph" role="img" aria-label="Diagrama de fase"></svg></div>
+        <p class="bode__leyenda"><span class="lg lg--ex"></span>Curva exacta <span class="lg lg--as"></span>Asíntotas <span class="lg lg--pt"></span>Términos sueltos</p>
+        <p id="bode-read" class="bode__read">Pasa el ratón o el dedo por las gráficas para leer valores.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="seccion">
-  <div class="cab"><p class="etq">Cómo se lee</p><h2>Las reglas que <em>tienes que saber</em>.</h2><p>Todo diagrama de Bode es la suma de unos pocos términos básicos. En escala logarítmica, multiplicar funciones es sumar sus curvas.</p></div>
-  <div class="celdas celdas--3">
-    <div><span class="ic"></span><h3>Ganancia K</h3><p>Desplaza el módulo 20·log|K| dB y no cambia la fase. Si K es negativa añade −180°.</p></div>
-    <div><span class="ic"></span><h3>Integrador ω₀/s</h3><p>Recta de −20 dB/década que corta 0 dB en ω₀. Fase constante de −90°. El derivador es el simétrico: +20 dB/década y +90°.</p></div>
-    <div><span class="ic"></span><h3>Polo real en ωp</h3><p>Asíntota plana hasta ωp y −20 dB/década después. En ωp la curva exacta está 3 dB por debajo. La fase baja de 0 a −90° entre ωp/10 y 10·ωp.</p></div>
-    <div><span class="ic"></span><h3>Cero real en ωz</h3><p>Lo mismo con el signo cambiado: +20 dB/década y fase de 0 a +90°.</p></div>
-    <div><span class="ic"></span><h3>Polos complejos (ωn, ζ)</h3><p>−40 dB/década desde ωn y la fase cae 180° alrededor de ωn, más brusca cuanto menor es ζ. En ωn el módulo vale −20·log(2ζ): con ζ=0,1 hay un pico de +14 dB que las asíntotas no ven.</p></div>
-    <div><span class="ic"></span><h3>Cero en el semiplano derecho</h3><p>Sube el módulo como un cero normal pero resta fase como un polo. Aparece en el boost y el buck-boost y limita la frecuencia de cruce del lazo.</p></div>
-  </div>
-</section>
-
-<section class="seccion">
-  <div class="texto">
-    <h2>Márgenes y <em>estabilidad</em></h2>
-    <div class="cuerpo">
-      <p>Si la función es la ganancia de lazo L(s), la <b>frecuencia de cruce</b> f<sub>c</sub> es donde |L| = 0 dB. El <b>margen de fase</b> es 180° más la fase en f<sub>c</sub>, y el <b>margen de ganancia</b> es lo que le falta al módulo para llegar a 0 dB cuando la fase vale −180°.</p>
-      <p>Para un lazo de fase mínima, el sistema en lazo cerrado es estable si el margen de fase es positivo. En convertidores se busca un margen de 45° a 60°: menos da oscilaciones en la respuesta y más hace el lazo lento.</p>
-      <p class="sec">El simulador calcula los márgenes con la curva exacta y la fase acumulada término a término. Con ceros en el semiplano derecho o retardos la lectura sigue siendo válida en la práctica, pero el criterio formal es el de Nyquist.</p>
+  <section class="seccion" id="bode-reglas">
+    <div class="cab"><p class="etq">Cómo se lee</p><h2>Las reglas que <em>tienes que saber</em>.</h2><p>Todo diagrama de Bode es la suma de unos pocos términos básicos. En escala logarítmica, multiplicar funciones es sumar sus curvas.</p></div>
+    <div class="celdas celdas--3">
+      <div><span class="ic"></span><h3>Ganancia K</h3><p>Desplaza el módulo 20 log10|K| dB y no cambia la fase. Si K es negativa añade −180°.</p></div>
+      <div><span class="ic"></span><h3>Integrador ω₀/s</h3><p>Recta de −20 dB/década que corta 0 dB en ω₀. Fase constante de −90°. El derivador es el simétrico: +20 dB/década y +90°.</p></div>
+      <div><span class="ic"></span><h3>Polo real en ωp</h3><p>Asíntota plana hasta ωp y −20 dB/década después. En ωp la curva exacta está 3 dB por debajo. La fase baja de 0 a −90° entre ωp/10 y 10 ωp.</p></div>
+      <div><span class="ic"></span><h3>Cero real en ωz</h3><p>Lo mismo con el signo cambiado: +20 dB/década y fase de 0 a +90°.</p></div>
+      <div><span class="ic"></span><h3>Polos complejos (ωn, ζ)</h3><p>−40 dB/década desde ωn y la fase cae 180° alrededor de ωn, más brusca cuanto menor es ζ. En ωn el módulo vale −20 log10(2ζ): con ζ=0,1 hay un pico de +14 dB que las asíntotas no ven.</p></div>
+      <div><span class="ic"></span><h3>Cero en el semiplano derecho</h3><p>Sube el módulo como un cero normal pero resta fase como un polo. Aparece en el boost y el buck-boost y limita la frecuencia de cruce del lazo.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="seccion" id="bode-retos">
-  <div class="cab"><p class="etq">Ejercicios guiados</p><h2>Practica <em>con el simulador</em>.</h2><p>Hazlos en orden. Cada uno se resuelve tocando solo uno o dos controles.</p></div>
-  <div class="faq faq--retos">
-    <details><summary>1. ¿Cuánto se equivoca la asíntota en un polo real?</summary><p>Carga «Polo real» y activa Asíntotas. Pon el cursor en f = f<sub>p</sub>: la exacta marca −3 dB y la asíntota 0 dB. Una década más arriba la diferencia ya es de unos 0,04 dB. En fase, en f<sub>p</sub> son −45° exactos y en f<sub>p</sub>/10 la curva marca −5,7° frente a 0° de la asíntota.</p></details>
-    <details><summary>2. Pico de resonancia del filtro LC</summary><p>Carga «Filtro LC del buck» y baja ζ de 0,5 a 0,05. El pico en f<sub>0</sub> crece de 0 dB a unos +20 dB por encima de la asíntota, y la fase cae de golpe. Es lo que pasa a carga ligera: casi no hay amortiguamiento resistivo.</p></details>
-    <details><summary>3. ¿Por qué un PI no basta para controlar el buck?</summary><p>Carga «Lazo buck con PI». El cruce cae por encima de la resonancia, donde el filtro LC ya ha restado 180° y el PI otros 90° menos lo que recupera su cero: el margen de fase sale negativo y el lazo cerrado sería inestable. Prueba a bajar la ganancia hasta cruzar por debajo de f<sub>0</sub>: el margen mejora, pero el lazo queda muy lento.</p></details>
-    <details><summary>4. Diseñar el tipo III</summary><p>Carga «Lazo buck con tipo III». Los dos ceros cerca de f<sub>0</sub> compensan la caída de fase de los polos del LC, y los polos en el cero de la ESR y en f<sub>sw</sub>/2 atenúan el ruido de conmutación. Ajusta la ganancia del integrador para cruzar entre 5 y 20 kHz y comprueba que el margen se mantiene entre 55° y 65°.</p></details>
-    <details><summary>5. El cero en el semiplano derecho</summary><p>Carga «Boost: cero en SPD» y sube f₀ del integrador de 2 kHz a 15 kHz. El cruce sube con ella y el margen cae de unos 78° a menos de 20°: el cero en el semiplano derecho resta fase como un polo aunque el módulo suba. Regla práctica: cruzar por debajo de f<sub>RHP</sub>/5 a f<sub>RHP</sub>/3.</p></details>
-  </div>
-</section>
+  <section class="seccion">
+    <div class="texto">
+      <h2>Márgenes y <em>estabilidad</em></h2>
+      <div class="cuerpo">
+        <p>Si la función es la ganancia de lazo L(s), la <b>frecuencia de cruce</b> f<sub>c</sub> es donde |L| = 0 dB. El <b>margen de fase</b> es 180° más la fase en f<sub>c</sub>, y el <b>margen de ganancia</b> es lo que le falta al módulo para llegar a 0 dB cuando la fase vale −180°.</p>
+        <p>Para un lazo de fase mínima, el sistema en lazo cerrado es estable si el margen de fase es positivo. En convertidores se busca un margen de 45° a 60°: menos da oscilaciones en la respuesta y más hace el lazo lento.</p>
+        <p class="sec">El simulador calcula los márgenes con la curva exacta y la fase acumulada término a término. Con ceros en el semiplano derecho o retardos la lectura sigue siendo válida en la práctica, pero el criterio formal es el de Nyquist.</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="seccion" id="bode-retos">
+    <div class="cab"><p class="etq">Ejercicios guiados</p><h2>Practica <em>con el explorador</em>.</h2><p>Cambia a la pestaña «Modo Explorador libre» y resuélvelos en orden tocando uno o dos controles.</p></div>
+    <div class="faq faq--retos">
+      <details><summary>1. ¿Cuánto se equivoca la asíntota en un polo real?</summary><p>Carga «Polo real» y activa Asíntotas. Pon el cursor en f = f<sub>p</sub>: la exacta marca −3 dB y la asíntota 0 dB. Una década más arriba la diferencia ya es de unos 0,04 dB. En fase, en f<sub>p</sub> son −45° exactos y en f<sub>p</sub>/10 la curva marca −5,7° frente a 0° de la asíntota.</p></details>
+      <details><summary>2. Pico de resonancia del filtro LC</summary><p>Carga «Filtro LC del buck» y baja ζ de 0,5 a 0,05. El pico en f<sub>0</sub> crece de 0 dB a unos +20 dB por encima de la asíntota, y la fase cae de golpe. Es lo que pasa a carga ligera: casi no hay amortiguamiento resistivo.</p></details>
+      <details><summary>3. ¿Por qué un PI no basta para controlar el buck?</summary><p>Carga «Lazo buck con PI». El cruce cae por encima de la resonancia, donde el filtro LC ya ha restado 180° y el PI otros 90° menos lo que recupera su cero: el margen de fase sale negativo y el lazo cerrado sería inestable. Prueba a bajar la ganancia hasta cruzar por debajo de f<sub>0</sub>: el margen mejora, pero el lazo queda muy lento.</p></details>
+      <details><summary>4. Diseñar el tipo III</summary><p>Carga «Lazo buck con tipo III». Los dos ceros cerca de f<sub>0</sub> compensan la caída de fase de los polos del LC, y los polos en el cero de la ESR y en f<sub>sw</sub>/2 atenúan el ruido de conmutación. Ajusta la ganancia del integrador para cruzar entre 5 y 20 kHz y comprueba que el margen se mantiene entre 55° y 65°.</p></details>
+      <details><summary>5. El cero en el semiplano derecho</summary><p>Carga «Boost: cero en SPD» y sube f₀ del integrador de 2 kHz a 15 kHz. El cruce sube con ella y el margen cae de unos 78° a menos de 20°: el cero en el semiplano derecho resta fase como un polo aunque el módulo suba. Regla práctica: cruzar por debajo de f<sub>RHP</sub>/5 a f<sub>RHP</sub>/3.</p></details>
+    </div>
+  </section>
+</div>
+
+<script src="bode-trainer.js?v=20261204c"></script>
 <script>
 (function(){
+const T = window.ETSIAIBodeTrainer;
+const $=id=>document.getElementById(id);
+const L10=Math.log10;
 const PRESETS={
  polo:{n:'Polo real',t:'Un único polo real en 1 kHz. Mira el error de −3 dB en la frecuencia de corte y la fase de −45°.',loop:false,f:[{t:'k',k:1},{t:'polo',w:1000}]},
  rc:{n:'Filtro RC de primer orden',t:'Filtro paso bajo con R = 1 kΩ y C = 1 µF: polo en 1/(2πRC) = 159 Hz.',loop:false,f:[{t:'k',k:1},{t:'polo',w:159.2}]},
@@ -148,100 +264,491 @@ const PRESETS={
 };
 const DEF={polo:{t:'polo',w:1000},cero:{t:'cero',w:1000},polo2:{t:'polo2',w:1000,z:0.3},cero2:{t:'cero2',w:1000,z:0.3},int:{t:'int',w:100},der:{t:'der',w:100},rhp:{t:'rhp',w:10000}};
 const NAME={k:'Ganancia K',polo:'Polo real',cero:'Cero real',polo2:'Polos complejos',cero2:'Ceros complejos',int:'Integrador ω₀/s',der:'Derivador s/ω₀',rhp:'Cero en SPD'};
-let S={unit:'Hz',asym:true,parts:false,loop:true,f:[],hover:null};
-const $=id=>document.getElementById(id);
-const L10=Math.log10,D=180/Math.PI;
-const fmt=(v,d=2)=>{if(!isFinite(v))return '—';const a=Math.abs(v);let s;if(a>=1e6)s=(v/1e6).toFixed(d)+'M';else if(a>=1e3)s=(v/1e3).toFixed(a>=1e4?1:d)+'k';else s=v.toFixed(a>=100?0:a>=10?1:d);return s.replace('.',',')};
-const num=(v,d=1)=>isFinite(v)?v.toFixed(d).replace('.',','):'—';
-const sym=()=>S.unit==='Hz'?'f':'ω';
-const axl=d=>{const v=Math.pow(10,d);return v>=1e6?(v/1e6)+'M':v>=1e3?(v/1e3)+'k':v>=1?String(v):String(v).replace('.',',')};
-function term(F,x){ // devuelve [modulo, fase_rad, mod_asint_dB, fase_asint_grados]
- const r=x/F.w;
- switch(F.t){
-  case 'k':{const a=Math.abs(F.k);return [a,F.k<0?-Math.PI:0,20*L10(a),F.k<0?-180:0];}
-  case 'int':return [1/r,-Math.PI/2,-20*L10(r),-90];
-  case 'der':return [r,Math.PI/2,20*L10(r),90];
-  case 'polo':case 'cero':case 'rhp':{const m=Math.hypot(1,r);const sg=F.t==='cero'?1:-1;const msg=F.t==='polo'?-1:1;
-    const pa=r<0.1?0:r>10?90:45*(1+L10(r));
-    return [msg>0?m:1/m,sg*Math.atan(r),msg*(r<1?0:20*L10(r)),sg*pa];}
-  case 'polo2':case 'cero2':{const m=Math.hypot(1-r*r,2*F.z*r);const ph=Math.atan2(2*F.z*r,1-r*r);const sg=F.t==='cero2'?1:-1;
-    return [sg>0?m:1/m,sg*ph,sg*(r<1?0:40*L10(r)),sg*(r<1?0:180)];}
- }}
-function range(){let ws=S.f.filter(F=>F.t!=='k').map(F=>F.w);if(!ws.length)ws=[1000];
- let lo=Math.floor(L10(Math.min(...ws)))-2,hi=Math.ceil(L10(Math.max(...ws)))+2;if(hi-lo<4)hi=lo+4;if(hi-lo>8){lo=Math.max(lo,hi-8)}return [lo,hi];}
-function evalAll(N=600){const [lo,hi]=range();const out={x:[],m:[],p:[],ma:[],pa:[],parts:S.f.map(()=>({m:[],p:[]}))};
- for(let i=0;i<N;i++){const x=Math.pow(10,lo+(hi-lo)*i/(N-1));let m=1,p=0,ma=0,pa=0;
-  S.f.forEach((F,j)=>{const t=term(F,x);m*=t[0];p+=t[1];ma+=t[2];pa+=t[3];out.parts[j].m.push(20*L10(t[0]));out.parts[j].p.push(t[1]*D);});
-  out.x.push(x);out.m.push(20*L10(m));out.p.push(p*D);out.ma.push(ma);out.pa.push(pa);}
- out.lo=lo;out.hi=hi;return out;}
-function margins(o){let fc=null,pm=null,gm=null,f180=null;
- for(let i=o.x.length-2;i>=0;i--){if((o.m[i]>=0)!==(o.m[i+1]>=0)){const t=o.m[i]/(o.m[i]-o.m[i+1]);fc=Math.pow(10,L10(o.x[i])+t*(L10(o.x[i+1])-L10(o.x[i])));pm=180+o.p[i]+t*(o.p[i+1]-o.p[i]);break;}}
- for(let i=0;i<o.x.length-1;i++){const a=o.p[i]+180,b=o.p[i+1]+180;if(a>=0&&b<0){const t=a/(a-b);f180=Math.pow(10,L10(o.x[i])+t*(L10(o.x[i+1])-L10(o.x[i])));gm=-(o.m[i]+t*(o.m[i+1]-o.m[i]));break;}}
- return {fc,pm,gm,f180};}
-function niceRange(arr,step){let a=Math.min(...arr),b=Math.max(...arr);a=Math.floor(a/step)*step;b=Math.ceil(b/step)*step;if(b-a<2*step){b+=step;a-=step}return [a,b];}
-function plot(svg,o,key,akey,pkey,step,unitLbl,ref){
- const W=Math.max(300,Math.round(svg.clientWidth||800)),H=Math.max(180,Math.round(svg.clientHeight||260)),ml=W<500?42:54,mr=10,mt=10,mb=28;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg._W=W;svg._ml=ml;const all=o[key].concat(S.asym?o[akey]:[]);
- let [ya,yb]=niceRange(all.filter(isFinite).map(v=>Math.max(Math.min(v,400),-400)),step);
- while((yb-ya)/step>10){step*=2;[ya,yb]=niceRange(all.filter(isFinite).map(v=>Math.max(Math.min(v,400),-400)),step);}
- const X=x=>ml+(L10(x)-o.lo)/(o.hi-o.lo)*(W-ml-mr),Y=y=>mt+(yb-y)/(yb-ya)*(H-mt-mb);
- let g='';
- for(let d=o.lo;d<=o.hi;d++){for(let k=1;k<10;k++){const x=Math.pow(10,d)*k;if(L10(x)>o.hi)break;g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H-mb}" class="${k===1?'gd':'gm'}"/>`;}
-  g+=`<text x="${X(Math.pow(10,d))}" y="${H-8}" class="tx" text-anchor="middle">${axl(d)}</text>`;}
- for(let y=ya;y<=yb+1e-9;y+=step){g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(y)}" y2="${Y(y)}" class="${y===ref?'g0':'gm'}"/><text x="${ml-6}" y="${Y(y)+4}" class="tx" text-anchor="end">${y}</text>`;}
- const path=arr=>'M'+o.x.map((x,i)=>`${X(x).toFixed(1)},${Y(Math.max(Math.min(arr[i],yb+50),ya-50)).toFixed(1)}`).join('L');
- g+=`<clipPath id="cl-${key}"><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}"/></clipPath><g clip-path="url(#cl-${key})">`;
- if(S.parts)o.parts.forEach(p=>{g+=`<path d="${path(p[pkey])}" class="ln-pt"/>`;});
- if(S.asym)g+=`<path d="${path(o[akey])}" class="ln-as"/>`;
- g+=`<path d="${path(o[key])}" class="ln-ex"/></g>`;
- if(S.loop&&S._mg){const M=S._mg;
-  if(key==='m'&&M.fc)g+=`<circle cx="${X(M.fc)}" cy="${Y(0)}" r="5" class="pt"/>`;
-  if(key==='p'&&M.fc){g+=`<line x1="${X(M.fc)}" x2="${X(M.fc)}" y1="${Y(-180)}" y2="${Y(M.pm-180)}" class="mg"/><circle cx="${X(M.fc)}" cy="${Y(M.pm-180)}" r="5" class="pt"/>`;}
- }
- if(S.hover!=null){const i=S.hover;g+=`<line x1="${X(o.x[i])}" x2="${X(o.x[i])}" y1="${mt}" y2="${H-mb}" class="cur"/><circle cx="${X(o.x[i])}" cy="${Y(o[key][i])}" r="4" class="pt"/>`;}
- svg.innerHTML=g;svg._X=X;svg._o=o;}
-function formula(){const parts=[];let k=1;
- S.f.forEach(F=>{const w=fmt(F.w);switch(F.t){case 'k':k*=F.k;break;case 'int':parts.push(`(${w}/s)`);break;case 'der':parts.push(`(s/${w})`);break;
-  case 'polo':parts.push(`1/(1+s/${w})`);break;case 'cero':parts.push(`(1+s/${w})`);break;case 'rhp':parts.push(`(1−s/${w})`);break;
-  case 'polo2':parts.push(`1/(1+2·${num(F.z,2)}·s/${w}+(s/${w})²)`);break;case 'cero2':parts.push(`(1+2·${num(F.z,2)}·s/${w}+(s/${w})²)`);}});
- $('bode-formula').textContent=`H(s) = ${num(k,2)}`+(parts.length?' · '+parts.join(' · '):'');}
-const LOGMIN=0,LOGMAX=7;
-function factorsUI(){const box=$('bode-factors');box.innerHTML='';
- S.f.forEach((F,j)=>{const d=document.createElement('div');d.className='bf';
-  let h=`<div class="bf__top"><b>${NAME[F.t]}</b>${F.t==='k'?'':`<button type="button" class="bf__x" aria-label="Quitar término" data-del="${j}">×</button>`}</div>`;
-  if(F.t==='k')h+=`<label class="bf__row">K <input type="range" min="-40" max="60" step="0.5" value="${(20*L10(Math.abs(F.k))).toFixed(1)}" data-j="${j}" data-p="kdb"><output>${num(F.k,2)} (${num(20*L10(Math.abs(F.k)),1)} dB)</output></label><label class="bf__inv"><input type="checkbox" data-j="${j}" data-p="neg" ${F.k<0?'checked':''}> Signo negativo</label>`;
-  else h+=`<label class="bf__row">${F.t==='int'||F.t==='der'?sym()+'₀':sym()} <input type="range" min="${LOGMIN}" max="${LOGMAX}" step="0.01" value="${L10(F.w)}" data-j="${j}" data-p="w"><output>${fmt(F.w)} ${S.unit}</output></label>`;
-  if(F.z!=null)h+=`<label class="bf__row">ζ <input type="range" min="0.01" max="1.5" step="0.01" value="${F.z}" data-j="${j}" data-p="z"><output>${num(F.z,2)}</output></label>`;
-  d.innerHTML=h;box.appendChild(d);});}
-function kpis(o){const k=$('bode-kpis');if(!S.loop){k.innerHTML=`<div><small>Módulo máximo</small><b>${num(Math.max(...o.m),1)} dB</b></div><div><small>Módulo a baja frecuencia</small><b>${num(o.m[0],1)} dB</b></div><div><small>Fase final</small><b>${num(o.p[o.p.length-1],0)}°</b></div>`;return;}
- const M=S._mg;const st=M.pm==null?['','Sin cruce por 0 dB']:M.pm>=45?['ok','Estable, margen holgado']:M.pm>0?['warn','Estable pero justo']:['bad','Inestable en lazo cerrado'];
- k.innerHTML=`<div><small>Frecuencia de cruce</small><b>${M.fc?fmt(M.fc)+' '+S.unit:'—'}</b></div><div><small>Margen de fase</small><b>${M.pm!=null?num(M.pm,1)+'°':'—'}</b></div><div><small>Margen de ganancia</small><b>${M.gm!=null?num(M.gm,1)+' dB':'∞'}</b></div><div class="st st--${st[0]}"><small>Diagnóstico</small><b>${st[1]}</b></div>`;}
-function draw(){const o=evalAll();S._o=o;S._mg=margins(o);formula();kpis(o);
- const u=S.unit==='Hz'?'f (Hz)':'ω (rad/s)';document.querySelectorAll('.bode__u').forEach(e=>e.textContent='frente a '+u);plot($('svg-mag'),o,'m','ma','m',20,u,0);plot($('svg-ph'),o,'p','pa','p',45,u,-180);
- if(S.hover!=null){const i=S.hover;$('bode-read').innerHTML=`${sym()} = <b>${fmt(o.x[i])} ${S.unit}</b>  |H| = <b>${num(o.m[i],2)} dB</b>  fase = <b>${num(o.p[i],1)}°</b>${S.asym?`  (asíntotas: ${num(o.ma[i],1)} dB y ${num(o.pa[i],0)}°)`:''}`;}}
-function load(key){const P=PRESETS[key];S.f=JSON.parse(JSON.stringify(P.f));S.loop=P.loop;$('chk-loop').checked=P.loop;$('bode-preset-txt').textContent=P.t;S.hover=null;factorsUI();draw();}
-// eventos
-const sel=$('bode-preset');Object.entries(PRESETS).forEach(([k,P])=>{const o=document.createElement('option');o.value=k;o.textContent=P.n;sel.appendChild(o)});
-sel.addEventListener('change',()=>load(sel.value));
-document.querySelectorAll('.bode__seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.bode__seg button').forEach(c=>c.classList.toggle('on',c===b));S.unit=b.dataset.unit;factorsUI();draw();}));
-$('chk-asym').addEventListener('change',e=>{S.asym=e.target.checked;draw()});
-$('chk-parts').addEventListener('change',e=>{S.parts=e.target.checked;draw()});
-$('chk-loop').addEventListener('change',e=>{S.loop=e.target.checked;draw()});
-document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{S.f.push(JSON.parse(JSON.stringify(DEF[b.dataset.add])));factorsUI();draw();}));
-$('bode-factors').addEventListener('input',e=>{const t=e.target,j=+t.dataset.j,F=S.f[j];if(!F)return;const out=t.parentElement.querySelector('output');
- if(t.dataset.p==='w'){F.w=Math.pow(10,+t.value);out.textContent=fmt(F.w)+' '+S.unit;}
- else if(t.dataset.p==='z'){F.z=+t.value;out.textContent=num(F.z,2);}
- else if(t.dataset.p==='kdb'){F.k=Math.sign(F.k||1)*Math.pow(10,+t.value/20);out.textContent=`${num(F.k,2)} (${num(+t.value,1)} dB)`;}
- else if(t.dataset.p==='neg'){F.k=(t.checked?-1:1)*Math.abs(F.k);factorsUI();}
- draw();});
-$('bode-factors').addEventListener('click',e=>{const j=e.target.dataset.del;if(j!=null){S.f.splice(+j,1);factorsUI();draw();}});
-['svg-mag','svg-ph'].forEach(id=>{const sv=$(id);const mv=ev=>{const r=sv.getBoundingClientRect();const W=sv._W||800,ml=sv._ml||54;const cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width*W;const o=S._o;
-  const lx=o.lo+(cx-ml)/(W-ml-10)*(o.hi-o.lo);let best=0,bd=1e9;o.x.forEach((x,i)=>{const d=Math.abs(L10(x)-lx);if(d<bd){bd=d;best=i}});S.hover=best;draw();};
- sv.addEventListener('mousemove',mv);sv.addEventListener('touchmove',mv,{passive:true});sv.addEventListener('mouseleave',()=>{S.hover=null;draw();});});
-sel.value='lc';load('lc');let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+
+// ---- Pestañas Modo Examen / Modo Explorador ----
+function switchTab(mode){
+  const isExam = mode === 'exam';
+  $('tabBodeExam').setAttribute('aria-selected', isExam ? 'true' : 'false');
+  $('tabBodeExplore').setAttribute('aria-selected', isExam ? 'false' : 'true');
+  $('bode-exam-panel').hidden = !isExam;
+  $('bode-app').hidden = isExam;
+  if (isExam) exDraw(); else draw();
+}
+$('tabBodeExam').addEventListener('click', () => switchTab('exam'));
+$('tabBodeExplore').addEventListener('click', () => switchTab('explore'));
+
+// ---- MODO EXAMEN ----
+const EX = {
+  nivel: 1,
+  unidad: 'rad/s',
+  seed: T.randomSeedString(),
+  ejercicio: null,
+  dibujo: { nivelInicialDb: 0, pendienteInicial: 0, faseInicialDeg: 0, singularidades: [] },
+  resultado: null,
+  hoverIdx: null,
+  corregidos: 0,
+  ultimaNota: null
+};
+const SING_LABEL = { polo: 'Polo real', cero: 'Cero real', polo2: 'Polos complejos', rhp: 'Cero en SPD' };
+const axl = d => { const v = Math.pow(10, d); return v >= 1e6 ? (v / 1e6) + 'M' : v >= 1e3 ? (v / 1e3) + 'k' : v >= 1 ? String(v) : String(Number(v.toPrecision(2))).replace('.', ','); };
+function niceRange(arr, step) {
+  let a = Math.min(...arr), b = Math.max(...arr);
+  a = Math.floor(a / step) * step; b = Math.ceil(b / step) * step;
+  if (b - a < 2 * step) { b += step; a -= step; }
+  return [a, b];
+}
+
+function updateStreak() {
+  $('ex-streak').innerHTML = `Corregidos: <b>${EX.corregidos}</b> | Última nota: <b>${EX.ultimaNota != null ? T.formatNum(EX.ultimaNota, 1) + ' / 10' : '--'}</b>`;
+}
+
+function syncStep1Buttons() {
+  document.querySelectorAll('#ex-slope-grp button').forEach(b => {
+    const on = Number(b.dataset.slope) === EX.dibujo.pendienteInicial;
+    b.classList.toggle('blue', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#ex-phase-grp button').forEach(b => {
+    const on = Number(b.dataset.phase) === EX.dibujo.faseInicialDeg;
+    b.classList.toggle('blue', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function renderSingList() {
+  const list = $('ex-sing-list');
+  const s = EX.dibujo.singularidades.slice().sort((a, b) => a.w - b.w);
+  EX.dibujo.singularidades = s;
+  if (!s.length) {
+    list.innerHTML = '<p class="bode__nota">Todavía no has colocado polos ni ceros.</p>';
+  } else {
+    list.innerHTML = s.map((item, idx) => {
+      const mark = item.tipo === 'polo' || item.tipo === 'polo2' ? '×' : '○';
+      return `<div class="bode-sing-item"><span><b>${mark} ${SING_LABEL[item.tipo] || item.tipo}</b> en ${T.formatFreq(item.w)} ${EX.unidad}</span><button type="button" class="bf__x" data-ex-del="${idx}" aria-label="Quitar singularidad">×</button></div>`;
+    }).join('');
+  }
+  const ej = EX.ejercicio;
+  const tramos = T.resumirTramosUsuario(EX.dibujo, ej.lo, ej.hi, EX.unidad);
+  $('ex-tramos').innerHTML = tramos.map(tr => `<li>${tr.texto}</li>`).join('');
+}
+
+function exPlot(svg, xArr, userArr, realAsymArr, realExactArr, step, refY, lo, hi, key) {
+  const W = Math.max(300, Math.round(svg.clientWidth || 760));
+  const H = Math.max(180, Math.round(svg.clientHeight || 260));
+  const ml = W < 500 ? 44 : 54, mr = 14, mt = 12, mb = 28;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg._W = W; svg._ml = ml; svg._mr = mr; svg._lo = lo; svg._hi = hi;
+
+  let vals = userArr.slice();
+  if (EX.resultado) vals = vals.concat(realAsymArr, realExactArr);
+  vals = vals.filter(Number.isFinite).map(v => Math.max(Math.min(v, 360), -360));
+  if (!vals.length) vals = [0];
+  let [ya, yb] = niceRange(vals, step);
+  while ((yb - ya) / step > 10) { step *= 2; [ya, yb] = niceRange(vals, step); }
+
+  const X = x => ml + (L10(x) - lo) / (hi - lo) * (W - ml - mr);
+  const Y = y => mt + (yb - y) / (yb - ya) * (H - mt - mb);
+  let g = '';
+  for (let d = lo; d <= hi; d++) {
+    for (let k = 1; k < 10; k++) {
+      const x = Math.pow(10, d) * k;
+      if (L10(x) > hi + 1e-9) break;
+      g += `<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H - mb}" class="${k === 1 ? 'gd' : 'gm'}"/>`;
+    }
+    g += `<text x="${X(Math.pow(10, d))}" y="${H - 8}" class="tx" text-anchor="middle">${axl(d)}</text>`;
+  }
+  for (let y = ya; y <= yb + 1e-9; y += step) {
+    g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" class="${y === refY ? 'g0' : 'gm'}"/><text x="${ml - 6}" y="${Y(y) + 4}" class="tx" text-anchor="end">${y}</text>`;
+  }
+  const toPath = arr => 'M' + xArr.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(Math.min(arr[i], yb + 50), ya - 50)).toFixed(1)}`).join('L');
+  g += `<clipPath id="cl-ex-${key}"><rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}"/></clipPath><g clip-path="url(#cl-ex-${key})">`;
+  if (EX.resultado) {
+    g += `<path d="${toPath(realAsymArr)}" class="ln-as"/>`;
+    g += `<path d="${toPath(realExactArr)}" class="ln-ex"/>`;
+  }
+  g += `<path d="${toPath(userArr)}" class="ln-usr"/></g>`;
+
+  // Marcadores de singularidades del alumno en el eje o curva
+  const yPinBase = refY >= ya && refY <= yb ? Y(refY) : Y((ya + yb) / 2);
+  EX.dibujo.singularidades.forEach(s => {
+    const px = X(s.w);
+    if (px < ml || px > W - mr) return;
+    if (s.tipo === 'polo' || s.tipo === 'polo2') {
+      g += `<g class="bode-pin bode-pin--pole"><line x1="${px - 5}" y1="${yPinBase - 5}" x2="${px + 5}" y2="${yPinBase + 5}"/><line x1="${px - 5}" y1="${yPinBase + 5}" x2="${px + 5}" y2="${yPinBase - 5}"/></g>`;
+    } else {
+      g += `<circle cx="${px}" cy="${yPinBase}" r="5" class="bode-pin bode-pin--zero"/>`;
+    }
+  });
+
+  if (EX.hoverIdx != null && xArr[EX.hoverIdx] != null) {
+    const i = EX.hoverIdx;
+    g += `<line x1="${X(xArr[i])}" x2="${X(xArr[i])}" y1="${mt}" y2="${H - mb}" class="cur"/><circle cx="${X(xArr[i])}" cy="${Y(userArr[i])}" r="4" class="pt pt--usr"/>`;
+    if (EX.resultado) {
+      g += `<circle cx="${X(xArr[i])}" cy="${Y(realExactArr[i])}" r="4" class="pt"/>`;
+    }
+  }
+  svg.innerHTML = g;
+  svg._xArr = xArr;
+}
+
+function exKpis(curUser) {
+  const ej = EX.ejercicio;
+  if (!EX.resultado) {
+    $('ex-kpis').innerHTML =
+      `<div><small>Pendiente inicial</small><b>${EX.dibujo.pendienteInicial > 0 ? '+' : ''}${EX.dibujo.pendienteInicial} dB/dec</b></div>` +
+      `<div><small>Nivel inicial</small><b>${T.formatNum(EX.dibujo.nivelInicialDb, 1)} dB</b></div>` +
+      `<div><small>Polos y ceros puestos</small><b>${EX.dibujo.singularidades.length}</b></div>` +
+      `<div><small>Estado</small><b>Sin corregir</b></div>`;
+    return;
+  }
+  const R = EX.resultado;
+  const st = R.nota10 >= 8.5 ? ['ok', 'Dominado'] : R.nota10 >= 5 ? ['warn', 'Repasa fallos'] : ['bad', 'Trazado incompleto'];
+  const uFin = curUser.asymDeg[curUser.asymDeg.length - 1];
+  $('ex-kpis').innerHTML =
+    `<div class="st st--${st[0]}"><small>Nota del trazado</small><b>${T.formatNum(R.nota10, 1)} / 10</b></div>` +
+    `<div><small>Error asintótico RMS</small><b>${T.formatNum(R.rmsDb, 1)} dB</b></div>` +
+    `<div><small>Fase final (tuya / real)</small><b>${Math.round(uFin)}° / ${R.esperado.faseFinalDeg}°</b></div>` +
+    `<div class="st st--${st[0]}"><small>Veredicto</small><b>${st[1]}</b></div>`;
+}
+
+function exLegend() {
+  const base = '<span class="lg lg--usr"></span>Tu trazado asintótico <span class="lg-mark">× polo / ○ cero</span>';
+  if (!EX.resultado) { $('ex-leyenda').innerHTML = base; return; }
+  $('ex-leyenda').innerHTML = base + ' <span class="lg lg--as"></span>Asíntota exacta <span class="lg lg--ex"></span>Curva real exacta';
+}
+
+function exDraw() {
+  if (!EX.ejercicio) return;
+  const ej = EX.ejercicio;
+  const nPts = EX.resultado ? EX.resultado.curvasReales.x.length : 320;
+  const cu = T.evaluarCurvaUsuario(EX.dibujo, ej.lo, ej.hi, nPts);
+  const cr = EX.resultado ? EX.resultado.curvasReales : null;
+  EX._curUser = cu;
+
+  const u = EX.unidad === 'Hz' ? 'f (Hz)' : 'ω (rad/s)';
+  document.querySelectorAll('.ex-u-lbl').forEach(e => { e.textContent = 'frente a ' + u; });
+  document.querySelectorAll('.ex-unit-txt').forEach(e => { e.textContent = EX.unidad; });
+
+  exPlot($('ex-svg-mag'), cu.x, cu.asymDb, cr ? cr.asymDb : [], cr ? cr.magDb : [], 20, 0, ej.lo, ej.hi, 'mag');
+  exPlot($('ex-svg-ph'), cu.x, cu.asymDeg, cr ? cr.asymDeg : [], cr ? cr.phaseDeg : [], 45, -180, ej.lo, ej.hi, 'ph');
+  exKpis(cu);
+  exLegend();
+
+  if (EX.hoverIdx != null && cu.x[EX.hoverIdx] != null) {
+    const i = EX.hoverIdx;
+    const sym = EX.unidad === 'Hz' ? 'f' : 'ω';
+    let txt = `${sym} = <b>${T.formatFreq(cu.x[i])} ${EX.unidad}</b> | Tu dibujo: <b>${T.formatNum(cu.asymDb[i], 1)} dB</b>, <b>${Math.round(cu.asymDeg[i])}°</b>`;
+    if (cr) {
+      txt += ` | Curva real: <b>${T.formatNum(cr.magDb[i], 1)} dB</b>, <b>${T.formatNum(cr.phaseDeg[i], 1)}°</b>`;
+    }
+    $('ex-read').innerHTML = txt;
+  }
+}
+
+function renderFeedback() {
+  const box = $('ex-feedback');
+  if (!EX.resultado) {
+    box.hidden = true;
+    box.innerHTML = '';
+    $('ex-post-actions').hidden = true;
+    return;
+  }
+  const R = EX.resultado;
+  const diagHtml = R.diagnosticos.map(d =>
+    `<div class="bode-diag__item ${d.ok ? 'is-ok' : 'is-bad'}"><span class="bode-diag__ico">${d.ok ? '✓' : '✗'}</span><div><b>${d.titulo}</b><p>${d.detalle}</p></div></div>`
+  ).join('');
+  const stepsHtml = R.pasosSolucion.map(p => `<li>${p}</li>`).join('');
+  const cornerHtml = R.erroresEsquina.map(c => `<span class="tag">${c.nota}</span>`).join('');
+
+  box.innerHTML =
+    `<div class="bode-feedback__head"><div><p class="etq">Corrección del Bode</p><h3>Nota: <em>${T.formatNum(R.nota10, 1)} / 10</em></h3><p>${R.resumen}</p></div></div>` +
+    `<div class="bode-diag">${diagHtml}</div>` +
+    (cornerHtml ? `<div class="bode-corners"><span class="bode__lab">Puntos de comprobación en las esquinas</span><div class="row">${cornerHtml}</div></div>` : '') +
+    `<details class="bode-sol-steps" open><summary>Resolución paso a paso</summary><ol>${stepsHtml}</ol></details>`;
+  box.hidden = false;
+  $('ex-post-actions').hidden = false;
+}
+
+function loadExamExercise(newSeed) {
+  if (newSeed) EX.seed = T.normalizeSeed(newSeed);
+  $('ex-seed').value = EX.seed;
+  EX.ejercicio = T.generarEjercicioBode(EX.seed, EX.nivel, EX.unidad);
+  EX.dibujo = { nivelInicialDb: 0, pendienteInicial: 0, faseInicialDeg: 0, singularidades: [] };
+  EX.resultado = null;
+  EX.hoverIdx = null;
+
+  const ej = EX.ejercicio;
+  const sym = EX.unidad === 'Hz' ? 'f' : 'ω';
+  const minW = Math.pow(10, ej.lo);
+  const maxW = Math.pow(10, ej.hi);
+  $('ex-formula').innerHTML = T.formatearFuncionHtml(ej.factores, EX.unidad);
+  $('ex-range-hint').textContent = `${ej.tituloNivel} | Eje en ${EX.unidad} de ${T.formatFreq(minW)} a ${T.formatFreq(maxW)} ${EX.unidad}. Ancla tu nivel inicial en ${sym} = ${T.formatFreq(minW)} ${EX.unidad}.`;
+  $('ex-xmin-lbl').textContent = `${sym} = ${T.formatFreq(minW)} ${EX.unidad}`;
+  $('ex-xmin-short').textContent = `${sym} = ${T.formatFreq(minW)} ${EX.unidad}`;
+  $('ex-db0').value = '0';
+  syncStep1Buttons();
+  renderSingList();
+  renderFeedback();
+  exDraw();
+}
+
+$('ex-nivel').addEventListener('change', e => { EX.nivel = Number(e.target.value); loadExamExercise(); });
+document.querySelectorAll('[data-ex-unit]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-ex-unit]').forEach(b => b.classList.toggle('on', b === btn));
+  EX.unidad = btn.dataset.exUnit;
+  loadExamExercise();
+}));
+$('ex-load-seed').addEventListener('click', () => loadExamExercise($('ex-seed').value));
+$('ex-new-seed').addEventListener('click', () => loadExamExercise(T.randomSeedString()));
+$('ex-next').addEventListener('click', () => {
+  loadExamExercise(T.randomSeedString());
+  $('bode-exam-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('ex-slope-grp').addEventListener('click', e => {
+  const b = e.target.closest('button[data-slope]');
+  if (!b) return;
+  EX.dibujo.pendienteInicial = Number(b.dataset.slope);
+  EX.resultado = null;
+  syncStep1Buttons(); renderSingList(); renderFeedback(); exDraw();
+});
+$('ex-phase-grp').addEventListener('click', e => {
+  const b = e.target.closest('button[data-phase]');
+  if (!b) return;
+  EX.dibujo.faseInicialDeg = Number(b.dataset.phase);
+  EX.resultado = null;
+  syncStep1Buttons(); renderFeedback(); exDraw();
+});
+$('ex-db0').addEventListener('input', e => {
+  const v = Number(e.target.value);
+  EX.dibujo.nivelInicialDb = Number.isFinite(v) ? v : 0;
+  EX.resultado = null;
+  renderSingList(); renderFeedback(); exDraw();
+});
+
+$('ex-add-btn').addEventListener('click', () => {
+  const w = Number($('ex-add-freq').value);
+  if (!(w > 0) || !Number.isFinite(w)) return;
+  EX.dibujo.singularidades.push({ tipo: $('ex-add-type').value, w });
+  EX.resultado = null;
+  renderSingList(); renderFeedback(); exDraw();
+});
+$('ex-sing-list').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ex-del]');
+  if (!btn) return;
+  EX.dibujo.singularidades.splice(Number(btn.dataset.exDel), 1);
+  EX.resultado = null;
+  renderSingList(); renderFeedback(); exDraw();
+});
+
+$('ex-reset').addEventListener('click', () => {
+  EX.dibujo = { nivelInicialDb: 0, pendienteInicial: 0, faseInicialDeg: 0, singularidades: [] };
+  EX.resultado = null;
+  $('ex-db0').value = '0';
+  syncStep1Buttons(); renderSingList(); renderFeedback(); exDraw();
+});
+
+$('ex-grade').addEventListener('click', () => {
+  EX.resultado = T.evaluarEjercicioBode(EX.ejercicio, EX.dibujo);
+  EX.corregidos += 1;
+  EX.ultimaNota = EX.resultado.nota10;
+  updateStreak();
+  renderFeedback();
+  exDraw();
+  $('ex-feedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+$('ex-svg-mag').addEventListener('click', ev => {
+  const sv = $('ex-svg-mag');
+  const r = sv.getBoundingClientRect();
+  const W = sv._W || 760, ml = sv._ml || 54, mr = sv._mr || 14;
+  const cx = ((ev.clientX - r.left) / r.width) * W;
+  if (cx < ml || cx > W - mr) return;
+  const lx = sv._lo + ((cx - ml) / (W - ml - mr)) * (sv._hi - sv._lo);
+  const clampedLx = Math.max(sv._lo + 0.5, Math.min(sv._hi - 0.5, lx));
+  const wSnapped = T.snapFrequency(Math.pow(10, clampedLx));
+  $('ex-add-freq').value = wSnapped;
+  EX.dibujo.singularidades.push({ tipo: $('ex-add-type').value, w: wSnapped });
+  EX.resultado = null;
+  renderSingList(); renderFeedback(); exDraw();
+});
+
+['ex-svg-mag', 'ex-svg-ph'].forEach(id => {
+  const sv = $(id);
+  const mv = ev => {
+    const r = sv.getBoundingClientRect();
+    const W = sv._W || 760, ml = sv._ml || 54, mr = sv._mr || 14;
+    const cx = (((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width) * W;
+    const xArr = sv._xArr;
+    if (!xArr || !xArr.length) return;
+    const lx = sv._lo + ((cx - ml) / (W - ml - mr)) * (sv._hi - sv._lo);
+    let best = 0, bd = 1e9;
+    xArr.forEach((x, i) => { const d = Math.abs(L10(x) - lx); if (d < bd) { bd = d; best = i; } });
+    EX.hoverIdx = best;
+    exDraw();
+  };
+  sv.addEventListener('mousemove', mv);
+  sv.addEventListener('touchmove', mv, { passive: true });
+  sv.addEventListener('mouseleave', () => { EX.hoverIdx = null; exDraw(); });
+});
+
+// ---- MODO EXPLORADOR LIBRE ----
+const D = 180 / Math.PI;
+let S = { unit: 'Hz', asym: true, parts: false, loop: true, f: [], hover: null };
+const fmt = (v, d = 2) => { if (!isFinite(v)) return '—'; const a = Math.abs(v); let s; if (a >= 1e6) s = (v / 1e6).toFixed(d) + 'M'; else if (a >= 1e3) s = (v / 1e3).toFixed(a >= 1e4 ? 1 : d) + 'k'; else s = v.toFixed(a >= 100 ? 0 : a >= 10 ? 1 : d); return s.replace('.', ','); };
+const num = (v, d = 1) => isFinite(v) ? v.toFixed(d).replace('.', ',') : '—';
+const sym = () => S.unit === 'Hz' ? 'f' : 'ω';
+function term(F, x) {
+  const t = T.evaluarTermino(F, x);
+  return [t.mag, t.phaseRad, t.asymDb, t.asymDeg];
+}
+function range() {
+  let ws = S.f.filter(F => F.t !== 'k').map(F => F.w);
+  if (!ws.length) ws = [1000];
+  let lo = Math.floor(L10(Math.min(...ws))) - 2, hi = Math.ceil(L10(Math.max(...ws))) + 2;
+  if (hi - lo < 4) hi = lo + 4; if (hi - lo > 8) lo = Math.max(lo, hi - 8);
+  return [lo, hi];
+}
+function evalAll(N = 600) {
+  const [lo, hi] = range();
+  const out = { x: [], m: [], p: [], ma: [], pa: [], parts: S.f.map(() => ({ m: [], p: [] })) };
+  for (let i = 0; i < N; i++) {
+    const x = Math.pow(10, lo + (hi - lo) * i / (N - 1));
+    let m = 1, p = 0, ma = 0, pa = 0;
+    S.f.forEach((F, j) => {
+      const t = term(F, x); m *= t[0]; p += t[1]; ma += t[2]; pa += t[3];
+      out.parts[j].m.push(20 * L10(t[0])); out.parts[j].p.push(t[1] * D);
+    });
+    out.x.push(x); out.m.push(20 * L10(m)); out.p.push(p * D); out.ma.push(ma); out.pa.push(pa);
+  }
+  out.lo = lo; out.hi = hi; return out;
+}
+function margins(o) {
+  let fc = null, pm = null, gm = null, f180 = null;
+  for (let i = o.x.length - 2; i >= 0; i--) { if ((o.m[i] >= 0) !== (o.m[i + 1] >= 0)) { const t = o.m[i] / (o.m[i] - o.m[i + 1]); fc = Math.pow(10, L10(o.x[i]) + t * (L10(o.x[i + 1]) - L10(o.x[i]))); pm = 180 + o.p[i] + t * (o.p[i + 1] - o.p[i]); break; } }
+  for (let i = 0; i < o.x.length - 1; i++) { const a = o.p[i] + 180, b = o.p[i + 1] + 180; if (a >= 0 && b < 0) { const t = a / (a - b); f180 = Math.pow(10, L10(o.x[i]) + t * (L10(o.x[i + 1]) - L10(o.x[i]))); gm = -(o.m[i] + t * (o.m[i + 1] - o.m[i])); break; } }
+  return { fc, pm, gm, f180 };
+}
+function plot(svg, o, key, akey, pkey, step, unitLbl, ref) {
+  const W = Math.max(300, Math.round(svg.clientWidth || 800)), H = Math.max(180, Math.round(svg.clientHeight || 260)), ml = W < 500 ? 42 : 54, mr = 10, mt = 10, mb = 28;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg._W = W; svg._ml = ml;
+  const all = o[key].concat(S.asym ? o[akey] : []);
+  let [ya, yb] = niceRange(all.filter(isFinite).map(v => Math.max(Math.min(v, 400), -400)), step);
+  while ((yb - ya) / step > 10) { step *= 2; [ya, yb] = niceRange(all.filter(isFinite).map(v => Math.max(Math.min(v, 400), -400)), step); }
+  const X = x => ml + (L10(x) - o.lo) / (o.hi - o.lo) * (W - ml - mr), Y = y => mt + (yb - y) / (yb - ya) * (H - mt - mb);
+  let g = '';
+  for (let d = o.lo; d <= o.hi; d++) {
+    for (let k = 1; k < 10; k++) { const x = Math.pow(10, d) * k; if (L10(x) > o.hi) break; g += `<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H - mb}" class="${k === 1 ? 'gd' : 'gm'}"/>`; }
+    g += `<text x="${X(Math.pow(10, d))}" y="${H - 8}" class="tx" text-anchor="middle">${axl(d)}</text>`;
+  }
+  for (let y = ya; y <= yb + 1e-9; y += step) { g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" class="${y === ref ? 'g0' : 'gm'}"/><text x="${ml - 6}" y="${Y(y) + 4}" class="tx" text-anchor="end">${y}</text>`; }
+  const path = arr => 'M' + o.x.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(Math.min(arr[i], yb + 50), ya - 50)).toFixed(1)}`).join('L');
+  g += `<clipPath id="cl-${key}"><rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}"/></clipPath><g clip-path="url(#cl-${key})">`;
+  if (S.parts) o.parts.forEach(p => { g += `<path d="${path(p[pkey])}" class="ln-pt"/>`; });
+  if (S.asym) g += `<path d="${path(o[akey])}" class="ln-as"/>`;
+  g += `<path d="${path(o[key])}" class="ln-ex"/></g>`;
+  if (S.loop && S._mg) {
+    const M = S._mg;
+    if (key === 'm' && M.fc) g += `<circle cx="${X(M.fc)}" cy="${Y(0)}" r="5" class="pt"/>`;
+    if (key === 'p' && M.fc) { g += `<line x1="${X(M.fc)}" x2="${X(M.fc)}" y1="${Y(-180)}" y2="${Y(M.pm - 180)}" class="mg"/><circle cx="${X(M.fc)}" cy="${Y(M.pm - 180)}" r="5" class="pt"/>`; }
+  }
+  if (S.hover != null) { const i = S.hover; g += `<line x1="${X(o.x[i])}" x2="${X(o.x[i])}" y1="${mt}" y2="${H - mb}" class="cur"/><circle cx="${X(o.x[i])}" cy="${Y(o[key][i])}" r="4" class="pt"/>`; }
+  svg.innerHTML = g; svg._X = X; svg._o = o;
+}
+function formula() {
+  const parts = []; let k = 1;
+  S.f.forEach(F => {
+    const w = fmt(F.w);
+    switch (F.t) {
+      case 'k': k *= F.k; break; case 'int': parts.push(`(${w}/s)`); break; case 'der': parts.push(`(s/${w})`); break;
+      case 'polo': parts.push(`1/(1+s/${w})`); break; case 'cero': parts.push(`(1+s/${w})`); break; case 'rhp': parts.push(`(1−s/${w})`); break;
+      case 'polo2': parts.push(`1/(1+2·${num(F.z, 2)}·s/${w}+(s/${w})²)`); break; case 'cero2': parts.push(`(1+2·${num(F.z, 2)}·s/${w}+(s/${w})²)`);
+    }
+  });
+  $('bode-formula').textContent = `H(s) = ${num(k, 2)}` + (parts.length ? ' · ' + parts.join(' · ') : '');
+}
+const LOGMIN = 0, LOGMAX = 7;
+function factorsUI() {
+  const box = $('bode-factors'); box.innerHTML = '';
+  S.f.forEach((F, j) => {
+    const d = document.createElement('div'); d.className = 'bf';
+    let h = `<div class="bf__top"><b>${NAME[F.t]}</b>${F.t === 'k' ? '' : `<button type="button" class="bf__x" aria-label="Quitar término" data-del="${j}">×</button>`}</div>`;
+    if (F.t === 'k') h += `<label class="bf__row">K <input type="range" min="-40" max="60" step="0.5" value="${(20 * L10(Math.abs(F.k))).toFixed(1)}" data-j="${j}" data-p="kdb"><output>${num(F.k, 2)} (${num(20 * L10(Math.abs(F.k)), 1)} dB)</output></label><label class="bf__inv"><input type="checkbox" data-j="${j}" data-p="neg" ${F.k < 0 ? 'checked' : ''}> Signo negativo</label>`;
+    else h += `<label class="bf__row">${F.t === 'int' || F.t === 'der' ? sym() + '₀' : sym()} <input type="range" min="${LOGMIN}" max="${LOGMAX}" step="0.01" value="${L10(F.w)}" data-j="${j}" data-p="w"><output>${fmt(F.w)} ${S.unit}</output></label>`;
+    if (F.z != null) h += `<label class="bf__row">ζ <input type="range" min="0.01" max="1.5" step="0.01" value="${F.z}" data-j="${j}" data-p="z"><output>${num(F.z, 2)}</output></label>`;
+    d.innerHTML = h; box.appendChild(d);
+  });
+}
+function kpis(o) {
+  const k = $('bode-kpis');
+  if (!S.loop) { k.innerHTML = `<div><small>Módulo máximo</small><b>${num(Math.max(...o.m), 1)} dB</b></div><div><small>Módulo a baja frecuencia</small><b>${num(o.m[0], 1)} dB</b></div><div><small>Fase final</small><b>${num(o.p[o.p.length - 1], 0)}°</b></div>`; return; }
+  const M = S._mg; const st = M.pm == null ? ['', 'Sin cruce por 0 dB'] : M.pm >= 45 ? ['ok', 'Estable, margen holgado'] : M.pm > 0 ? ['warn', 'Estable pero justo'] : ['bad', 'Inestable en lazo cerrado'];
+  k.innerHTML = `<div><small>Frecuencia de cruce</small><b>${M.fc ? fmt(M.fc) + ' ' + S.unit : '—'}</b></div><div><small>Margen de fase</small><b>${M.pm != null ? num(M.pm, 1) + '°' : '—'}</b></div><div><small>Margen de ganancia</small><b>${M.gm != null ? num(M.gm, 1) + ' dB' : '∞'}</b></div><div class="st st--${st[0]}"><small>Diagnóstico</small><b>${st[1]}</b></div>`;
+}
+function draw() {
+  if ($('bode-app').hidden) return;
+  const o = evalAll(); S._o = o; S._mg = margins(o); formula(); kpis(o);
+  const u = S.unit === 'Hz' ? 'f (Hz)' : 'ω (rad/s)';
+  document.querySelectorAll('#bode-app .bode__u').forEach(e => { e.textContent = 'frente a ' + u; });
+  plot($('svg-mag'), o, 'm', 'ma', 'm', 20, u, 0); plot($('svg-ph'), o, 'p', 'pa', 'p', 45, u, -180);
+  if (S.hover != null) { const i = S.hover; $('bode-read').innerHTML = `${sym()} = <b>${fmt(o.x[i])} ${S.unit}</b> | |H| = <b>${num(o.m[i], 2)} dB</b> | fase = <b>${num(o.p[i], 1)}°</b>${S.asym ? ` (asíntotas: ${num(o.ma[i], 1)} dB y ${num(o.pa[i], 0)}°)` : ''}`; }
+}
+function load(key) {
+  const P = PRESETS[key]; S.f = JSON.parse(JSON.stringify(P.f)); S.loop = P.loop; $('chk-loop').checked = P.loop; $('bode-preset-txt').textContent = P.t; S.hover = null; factorsUI(); draw();
+}
+
+$('ex-to-explore').addEventListener('click', () => {
+  S.f = JSON.parse(JSON.stringify(EX.ejercicio.factores));
+  S.unit = EX.unidad;
+  S.asym = true;
+  S.loop = EX.ejercicio.factores.some(f => f.t === 'int' || f.t === 'rhp');
+  $('chk-asym').checked = true;
+  $('chk-loop').checked = S.loop;
+  document.querySelectorAll('#bode-app .bode__seg button').forEach(b => b.classList.toggle('on', b.dataset.unit === S.unit));
+  $('bode-preset-txt').textContent = `Ejercicio cargado desde el entrenador (semilla ${EX.seed}).`;
+  factorsUI();
+  switchTab('explore');
+});
+
+const sel = $('bode-preset');
+Object.entries(PRESETS).forEach(([k, P]) => { const o = document.createElement('option'); o.value = k; o.textContent = P.n; sel.appendChild(o); });
+sel.addEventListener('change', () => load(sel.value));
+document.querySelectorAll('#bode-app .bode__seg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#bode-app .bode__seg button').forEach(c => c.classList.toggle('on', c === b));
+  S.unit = b.dataset.unit; factorsUI(); draw();
+}));
+$('chk-asym').addEventListener('change', e => { S.asym = e.target.checked; draw(); });
+$('chk-parts').addEventListener('change', e => { S.parts = e.target.checked; draw(); });
+$('chk-loop').addEventListener('change', e => { S.loop = e.target.checked; draw(); });
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { S.f.push(JSON.parse(JSON.stringify(DEF[b.dataset.add]))); factorsUI(); draw(); }));
+$('bode-factors').addEventListener('input', e => {
+  const t = e.target, j = +t.dataset.j, F = S.f[j]; if (!F) return; const out = t.parentElement.querySelector('output');
+  if (t.dataset.p === 'w') { F.w = Math.pow(10, +t.value); out.textContent = fmt(F.w) + ' ' + S.unit; }
+  else if (t.dataset.p === 'z') { F.z = +t.value; out.textContent = num(F.z, 2); }
+  else if (t.dataset.p === 'kdb') { F.k = Math.sign(F.k || 1) * Math.pow(10, +t.value / 20); out.textContent = `${num(F.k, 2)} (${num(+t.value, 1)} dB)`; }
+  else if (t.dataset.p === 'neg') { F.k = (t.checked ? -1 : 1) * Math.abs(F.k); factorsUI(); }
+  draw();
+});
+$('bode-factors').addEventListener('click', e => { const j = e.target.dataset.del; if (j != null) { S.f.splice(+j, 1); factorsUI(); draw(); } });
+['svg-mag', 'svg-ph'].forEach(id => {
+  const sv = $(id);
+  const mv = ev => {
+    const r = sv.getBoundingClientRect(); const W = sv._W || 800, ml = sv._ml || 54;
+    const cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W; const o = S._o;
+    if (!o) return;
+    const lx = o.lo + (cx - ml) / (W - ml - 10) * (o.hi - o.lo); let best = 0, bd = 1e9;
+    o.x.forEach((x, i) => { const d = Math.abs(L10(x) - lx); if (d < bd) { bd = d; best = i; } }); S.hover = best; draw();
+  };
+  sv.addEventListener('mousemove', mv); sv.addEventListener('touchmove', mv, { passive: true }); sv.addEventListener('mouseleave', () => { S.hover = null; draw(); });
+});
+
+sel.value = 'lc'; load('lc');
+updateStreak();
+loadExamExercise(EX.seed);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { exDraw(); draw(); }, 120); });
 })();
 </script>
 
-</div>
 <footer class="pie">
   <div class="pie__in">
     <div class="pie__top">
@@ -266,13 +773,12 @@ sel.value='lc';load('lc');let rt;window.addEventListener('resize',()=>{clearTime
           <li><a href="/participa/">Participa</a></li>
           <li><a href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener">LinkedIn ↗</a></li>
           <li><a href="https://www.instagram.com/etsi.ai/" target="_blank" rel="noopener">Instagram @etsi.ai ↗</a></li>
-          
         </ul>
       </div>
     </div>
     <div class="pie__legal">
       <span>Iniciativa independiente de estudiantes, nacida en el Máster en Ingeniería de la Energía de la UPM. No es un canal oficial de la universidad. Diseño y contenido: <b>Hugo Torres</b>.</span>
-      <span><a href="/aviso-legal/">Aviso legal y privacidad</a>  |  © 2026 ETSI-AI Open Lab <b>#ETSIAI</b></span>
+      <span><a href="/aviso-legal/">Aviso legal y privacidad</a> | © 2026 ETSI-AI Open Lab <b>#ETSIAI</b></span>
     </div>
   </div>
 </footer>

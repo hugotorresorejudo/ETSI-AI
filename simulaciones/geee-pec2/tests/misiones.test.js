@@ -30,6 +30,7 @@ for (const m of MISIONES) {
   });
 }
 
+import { readFileSync } from 'node:fs';
 import { misionAbierta } from '../engine/misiones.js';
 import { parsearHash } from '../screens/comun.js';
 
@@ -74,4 +75,14 @@ test('redirecciones de rutas retiradas', () => {
   assert.equal(redireccion('carga', q('to=' + encodeURIComponent('/mision/1.3?fase=reto&s=5'))), '#/mision/1.3?fase=reto&s=5');
   assert.equal(redireccion('carga', q('')), '#/mapa');
   assert.equal(redireccion('mapa', q('')), null);
+});
+
+test('Las 17 misiones tienen laboratorio interactivo y su archivo de nivel existe en disco', () => {
+  const alias = { '1.6': '1.5', '2.6': '2.5', '3.5': '3.4' };
+  for (const m of MISIONES) {
+    assert.ok(m.lab, `La misión ${m.id} debe tener lab activo`);
+    const fileId = alias[m.id] || m.id;
+    const src = readFileSync(new URL(`../levels/${fileId}.js`, import.meta.url), 'utf8');
+    assert.match(src, /export const montarLab\b/, `${fileId}.js debe exportar montarLab`);
+  }
 });

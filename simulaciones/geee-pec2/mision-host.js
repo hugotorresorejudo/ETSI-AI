@@ -72,7 +72,7 @@ function cargarComponentes() {
 }
 
 // Los exámenes sin banco propio reutilizan el de su zona.
-const ARCHIVO_LAB = { '1.6': '1.5', '2.6': '2.5' };
+const ARCHIVO_LAB = { '1.6': '1.5', '2.6': '2.5', '3.5': '3.4' };
 
 function perfilPotencia(modos) {
   const tot = modos.reduce((s, m) => s + m.t, 0), pmax = Math.max(...modos.map((m) => m.P)) || 1;
@@ -93,7 +93,7 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
       h('h1', { class: 'titular titular--claro' }, T.noExiste), h('div', { class: 'acciones' }, h('a', { class: 'btn', href: '#/mapa' }, T.mapa)))));
     return { destruir() {} };
   }
-  let vivo = true, lab = null, pistasVistas = 0, enviado = false;
+  let vivo = true, lab = null, meter = null, pistasVistas = 0, enviado = false;
   const seed = semilla;
   const d = textos.misiones?.[id] || {}, mt = textos.mentora || { frases: {} }, fr = mt.frases || {};
   const { ej, pasos: ids } = generarReto(id, seed);
@@ -108,19 +108,33 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
     return { id: pid, etiqueta: `${String.fromCharCode(97 + i)}) ${base}${pid === 'modo' ? ` (${T.modo})` : ''}`, unidad: p.unidad, tipo: p.tipo === 'fasor' ? 'fasor' : p.tipo === 'int' ? 'int' : 'num' };
   });
 
-  // Guía de teoría (fuera del marco): concepto de la misión y fórmulas de la ficha del nivel.
-  const guia = h('div', { class: 'mision-guia' }, h('div', { class: 'etq-mini' }, T.guia), h('div', { class: 'mision-concepto' }, d.concepto || ''));
+  // Guía de teoría desplegable sobre la ventana de juego para liberar ancho útil al simulador.
+  const guiaCuerpo = h('div', { class: 'mision-guia-cuerpo' }, h('div', { class: 'mision-concepto' }, d.concepto || ''));
   const ficha = datosNivel(niveles, id)?.ficha;
-  for (const f of ficha?.formulas || []) { const e = h('div', { class: 'teoria__formula' }); try { renderTex(e, f, true); } catch { e.textContent = f; } guia.append(e); }
-  guia.append(h('p', { class: 'nota' }, T.guiaNota));
+  for (const f of ficha?.formulas || []) { const e = h('div', { class: 'teoria__formula' }); try { renderTex(e, f, true); } catch { e.textContent = f; } guiaCuerpo.append(e); }
+  guiaCuerpo.append(h('p', { class: 'nota' }, T.guiaNota));
+  const guiaToggle = h('details', { class: 'mision-guia-toggle' },
+    h('summary', null, `${T.guia} y fórmulas de la misión ${id}`),
+    guiaCuerpo);
 
   const lateral = h('div', { class: 'mision-lateral' });
   const juego = h('div', { class: 'mision-juego' });
-  const top = h('div', { class: 'mision-top' }, h('span', { class: 'mapa__marca' }, `${T.inicio} / ${zona} / ${T.mision} ${id}`), h('span', { class: 'nota' }, `${T.semilla} ${seed}`));
-  const marco = montarMarco(h('div'), { titulo: d.titulo || m.titulo, paso: '', guia, lateral, juego });
+  const semillaLbl = h('span', { class: 'nota' }, `${T.semilla} ${seed}`);
+  const tabsNav = h('nav', { class: 'mision-tabs', 'aria-label': 'Fases de la misión' },
+    h('a', { class: `mision-tab${fase === 'lab' ? ' mision-tab--on' : ''}`, href: enlace('lab') }, '1. Laboratorio interactivo'),
+    h('a', { class: `mision-tab${fase !== 'lab' ? ' mision-tab--on' : ''}`, href: enlace('reto') }, '2. Reto de examen'));
+  const top = h('div', { class: 'mision-top' },
+    h('div', { class: 'mision-top__izq' },
+      h('a', { class: 'btn btn--ghost btn--chico', href: `#/mapa?modo=${modo}` }, T.mapa),
+      h('span', { class: 'mapa__marca' }, `${zona} | ${T.mision} ${id}`)),
+    tabsNav,
+    semillaLbl);
+  const marco = montarMarco(h('div'), { titulo: d.titulo || m.titulo, paso: '', guia: null, lateral, juego });
   const raiz = h('section', { class: 'pantalla pantalla--clara pantalla--mision' }, top);
-  // montarMarco añade al contenedor que se le da: lo movemos a la sección
+  // montarMarco añade al contenedor que se le da: movemos el marco y ponemos la guía desplegable encima de la ventana.
   const contMarco = marco.juego.closest('.marco');
+  const ventanaEl = contMarco.querySelector('.marco-ventana');
+  ventanaEl.before(guiaToggle);
   raiz.append(contMarco);
   cont.append(raiz);
 
@@ -132,16 +146,53 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
   // ---------- Laboratorio ----------
   function pintarLab() {
     marco.setPaso(T.lab);
-    lateral.append(h('div', { class: 'etq-mini' }, d.laboratorio?.titulo || T.lab), h('p', null, d.laboratorio?.que || ''));
+    lateral.replaceChildren(
+      h('div', { class: 'etq-mini' }, d.laboratorio?.titulo || T.lab),
+      h('p', null, d.laboratorio?.que || ''),
+      h('div', { class: 'acciones' },
+        h('a', { class: 'btn btn--sky', href: enlace('reto') }, T.irReto),
+        h('a', { class: 'btn btn--ghost', href: enlace('lab', nuevaSemilla()) }, 'Nueva variante')));
+
+    const badge = h('span', { class: 'lab-hud__badge' }, 'Ajusta los controles para acercarte al objetivo');
+    const meterEl = h('div', { class: 'medidor' });
+    const btnRetoHud = h('a', { class: 'btn btn--sky', href: enlace('reto') }, 'Ir al reto con esta semilla ->');
+    const hud = h('div', { class: 'lab-hud' },
+      h('div', { class: 'lab-hud__head' }, h('span', { class: 'etq-mini' }, 'Medidor de objetivo en vivo'), badge),
+      meterEl,
+      h('div', { class: 'acciones lab-hud__acciones' },
+        btnRetoHud,
+        h('a', { class: 'btn btn--ghost', href: enlace('lab', nuevaSemilla()) }, 'Otra variante')));
+
     const zonaLab = h('div', { class: 'mision-lab' });
-    juego.append(zonaLab, h('div', { class: 'acciones' }, h('a', { class: 'btn btn--sky', href: enlace('reto') }, T.irReto)));
+    juego.replaceChildren(hud, zonaLab);
     if (!m.lab) { zonaLab.append(h('p', { class: 'nota' }, d.laboratorio?.que || '')); return; }
     cargarComponentes().then(async (ui) => {
       if (!vivo) return;
+      if (ui.ProximityMeter) meter = ui.ProximityMeter(meterEl, { dist01: 1 });
       const mod = await import(`./levels/${ARCHIVO_LAB[id] || id}.js`);
       if (!vivo) return;
-      // Sin objetivo ni medidor: el laboratorio solo se explora.
-      const inst = await mod.montarLab(zonaLab, { seed, motor, ui, textos: datosNivel(niveles, id) || {}, onObjetivo() {}, onCompletar() {}, setParams() {} });
+      const actualizarObjetivo = (dist) => {
+        const val = Number.isFinite(dist) ? Math.max(0, Math.min(1, dist)) : 1;
+        meter?.actualizar({ dist01: val });
+        const conseguido = val <= 0.02;
+        const cerca = !conseguido && val <= 0.35;
+        hud.classList.toggle('lab-hud--ok', conseguido);
+        hud.classList.toggle('lab-hud--near', cerca);
+        badge.textContent = conseguido
+          ? 'Objetivo físico conseguido: pasa al reto cuando quieras'
+          : cerca
+            ? 'Cerca del objetivo: afina el ajuste'
+            : 'Ajusta los controles para acercarte al objetivo';
+      };
+      const inst = await mod.montarLab(zonaLab, {
+        seed,
+        motor,
+        ui,
+        textos: datosNivel(niveles, id) || {},
+        onObjetivo: actualizarObjetivo,
+        onCompletar() { actualizarObjetivo(0); },
+        setParams() {}
+      });
       if (vivo) lab = inst; else inst?.destruir?.();
     }).catch((err) => { console.warn('[geee-pec2] laboratorio no disponible:', err && err.message); zonaLab.replaceChildren(h('p', { class: 'nota' }, d.laboratorio?.que || '')); });
   }
@@ -153,11 +204,13 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
 
   function pintarPistas(bloqueado) {
     const lista = d.pistas || [];
-    lateral.replaceChildren(h('div', { class: 'etq-mini' }, T.pistaCab), ...lista.map((txt, i) => {
+    lateral.replaceChildren(
+      h('a', { class: 'btn btn--ghost', href: enlace('lab') }, 'Abrir simulador de apoyo'),
+      h('div', { class: 'etq-mini' }, T.pistaCab), ...lista.map((txt, i) => {
       const abierta = i < pistasVistas;
       if (abierta) return h('div', { class: 'mision-pista mision-pista--abierta' }, h('b', null, `${T.pista} ${i + 1} | ${T.pistaTit[i]}`), h('br'), rellenar(txt, params));
       const puede = !bloqueado && i === pistasVistas;
-      return h('button', { type: 'button', class: 'mision-pista', disabled: !puede, onclick: () => { pistasVistas++; pintarPistas(false); top.lastChild.textContent = `${T.semilla} ${seed} | ${T.pistas} ${pistasVistas}/3`; } },
+      return h('button', { type: 'button', class: 'mision-pista', disabled: !puede, onclick: () => { pistasVistas++; pintarPistas(false); semillaLbl.textContent = `${T.semilla} ${seed} | ${T.pistas} ${pistasVistas}/3`; } },
         `${T.pista} ${i + 1} | ${T.pistaTit[i]}`);
     }), h('div', { class: 'etq-mini' }, T.valoracion), h('div', { class: 'nota' }, T.val.join('. ') + '.'));
   }
@@ -224,7 +277,7 @@ export function montarMision(cont, { id, fase, semilla, modo = 'campana', textos
     pasoDef.forEach((p, i) => { p.etiqueta = `${String.fromCharCode(97 + i)}) ${ex?.pasos?.[p.id]?.etiqueta || p.id}${p.id === 'modo' ? ` (${T.modo})` : ''}`; });
     if (fase === 'lab') pintarLab(); else pintarReto();
   })();
-  return { destruir() { vivo = false; try { lab?.destruir?.(); } catch { /* ignorar */ } } };
+  return { destruir() { vivo = false; try { meter?.destruir?.(); lab?.destruir?.(); } catch { /* ignorar */ } } };
 }
 
 export function montar(cont, ctx) {
