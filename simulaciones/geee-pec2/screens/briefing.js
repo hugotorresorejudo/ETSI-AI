@@ -5,7 +5,7 @@ import { cargarEjercicios } from '../content.js';
 import { nuevaSemilla } from '../engine/rng.js';
 import { mentora } from '../ui/Mentora.js';
 
-const LAB = { banco: '../ui/CellGrid.js', panel: '../ui/CurvePlot.js' };
+const LAB = { banco: '../ui/CellGrid.js', panel: '../ui/CurvePlot.js', inversor: '../ui/Waveform.js' };
 const MINIMO_MS = 350;
 
 export function montar(cont, ctx) {

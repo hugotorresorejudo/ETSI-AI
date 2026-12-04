@@ -6,24 +6,24 @@ const M = (id, bloque, zona, titulo, variante, pasos, circuito, lab, xp, esExame
 const B1 = ['ns', 'np', 'n', 'peso', 'Imax'];
 
 export const MISIONES = [
-  M('1.1', 'b1', 1, 'Potencia media', null, ['Pmed'], 'nodo', null, 10),
-  M('1.2', 'b1', 1, 'Capacidad de la batería', 'directo', ['Pmed', 'C_Ah'], 'pack', null, 15),
+  M('1.1', 'b1', 1, 'Potencia media', null, ['Pmed'], 'nodo', 'banco', 10),
+  M('1.2', 'b1', 1, 'Capacidad de la batería', 'directo', ['Pmed', 'C_Ah'], 'pack', 'banco', 15),
   M('1.3', 'b1', 1, 'Montaje del banco', null, B1, 'celda_sc', 'banco', 20),
-  M('1.4', 'b1', 1, 'Energía y capacidad total', null, ['E_J', 'C_T'], 'banco_sc', null, 15),
+  M('1.4', 'b1', 1, 'Energía y capacidad total', null, ['E_J', 'C_T'], 'banco_sc', 'banco', 15),
   M('1.5', 'b1', 1, 'Celdas y corriente máxima', null, B1, 'celda_sc', 'banco', 20),
   M('1.6', 'b1', 1, 'Examen de almacenamiento', null, [], 'banco_sc', 'banco', 40, true),
-  M('2.1', 'b2', 2, 'Potencias del convertidor', 'convertidor', ['Pout', 'Pin'], 'convertidor', null, 15),
+  M('2.1', 'b2', 2, 'Potencias del convertidor', 'convertidor', ['Pout', 'Pin'], 'convertidor', 'panel', 15),
   M('2.2', 'b2', 2, 'Panel con resistencia', 'resistencia', ['v', 'i'], 'panel_carga', 'panel', 20),
   M('2.3', 'b2', 2, 'Panel con carga de corriente', 'carga_corriente', ['v', 'i'], 'panel_carga', 'panel', 20),
   M('2.4', 'b2', 2, 'Panel con batería', 'bateria', ['v', 'i', 'modo'], 'panel_carga', 'panel', 25),
   M('2.5', 'b2', 2, 'Panel con convertidor', 'convertidor', ['Pout', 'Pin', 'v_fc', 'i_fc', 'i_ft', 'v_ft'], 'convertidor', 'panel', 30),
   M('2.6', 'b2', 2, 'Examen de panel', null, [], 'panel_carga', 'panel', 40, true),
-  M('3.1', 'b3', 3, 'Tensiones armónicas', 'cuasicuadrada', ['V1', 'Vk'], 'inversor_red', null, 15),
-  M('3.2', 'b3', 3, 'Corrientes y potencia', 'cuasicuadrada', ['I1', 'Ik', 'P'], 'inversor_red', null, 20),
-  M('3.3', 'b3', 3, 'Factores de potencia', 'cuasicuadrada', ['FP_inv', 'FP_red'], 'inversor_red', null, 20),
+  M('3.1', 'b3', 3, 'Tensiones armónicas', 'cuasicuadrada', ['V1', 'Vk'], 'inversor_red', 'inversor', 15),
+  M('3.2', 'b3', 3, 'Corrientes y potencia', 'cuasicuadrada', ['I1', 'Ik', 'P'], 'inversor_red', 'inversor', 20),
+  M('3.3', 'b3', 3, 'Factores de potencia', 'cuasicuadrada', ['FP_inv', 'FP_red'], 'inversor_red', 'inversor', 20),
   // 'phi' solo existe en la variante inverso_phi, no en cuadrada.
-  M('3.4', 'b3', 3, 'Onda cuadrada completa', 'cuadrada', ['V1', 'Vk', 'I1', 'Ik', 'P', 'FP_inv', 'FP_red'], 'inversor_red', null, 30),
-  M('3.5', 'b3', 3, 'Examen de inversor', null, [], 'inversor_red', null, 40, true),
+  M('3.4', 'b3', 3, 'Onda cuadrada completa', 'cuadrada', ['V1', 'Vk', 'I1', 'Ik', 'P', 'FP_inv', 'FP_red'], 'inversor_red', 'inversor', 30),
+  M('3.5', 'b3', 3, 'Examen de inversor', null, [], 'inversor_red', 'inversor', 40, true),
 ];
 
 export const misionPorId = (id) => MISIONES.find((m) => m.id === id);

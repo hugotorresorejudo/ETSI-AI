@@ -13,8 +13,12 @@ export function montar(cont, ctx) {
       h('h1', { class: 'titular' }, antes, ' ', h('span', { class: 'acento' }, ultima)),
       h('p', { class: 'subtitulo' }, u.texto),
       h('div', { class: 'acciones' },
-        h('a', { class: 'btn btn--sky', href: '#/mapa?modo=campana' }, u.empezar),
-        hayProgreso ? h('a', { class: 'btn btn--neg', href: '#/mapa' }, u.continuar) : null),
+        h('a', { class: 'btn btn--sky', href: '#/mapa?modo=bloques' }, 'Entrar a jugar (17 retos abiertos)'),
+        h('a', { class: 'btn btn--neg', href: '#/mapa?modo=campana' }, hayProgreso ? 'Continuar campaña' : 'Modo campaña')),
+      h('div', { class: 'titulo__atajos', 'aria-label': 'Acceso directo a simuladores interactivos' },
+        h('a', { class: 'titulo__atajo', href: '#/mision/1.1?fase=lab&modo=bloques' }, h('small', null, 'Bloque 1 | Almacenamiento'), h('span', null, 'Ciclo de carga y supercondensadores ->')),
+        h('a', { class: 'titulo__atajo', href: '#/mision/2.1?fase=lab&modo=bloques' }, h('small', null, 'Bloque 2 | Fotovoltaica'), h('span', null, 'Curvas I-V, P-V y punto de trabajo ->')),
+        h('a', { class: 'titulo__atajo', href: '#/mision/3.1?fase=lab&modo=bloques' }, h('small', null, 'Bloque 3 | Potencia y red'), h('span', null, 'Inversor, armónicos y fasores ->'))),
       h('div', { class: 'titulo__mentora' }, mentora('explica', u.saludo)),
       h('p', { class: 'titulo__aviso' }, u.aviso))));
   return { destruir() {} };
