@@ -1,9 +1,9 @@
 /* ETSI-AI Open Lab | Generador imprimible de examenes con semilla */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    var api = factory();
+    var api = factory(root);
     root.ETSIAIExamPrint = api;
     if (typeof document !== "undefined") {
       if (document.readyState === "loading") {
@@ -13,7 +13,7 @@
       }
     }
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
   function xmur3(str) {
@@ -304,8 +304,14 @@
       panel.hidden = !show;
       openBtn.setAttribute("aria-expanded", show ? "true" : "false");
       if (show) {
-        if (!outputEl.innerHTML) renderExam();
+        if (!outputEl.innerHTML) {
+          renderExam();
+        } else if (outputEl.querySelector(".exam-print-sheet")) {
+          document.body.classList.add("has-exam-print-sheet");
+        }
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        document.body.classList.remove("has-exam-print-sheet");
       }
     }
 
