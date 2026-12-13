@@ -224,7 +224,8 @@ test('Auto-inicialización en navegador: pasa root al wrapper UMD y gestiona pan
   assert.ok(output.innerHTML.includes('exam-print-sheet'), 'Debe renderizar la hoja del examen');
   assert.ok(output.innerHTML.includes('exam-print-answers'), 'Debe renderizar la hoja de soluciones');
   assert.equal((output.innerHTML.match(/class="exam-print-q"/g) || []).length, 30);
-  assert.equal((output.innerHTML.match(/class="exam-print-sol"/g) || []).length, 30);
+  assert.equal((output.innerHTML.match(/class="ep-key-cell"/g) || []).length, 30);
+  assert.equal((output.innerHTML.match(/class="exam-print-sol"/g) || []).length, 0, "La hoja de soluciones solo lleva las letras");
   assert.equal(printBtn.disabled, false);
 
   printBtn.click();

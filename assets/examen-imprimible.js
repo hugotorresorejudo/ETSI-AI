@@ -169,7 +169,7 @@
           '<div>' +
             '<p class="etq">Modelo imprimible con semilla</p>' +
             '<h2>Genera un examen reproducible de <em>' + escHtml(cfg.title || "Asignatura") + '</em></h2>' +
-            '<p class="hint">Genera un cuadernillo con el formato de examen real y su hoja de soluciones separada al final. Comparte la semilla para repetir exactamente el mismo modelo.</p>' +
+            '<p class="hint">Genera un examen en formato sobrio, tipo LaTeX, con una hoja final que solo trae las soluciones. Comparte la semilla para repetir exactamente el mismo modelo.</p>' +
           '</div>' +
           '<button type="button" class="btn" id="epClose">Cerrar</button>' +
         '</div>' +
@@ -244,14 +244,13 @@
           figHtml = '<figure class="fig">' + diagrams[item.d] + (item.fc ? '<figcaption>' + escHtml(item.fc) + '</figcaption>' : "") + "</figure>";
         }
         var optsHtml = item.o.map(function (optText, idx) {
-          return '<li class="ep-opt"><span class="ep-box" aria-hidden="true">' + letters[idx] + '</span><span>' + optText + "</span></li>";
+          return '<li class="ep-opt"><span class="ep-box" aria-hidden="true">' + letters[idx] + ')</span><span>' + optText + "</span></li>";
         }).join("");
         return (
           '<article class="exam-print-q">' +
-            '<div class="exam-print-q__meta"><b>' + item.num + '.</b><span>' + escHtml(item.blockShort) + "</span></div>" +
-            '<p class="exam-print-q__stem">' + item.q + "</p>" +
+            '<p class="exam-print-q__stem"><b>' + item.num + '.</b> ' + item.q + "</p>" +
             figHtml +
-            '<ul class="exam-print-q__opts">' + optsHtml + "</ul>" +
+            '<ol class="exam-print-q__opts">' + optsHtml + "</ol>" +
           "</article>"
         );
       }).join("");
@@ -260,20 +259,9 @@
         return '<div class="ep-key-cell"><b>' + item.num + "</b><span>" + letters[item.a] + "</span></div>";
       }).join("");
 
-      var explHtml = result.items.map(function (item) {
-        return (
-          '<article class="exam-print-sol">' +
-            '<p class="exam-print-sol__head"><b>Pregunta ' + item.num + ' | Respuesta correcta: ' + letters[item.a] + '</b><span>' + escHtml(item.blockShort) + "</span></p>" +
-            '<p class="exam-print-sol__exp">' + (item.e || "Sin explicación adicional.") + "</p>" +
-            (item.s ? '<p class="exam-print-sol__src">Fuente: ' + escHtml(item.s) + "</p>" : "") +
-          "</article>"
-        );
-      }).join("");
-
       outputEl.innerHTML =
         '<div class="exam-print-sheet">' +
           '<header class="ep-sheet-head">' +
-            '<p class="etq">ETSI-AI Open Lab | Modelo de examen imprimible</p>' +
             '<h3>' + escHtml(cfg.title || "Test de estudio") + "</h3>" +
             '<p class="ep-sheet-meta">Semilla: <b>' + escHtml(result.seed) + "</b> | Alcance: " + escHtml(scopeLabel) + " | " + result.count + " preguntas | " + escHtml(penLabel) + " | " + escHtml(dateStr) + "</p>" +
             '<div class="ep-student-row">' +
@@ -286,12 +274,10 @@
         "</div>" +
         '<div class="exam-print-answers">' +
           '<header class="ep-sheet-head">' +
-            '<p class="etq">ETSI-AI Open Lab | Hoja de soluciones</p>' +
-            '<h3>Hoja de soluciones | Semilla: <em>' + escHtml(result.seed) + "</em></h3>" +
-            '<p class="ep-sheet-meta">' + escHtml(cfg.title || "Test de estudio") + " | " + result.count + " preguntas | " + escHtml(penLabel) + "</p>" +
+            '<h3>Soluciones</h3>' +
+            '<p class="ep-sheet-meta">' + escHtml(cfg.title || "Test de estudio") + " | Semilla: " + escHtml(result.seed) + " | " + result.count + " preguntas</p>" +
           "</header>" +
-          '<div class="ep-key-grid" aria-label="Plantilla rápida de respuestas">' + keyCellsHtml + "</div>" +
-          '<div class="exam-print-sol-list">' + explHtml + "</div>" +
+          '<div class="ep-key-grid" aria-label="Soluciones">' + keyCellsHtml + "</div>" +
         "</div>";
 
       printBtn.disabled = false;

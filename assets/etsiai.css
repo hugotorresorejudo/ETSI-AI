@@ -525,30 +525,26 @@ a.asig:hover { background: var(--mist); }
 .ep-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); font-weight: 500; cursor: pointer; }
 .ep-check input { accent-color: var(--navy); width: 16px; height: 16px; }
 .exam-print-output { padding: 40px var(--pad-x) 56px; display: grid; gap: 48px; }
-.ep-sheet-head { padding-bottom: 20px; border-bottom: 2px solid var(--navy); margin-bottom: 24px; }
-.ep-sheet-head h3 { margin: 0 0 8px; font: 800 26px/1.15 var(--display); letter-spacing: -.025em; }
-.ep-sheet-head h3 em { font-style: normal; color: var(--sky-ink); }
-.ep-sheet-meta { margin: 0; font-size: 13.5px; color: var(--muted); }
-.ep-student-row { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 16px; font-size: 13px; color: var(--ink); font-weight: 500; }
-.exam-print-q-list { display: grid; gap: 22px; }
-.exam-print-q { padding-bottom: 18px; border-bottom: 1px solid var(--line-soft); break-inside: avoid; page-break-inside: avoid; }
-.exam-print-q__meta { display: flex; gap: 10px; align-items: baseline; font-size: 12px; color: var(--sky-ink); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
-.exam-print-q__meta b { font-size: 16px; color: var(--navy); }
-.exam-print-q__stem { margin: 0 0 12px; font: 600 16px/1.45 var(--font); color: var(--ink); }
-.exam-print-q__opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.ep-opt { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.45; }
-.ep-box { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--navy); border-radius: 50%; font: 700 11px/1 var(--font); color: var(--navy); margin-top: 1px; }
-.exam-print-answers { border-top: 2px solid var(--navy); padding-top: 32px; }
-.ep-key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-bottom: 28px; }
-.ep-key-cell { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; }
-.ep-key-cell b { color: var(--muted); font-weight: 600; }
-.ep-key-cell span { font-weight: 800; color: var(--navy); }
-.exam-print-sol-list { display: grid; gap: 14px; }
-.exam-print-sol { padding: 12px 16px; background: var(--mist); border-left: 3px solid var(--sky); break-inside: avoid; page-break-inside: avoid; }
-.exam-print-sol__head { margin: 0 0 6px; display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--navy); }
-.exam-print-sol__head span { color: var(--sky-ink); font-weight: 600; font-size: 12px; }
-.exam-print-sol__exp { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
-.exam-print-sol__src { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+/* Hoja imprimible con aspecto de documento LaTeX: serif, negro, sin cajas ni colores */
+.exam-print-sheet, .exam-print-answers { font-family: "Latin Modern Roman", "CMU Serif", "Computer Modern Serif", "Times New Roman", Times, serif; color: #000; max-width: 760px; margin: 0 auto; width: 100%; }
+.exam-print-sheet .fig text { font-family: inherit; }
+.ep-sheet-head { text-align: center; padding-bottom: 14px; border-bottom: .8px solid #000; margin-bottom: 22px; }
+.ep-sheet-head h3 { margin: 0 0 6px; font-family: inherit; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: 0; }
+.ep-sheet-meta { margin: 0; font-size: 13px; font-style: italic; }
+.ep-student-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 16px; font-size: 13.5px; }
+.exam-print-q-list { display: grid; gap: 16px; }
+.exam-print-q { break-inside: avoid; page-break-inside: avoid; }
+.exam-print-q__stem { margin: 0 0 6px; font-size: 15px; line-height: 1.45; text-align: justify; }
+.exam-print-q__stem b { font-weight: 700; margin-right: 2px; }
+.exam-print-q__opts { list-style: none; margin: 0; padding: 0 0 0 26px; display: grid; gap: 3px; }
+.ep-opt { display: grid; grid-template-columns: 22px 1fr; gap: 4px; align-items: baseline; font-size: 14.5px; line-height: 1.4; }
+.ep-box { font-weight: 400; }
+.exam-print-sheet .fig { border: 0; background: none; padding: 6px 0; margin: 6px auto; }
+.exam-print-answers { border-top: 0; padding-top: 32px; }
+.ep-key-grid { display: grid; grid-template-columns: repeat(5, 1fr); border-top: .8px solid #000; border-left: .8px solid #000; max-width: 520px; margin: 0 auto; }
+.ep-key-cell { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; border-right: .8px solid #000; border-bottom: .8px solid #000; font-size: 14px; }
+.ep-key-cell b { font-weight: 400; }
+.ep-key-cell span { font-weight: 700; }
 
 @media (max-width: 900px) {
   .exam-print-form { grid-template-columns: 1fr 1fr; }
@@ -567,7 +563,7 @@ a.asig:hover { background: var(--mist); }
   body.has-exam-print-sheet #examPrintPanel { display: block !important; border: 0 !important; }
   body.has-exam-print-sheet .exam-print-output { padding: 0 !important; display: block !important; }
   body.has-exam-print-sheet .exam-print-answers { border-top: 0; padding-top: 0; break-before: page; page-break-before: always; }
-  body.has-exam-print-sheet .exam-print-sol { background: #fff !important; border-left: 2px solid #0B2545; }
+  body.has-exam-print-sheet .exam-print-sheet, body.has-exam-print-sheet .exam-print-answers { max-width: none; }
 }
 
 /* --- Entrenador de Bode de examen (Sprint 2) --- */
