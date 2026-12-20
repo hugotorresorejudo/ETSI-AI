@@ -240,3 +240,18 @@ test('Auto-inicialización en navegador: pasa root al wrapper UMD y gestiona pan
   assert.equal(panel.hidden, false);
   assert.equal(body.classList.contains('has-exam-print-sheet'), true);
 });
+
+test('CSP: banco válido y generador imprimible con semilla', () => {
+  const { blocks, exams, questions } = extractBank('tests/csp/index.html');
+  const ids = new Set(blocks.map((b) => b.id));
+  const exIds = new Set(exams.map((e) => e.id));
+  for (const q of questions) {
+    assert.ok(ids.has(q.b), `bloque desconocido: ${q.b}`);
+    assert.equal(q.o.length, 4);
+    assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < 4);
+    assert.ok(q.x.length > 0 && q.x.every((x) => exIds.has(x)));
+  }
+  assert.equal(questions.filter((q) => q.x.includes('sim')).length, 30);
+  const ex = generateSeededExam({ questions, blocks, seed: 'CSP-2026', count: 30 });
+  assert.equal(ex.count, 30);
+});
