@@ -60,8 +60,19 @@
   </section>
 
   <section class="seccion" id="asignaturas">
-    <div class="cab" style="padding-bottom:48px"><p class="etq">Asignaturas</p><h2>Elige <em>asignatura</em>.</h2><p>Cada asignatura tiene su página con la guía de estudio y todo su material ordenado por tipo.</p></div>
-    <a class="asig" href="/asignaturas/tecnologia-electrica-y-redes/"><div><h3>Tecnología Eléctrica y Redes</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">33 documentos</span></a><a class="asig" href="/asignaturas/gestion-electronica-energia-electrica/"><div><h3>Gestión Electrónica de la Energía Eléctrica</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">58 documentos</span></a><a class="asig" href="/asignaturas/energias-renovables/"><div><h3>Temas Avanzados en Energías Renovables</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">32 documentos</span></a><a class="asig" href="/asignaturas/recursos-energeticos/"><div><h3>Temas Avanzados de Recursos Energéticos</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">29 documentos</span></a><a class="asig" href="/asignaturas/impactos-medioambientales/"><div><h3>Impactos Medioambientales</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">33 documentos</span></a><a class="asig" href="/asignaturas/energy-storage/"><div><h3>Energy Storage</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">47 documentos</span></a><a class="asig" href="/asignaturas/eficiencia-energetica/"><div><h3>Eficiencia Energética</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">31 documentos</span></a><a class="asig" href="/asignaturas/energia-nuclear/"><div><h3>Energía Nuclear en la Transición Energética</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">30 documentos</span></a><a class="asig" href="/asignaturas/ingenieria-termica/"><div><h3>Temas Avanzados de Ingeniería Térmica</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">29 documentos</span></a><a class="asig" href="/asignaturas/economia-energia/"><div><h3>Economía de la Energía</h3><p>Guía y hoja de ruta, apuntes, fichas, formulario y chuleta, ejercicios propuestos, ejercicios resueltos, simulacros de examen, cuestionarios, propuestas de trabajo y documentos útiles</p></div><span class="estado estado--ok">31 documentos</span></a>
+    <div class="cab" style="padding-bottom:8px"><p class="etq">Asignaturas</p><h2>Elige <em>asignatura</em>.</h2><p>Filtra por titulación, curso y semestre, o busca por nombre. Cada asignatura tiene su página con la guía de estudio y todo su material ordenado por tipo.</p></div>
+    <div class="bib" id="biblio">
+      <div class="bib__tits" role="tablist" aria-label="Titulación"></div>
+      <div class="bib__cursos" role="tablist" aria-label="Curso"></div>
+      <div class="bib__barra">
+        <div class="bib__sems" role="group" aria-label="Semestre"></div>
+        <input id="bib-busca" class="bib__busca" type="search" placeholder="Buscar asignatura" aria-label="Buscar asignatura">
+        <label class="bib__orden" for="bib-orden">Ordenar <select id="bib-orden"><option value="nombre">Nombre (A–Z)</option><option value="docs">Más documentos</option><option value="curso">Curso y semestre</option></select></label>
+      </div>
+      <div class="bib__cab"><span>Asignatura</span><span class="bib__cuenta" aria-live="polite"></span></div>
+      <div class="bib__lista"></div>
+    </div>
+    <noscript><p class="bib__vacio">Activa JavaScript para ver el listado de asignaturas.</p></noscript>
   </section>
 
   <section class="seccion">
@@ -131,5 +142,6 @@
     </div>
   </div>
 </footer>
+<script src="/assets/biblioteca.js" defer></script>
 </body>
 </html>
