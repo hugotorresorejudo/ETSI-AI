@@ -251,7 +251,8 @@ test('CSP: banco válido y generador imprimible con semilla', () => {
     assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < 4);
     assert.ok(q.x.length > 0 && q.x.every((x) => exIds.has(x)));
   }
-  assert.equal(questions.filter((q) => q.x.includes('sim')).length, 30);
+  assert.ok(questions.filter((q) => q.x.includes('sim')).length >= 60);
+  assert.ok(questions.filter((q) => q.x.includes('ecu')).length >= 60);
   const ex = generateSeededExam({ questions, blocks, seed: 'CSP-2026', count: 30 });
   assert.equal(ex.count, 30);
 });
