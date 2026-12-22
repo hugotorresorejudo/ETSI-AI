@@ -28,3 +28,7 @@ Web: https://etsiai.es/
 - Cada test es un HTML autónomo con su banco de preguntas (`BLOCKS`, `EXAMS`, `QS`, `DIAG`) y la lógica del cuestionario. El progreso se guarda en el navegador.
 
 Material de estudio no oficial: contrasta siempre con los apuntes de la asignatura. #ETSIAI
+
+## Clips de ejemplo
+
+`/recursos/` enseña cada tipo de material con un clip mudo (`assets/ejemplos/`). Si cambia el PDF, el simulador o el test que sale en uno, se regenera con `node tools/clips/generar.js <id>`.
