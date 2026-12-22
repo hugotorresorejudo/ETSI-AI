@@ -663,3 +663,15 @@ a.bib__fila:hover b { color: var(--sky-ink); }
   .bib__n { grid-column: 2; }
   .bib__ic { width: 36px; height: 36px; }
 }
+
+/* Tipos de material: un clip mudo de un ejemplo real por formato (assets/ejemplos.js) */
+.ejs > .ej { padding: 0 0 26px; text-decoration: none; display: block; }
+.ej__v { display: block; overflow: hidden; background: var(--mist); border-bottom: 1px solid var(--line); }
+.ej__v video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+.ej h3 { margin: 22px var(--pad-x) 6px; }
+.ej h3::before { content: ""; display: inline-block; width: 0; height: 8px; border-radius: 50%; background: var(--sky); vertical-align: middle; transition: width .2s, margin .2s; }
+.ej--on h3::before { width: 8px; margin: 0 10px 3px 0; }
+.ej__n { display: block; margin: 0 var(--pad-x); font-size: 14px; color: var(--muted); }
+a.ej:hover h3 { color: var(--sky-ink); }
+.ej:focus-visible { outline-offset: -2px; }
+.ejs__pie { padding: 16px var(--pad-x); border-top: 1px solid var(--line); }
