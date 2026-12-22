@@ -1,0 +1,81 @@
+/* Biblioteca Virtual: listado de asignaturas por titulación, curso y semestre.
+   Datos: /asignaturas/planes.json (planes de estudio) + /asignaturas/catalogo.json (material publicado). */
+(function () {
+  const raiz = document.getElementById('biblio');
+  if (!raiz) return;
+  const $ = (s, el = raiz) => el.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const q = new URLSearchParams(location.search);
+  const st = { tit: q.get('t'), curso: q.get('c') || 'todo', sem: q.get('s') || 'todo', orden: q.get('o') || 'nombre', busca: '' };
+  let planes, docs;
+
+  Promise.all(['/asignaturas/planes.json', '/asignaturas/catalogo.json'].map(u => fetch(u).then(r => r.json())))
+    .then(([p, c]) => {
+      planes = p.titulaciones;
+      docs = Object.fromEntries(c.asignaturas.map(a => [a.slug, a.docs.length]));
+      if (!planes.some(t => t.id === st.tit)) st.tit = planes[0].id;
+      pintar();
+    })
+    .catch(() => { $('.bib__lista').innerHTML = '<p class="bib__vacio">No se ha podido cargar el listado. Recarga la página.</p>'; });
+
+  function guardar() {
+    const p = new URLSearchParams();
+    p.set('t', st.tit);
+    if (st.curso !== 'todo') p.set('c', st.curso);
+    if (st.sem !== 'todo') p.set('s', st.sem);
+    if (st.orden !== 'nombre') p.set('o', st.orden);
+    history.replaceState(null, '', '?' + p + '#asignaturas');
+  }
+
+  function pintar() {
+    const t = planes.find(x => x.id === st.tit);
+    const cursos = [...new Set(t.asignaturas.map(a => a.curso))].sort();
+    if (st.curso !== 'todo' && !cursos.includes(+st.curso)) st.curso = 'todo';
+
+    $('.bib__tits').innerHTML = planes.map(x => {
+      const n = x.asignaturas.filter(a => docs[a.slug]).length;
+      return `<button type="button" role="tab" aria-selected="${x.id === st.tit}" data-tit="${x.id}"><b>${esc(x.nombre)}</b><small>${esc(x.centro)} | ${n} con material</small></button>`;
+    }).join('');
+    $('.bib__cursos').innerHTML = ['todo', ...cursos].map(c =>
+      `<button type="button" role="tab" aria-selected="${String(c) === String(st.curso)}" data-curso="${c}">${c === 'todo' ? 'Todo' : c + 'º'}</button>`).join('');
+    $('.bib__sems').innerHTML = [['todo', 'Todos'], ['1', '1er semestre'], ['2', '2º semestre']].map(([v, l]) =>
+      `<button type="button" class="chip" aria-pressed="${v === st.sem}" data-sem="${v}">${l}</button>`).join('');
+    $('#bib-orden').value = st.orden;
+
+    const b = norm(st.busca.trim());
+    let filas = t.asignaturas
+      .filter(a => st.curso === 'todo' || a.curso === +st.curso)
+      .filter(a => st.sem === 'todo' || a.semestre === +st.sem)
+      .filter(a => !b || norm(a.nombre + ' ' + (a.corto || '')).includes(b))
+      .map(a => ({ ...a, n: docs[a.slug] || 0 }));
+    const cmp = {
+      nombre: (x, y) => x.nombre.localeCompare(y.nombre, 'es'),
+      docs: (x, y) => y.n - x.n || x.nombre.localeCompare(y.nombre, 'es'),
+      curso: (x, y) => x.curso - y.curso || x.semestre - y.semestre || x.nombre.localeCompare(y.nombre, 'es')
+    }[st.orden];
+    filas.sort(cmp);
+
+    $('.bib__cuenta').textContent = `${filas.length} asignatura${filas.length === 1 ? '' : 's'}`;
+    $('.bib__lista').innerHTML = filas.length ? filas.map(a => {
+      const tags = [`${a.curso}º curso`, `${a.semestre === 1 ? '1er' : '2º'} sem.`, a.itinerario, a.tipo, a.ects && `${String(a.ects).replace('.', ',')} ECTS`].filter(Boolean);
+      const inner = `<span class="bib__ic" aria-hidden="true">${esc((a.corto || a.nombre).slice(0, 4))}</span>
+        <span class="bib__nom"><b>${esc(a.nombre)}</b><span class="bib__tags">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</span></span>
+        <span class="bib__n">${a.n ? `<b>${a.n}</b> docs` : 'Próximamente'}</span>`;
+      return a.n ? `<a class="bib__fila" href="/asignaturas/${a.slug}/">${inner}</a>` : `<div class="bib__fila bib__fila--off">${inner}</div>`;
+    }).join('') : '<p class="bib__vacio">Ninguna asignatura coincide con los filtros.</p>';
+    guardar();
+  }
+
+  raiz.addEventListener('click', e => {
+    const k = e.target.closest('button');
+    if (!k) return;
+    if (k.dataset.tit) { st.tit = k.dataset.tit; st.curso = 'todo'; }
+    else if (k.dataset.curso) st.curso = k.dataset.curso;
+    else if (k.dataset.sem) st.sem = k.dataset.sem;
+    else return;
+    pintar();
+  });
+  $('#bib-orden').addEventListener('change', e => { st.orden = e.target.value; pintar(); });
+  $('#bib-busca').addEventListener('input', e => { st.busca = e.target.value; pintar(); });
+})();

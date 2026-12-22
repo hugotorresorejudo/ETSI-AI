@@ -1,0 +1,639 @@
+{
+ "titulaciones": [
+  {
+   "id": "muien",
+   "nombre": "Máster en Ingeniería de la Energía",
+   "centro": "UPM",
+   "asignaturas": [
+    {
+     "nombre": "Tecnología Eléctrica y Redes",
+     "corto": "TER",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "tecnologia-electrica-y-redes"
+    },
+    {
+     "nombre": "Gestión Electrónica de la Energía Eléctrica",
+     "corto": "GEEE",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "gestion-electronica-energia-electrica"
+    },
+    {
+     "nombre": "Temas Avanzados en Energías Renovables",
+     "corto": "TAER",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "energias-renovables"
+    },
+    {
+     "nombre": "Temas Avanzados de Recursos Energéticos",
+     "corto": "TARE",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "recursos-energeticos"
+    },
+    {
+     "nombre": "Impactos Medioambientales",
+     "corto": "IMP",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "impactos-medioambientales"
+    },
+    {
+     "nombre": "Energy Storage",
+     "corto": "ES",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "energy-storage"
+    },
+    {
+     "nombre": "Eficiencia Energética",
+     "corto": "EF",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "eficiencia-energetica"
+    },
+    {
+     "nombre": "Energía Nuclear en la Transición Energética",
+     "corto": "NUC",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "energia-nuclear"
+    },
+    {
+     "nombre": "Temas Avanzados de Ingeniería Térmica",
+     "corto": "TERM",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "ingenieria-termica"
+    },
+    {
+     "nombre": "Economía de la Energía",
+     "corto": "ECO",
+     "curso": 1,
+     "semestre": 1,
+     "slug": "economia-energia"
+    }
+   ]
+  },
+  {
+   "id": "gie",
+   "nombre": "Grado en Ingeniería de la Energía",
+   "centro": "UPM",
+   "nota": "Plan 06IE. Itinerario A en la ETSI de Minas y Energía, itinerario B en la ETSI Industriales.",
+   "asignaturas": [
+    {
+     "nombre": "Álgebra",
+     "corto": "ÁLG",
+     "curso": 1,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-algebra"
+    },
+    {
+     "nombre": "Cálculo I",
+     "corto": "CÁL1",
+     "curso": 1,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-calculo-i"
+    },
+    {
+     "nombre": "Expresión Gráfica",
+     "corto": "EG",
+     "curso": 1,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-expresion-grafica"
+    },
+    {
+     "nombre": "Física I",
+     "corto": "FÍS1",
+     "curso": 1,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-fisica-i"
+    },
+    {
+     "nombre": "Química I",
+     "corto": "QUÍ1",
+     "curso": 1,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-quimica-i"
+    },
+    {
+     "nombre": "Cálculo II",
+     "corto": "CÁL2",
+     "curso": 1,
+     "semestre": 2,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-calculo-ii"
+    },
+    {
+     "nombre": "Estadística",
+     "corto": "EST",
+     "curso": 1,
+     "semestre": 2,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-estadistica"
+    },
+    {
+     "nombre": "Física II",
+     "corto": "FÍS2",
+     "curso": 1,
+     "semestre": 2,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-fisica-ii"
+    },
+    {
+     "nombre": "Informática y Programación",
+     "corto": "IP",
+     "curso": 1,
+     "semestre": 2,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-informatica-y-programacion"
+    },
+    {
+     "nombre": "Química II",
+     "corto": "QUÍ2",
+     "curso": 1,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-quimica-ii"
+    },
+    {
+     "nombre": "Ecuaciones Diferenciales",
+     "corto": "ED",
+     "curso": 2,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-ecuaciones-diferenciales"
+    },
+    {
+     "nombre": "Electromagnetismo",
+     "corto": "ELE",
+     "curso": 2,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-electromagnetismo"
+    },
+    {
+     "nombre": "Mecánica",
+     "corto": "MEC",
+     "curso": 2,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-mecanica"
+    },
+    {
+     "nombre": "Termodinámica",
+     "corto": "TER",
+     "curso": 2,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-termodinamica"
+    },
+    {
+     "nombre": "Gestión de Empresas",
+     "corto": "GE",
+     "curso": 2,
+     "semestre": 1,
+     "tipo": "Básica",
+     "ects": 6,
+     "slug": "gie-gestion-de-empresas"
+    },
+    {
+     "nombre": "Mecánica de Fluidos e Hidráulica",
+     "corto": "MFH",
+     "curso": 2,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-mecanica-de-fluidos-e-hidraulica"
+    },
+    {
+     "nombre": "Modelización y Análisis Numérico",
+     "corto": "MAN",
+     "curso": 2,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-modelizacion-y-analisis-numerico"
+    },
+    {
+     "nombre": "Tecnología de Materiales",
+     "corto": "TM",
+     "curso": 2,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 7.5,
+     "slug": "gie-tecnologia-de-materiales"
+    },
+    {
+     "nombre": "Teoría de Circuitos",
+     "corto": "TC",
+     "curso": 2,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-teoria-de-circuitos"
+    },
+    {
+     "nombre": "Transferencia de Calor y Materia",
+     "corto": "TCM",
+     "curso": 2,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-transferencia-de-calor-y-materia"
+    },
+    {
+     "nombre": "Energía Nuclear y Ciclo del Combustible",
+     "corto": "ENCC",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-energia-nuclear-y-ciclo-del-combustible",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Ingeniería de Procesos",
+     "corto": "IP",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-ingenieria-de-procesos",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Máquinas Térmicas",
+     "corto": "MT",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-maquinas-termicas",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Tecnología de los Combustibles y de la Combustión",
+     "corto": "TCC",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-tecnologia-de-los-combustibles-y-de-la-combustion",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Utilización de la Energía Eléctrica",
+     "corto": "UEE",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-utilizacion-de-la-energia-electrica",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Centrales de Generación de Energía Eléctrica",
+     "corto": "CGEE",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-centrales-de-generacion-de-energia-electrica",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Eficiencia y Ahorro Energético",
+     "corto": "EAE",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-eficiencia-y-ahorro-energetico",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Electrónica, Instrumentación y Control",
+     "corto": "EIC",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-electronica-instrumentacion-y-control",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Inglés para la Comunicación Profesional y Académica",
+     "corto": "ICPA",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-ingles-para-la-comunicacion-profesional-y-academica",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Refino",
+     "corto": "REF",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-refino",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Energías Renovables",
+     "corto": "ER",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-energias-renovables",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Gestión e Ingeniería Ambiental",
+     "corto": "GIA",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-gestion-e-ingenieria-ambiental",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Ingeniería de Proyectos",
+     "corto": "IP",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-ingenieria-de-proyectos",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Mercado y Transporte de la Energía Eléctrica",
+     "corto": "MTEE",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-mercado-y-transporte-de-la-energia-electrica",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Mercado, Logística y Distribución de Combustibles",
+     "corto": "MLDC",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-mercado-logistica-y-distribucion-de-combustibles",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Técnicas Avanzadas en Combustibles y Energía",
+     "corto": "TACE",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-tecnicas-avanzadas-en-combustibles-y-energia",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Técnicas de Operación y Mantenimiento",
+     "corto": "TOM",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-tecnicas-de-operacion-y-mantenimiento",
+     "itinerario": "Itinerario A"
+    },
+    {
+     "nombre": "Calor y Frío Industrial",
+     "corto": "CFI",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-calor-y-frio-industrial",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Ingeniería de Fluidos",
+     "corto": "IF",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-ingenieria-de-fluidos",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Ingeniería del Medio Ambiente",
+     "corto": "IMA",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-ingenieria-del-medio-ambiente",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Máquinas Eléctricas",
+     "corto": "ME",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-maquinas-electricas",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Protección Radiológica",
+     "corto": "PR",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-proteccion-radiologica",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Tecnología Energética",
+     "corto": "TE",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-tecnologia-energetica",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Tecnología Nuclear",
+     "corto": "TN",
+     "curso": 3,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-tecnologia-nuclear",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Máquinas y Motores Volumétricos",
+     "corto": "MMV",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-maquinas-y-motores-volumetricos",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Centrales Térmicas",
+     "corto": "CT",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-centrales-termicas",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Centrales Nucleares",
+     "corto": "CN",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-centrales-nucleares",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Tecnología de las Turbomáquinas",
+     "corto": "TT",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-tecnologia-de-las-turbomaquinas",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Máquinas e Instalaciones Hidráulicas",
+     "corto": "MIH",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-maquinas-e-instalaciones-hidraulicas",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Termodinámica Técnica",
+     "corto": "TT",
+     "curso": 3,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-termodinamica-tecnica",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Fundamentos de Automática",
+     "corto": "FA",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-fundamentos-de-automatica",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Generación Eléctrica Convencional y con Energías Renovables I",
+     "corto": "GECER1",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-generacion-electrica-convencional-y-con-energias-renovables-i",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Técnicas de Aprovechamiento de Energías Renovables",
+     "corto": "TAER",
+     "curso": 4,
+     "semestre": 1,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-tecnicas-de-aprovechamiento-de-energias-renovables",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "English for Professional and Academic Communication",
+     "corto": "EFPAAC",
+     "curso": 4,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 6,
+     "slug": "gie-english-for-professional-and-academic-communication",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Generación Eléctrica Convencional y con Energías Renovables II",
+     "corto": "GECER2",
+     "curso": 4,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 3,
+     "slug": "gie-generacion-electrica-convencional-y-con-energias-renovables-ii",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Instrumentación Electrónica Aplicada",
+     "corto": "IEA",
+     "curso": 4,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-instrumentacion-electronica-aplicada",
+     "itinerario": "Itinerario B"
+    },
+    {
+     "nombre": "Proyectos",
+     "corto": "PRO",
+     "curso": 4,
+     "semestre": 2,
+     "tipo": "Obligatoria",
+     "ects": 4.5,
+     "slug": "gie-proyectos",
+     "itinerario": "Itinerario B"
+    }
+   ]
+  }
+ ]
+}

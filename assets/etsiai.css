@@ -619,3 +619,47 @@ a.asig:hover { background: var(--mist); }
 @media (max-width: 900px) {
   .bode-exam__score { margin-left: 0; }
 }
+
+/* --- Biblioteca Virtual: titulación, curso, semestre y etiquetas --- */
+.bib { margin-top: 40px; border-top: 1px solid var(--line); }
+.bib__tits { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-bottom: 1px solid var(--line); }
+.bib__tits button { all: unset; cursor: pointer; padding: 22px var(--pad-x); display: grid; gap: 4px; border-left: 1px solid var(--line); box-shadow: inset 0 -3px 0 transparent; }
+.bib__tits button:first-child { border-left: 0; }
+.bib__tits b { font: 700 18px/1.25 var(--display); letter-spacing: -.015em; color: var(--muted); }
+.bib__tits small { font-size: 13px; color: var(--faint); }
+.bib__tits [aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--sky); background: var(--mist); }
+.bib__tits [aria-selected="true"] b { color: var(--ink); }
+.bib__tits button:focus-visible, .bib__cursos button:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
+.bib__cursos { display: flex; gap: 4px; padding: 0 calc(var(--pad-x) - 14px); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.bib__cursos button { all: unset; cursor: pointer; padding: 16px 18px 14px; font: 600 15px/1 var(--font); color: var(--muted); border-bottom: 3px solid transparent; }
+.bib__cursos [aria-selected="true"] { color: var(--ink); border-bottom-color: var(--navy); }
+.bib__barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px var(--pad-x); border-bottom: 1px solid var(--line); }
+.bib__sems { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 999px; padding: 7px 13px; font: 600 13px/1 var(--font); }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bib__busca { flex: 1 1 200px; min-width: 0; font: 500 14px/1.2 var(--font); color: var(--ink); padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.bib__orden { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--sky-ink); }
+.bib__orden select { font: 600 13px/1.2 var(--font); color: var(--ink); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.bib__cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px var(--pad-x); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
+.bib__fila { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px var(--pad-x); border-bottom: 1px solid var(--line-soft); text-decoration: none; }
+a.bib__fila:hover { background: var(--mist); }
+a.bib__fila:hover b { color: var(--sky-ink); }
+.bib__ic { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font: 700 10.5px/1 var(--font); letter-spacing: .02em; text-transform: uppercase; overflow: hidden; }
+.bib__nom { display: grid; gap: 6px; min-width: 0; }
+.bib__nom b { font: 600 15.5px/1.3 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bib__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11.5px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 6px; background: var(--mist); color: var(--muted); }
+.tag:first-child { background: #E5F6FD; color: var(--sky-ink); }
+.bib__n { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.bib__n b { font-size: 15px; color: var(--ink); }
+.bib__fila--off .bib__ic { background: var(--line); color: var(--muted); }
+.bib__fila--off b { color: var(--muted); }
+.bib__fila--off .bib__n { color: var(--faint); font-style: italic; }
+.bib__vacio { padding: 28px var(--pad-x); color: var(--muted); margin: 0; }
+@media (max-width: 600px) {
+  .bib__nom b { white-space: normal; }
+  .bib__fila { grid-template-columns: 36px minmax(0, 1fr); }
+  .bib__n { grid-column: 2; }
+  .bib__ic { width: 36px; height: 36px; }
+}
