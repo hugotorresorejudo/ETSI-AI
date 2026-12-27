@@ -67,6 +67,13 @@
     },
     {
      "cat": "apuntes",
+     "titulo": "Apuntes completos, enero 2027",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/apuntes/ter-apuntes-completos-enero-2027.pdf",
+     "paginas": 31,
+     "kb": 246
+    },
+    {
+     "cat": "apuntes",
      "titulo": "Temas 1 a 7",
      "ruta": "asignaturas/tecnologia-electrica-y-redes/apuntes/ter-temas-1-a-7.pdf",
      "paginas": 9,
@@ -228,10 +235,45 @@
     },
     {
      "cat": "resueltos",
+     "titulo": "Colección de ejercicios resueltos, enero 2027",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/resueltos/ter-coleccion-ejercicios-resueltos-enero-2027.pdf",
+     "paginas": 23,
+     "kb": 177
+    },
+    {
+     "cat": "resueltos",
      "titulo": "Siete problemas de redes (temas 3 a 7)",
      "ruta": "asignaturas/tecnologia-electrica-y-redes/resueltos/ter-siete-problemas-de-redes-temas-3-a-7.pdf",
      "paginas": 8,
      "kb": 79
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1 de examen, enero 2027, con solución (asequible)",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/simulacros/ter-modelo-1-enero-2027-con-solucion.pdf",
+     "paginas": 7,
+     "kb": 78
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/simulacros/ter-modelo-2-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 78
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/simulacros/ter-modelo-3-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 76
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4 de examen, enero 2027, con solución (difícil)",
+     "ruta": "asignaturas/tecnologia-electrica-y-redes/simulacros/ter-modelo-4-enero-2027-con-solucion.pdf",
+     "paginas": 8,
+     "kb": 73
     },
     {
      "cat": "simulacros",
@@ -1285,6 +1327,13 @@
     },
     {
      "cat": "apuntes",
+     "titulo": "Apuntes completos, enero 2027",
+     "ruta": "asignaturas/energy-storage/apuntes/es-apuntes-completos-enero-2027.pdf",
+     "paginas": 30,
+     "kb": 253
+    },
+    {
+     "cat": "apuntes",
      "titulo": "Apuntes completos: todas las tecnologías",
      "ruta": "asignaturas/energy-storage/apuntes/es-apuntes-completos-todas-las-tecnologias.pdf",
      "paginas": 8,
@@ -1495,6 +1544,13 @@
     },
     {
      "cat": "resueltos",
+     "titulo": "Colección de ejercicios resueltos, enero 2027",
+     "ruta": "asignaturas/energy-storage/resueltos/es-coleccion-ejercicios-resueltos-enero-2027.pdf",
+     "paginas": 18,
+     "kb": 133
+    },
+    {
+     "cat": "resueltos",
      "titulo": "Siete problemas de dimensionamiento",
      "ruta": "asignaturas/energy-storage/resueltos/es-siete-problemas-de-dimensionamiento.pdf",
      "paginas": 6,
@@ -1541,6 +1597,34 @@
      "ruta": "asignaturas/energy-storage/resueltos/es-t6-hidrogeno-almacenamiento-termoquimico-y-vectores.pdf",
      "paginas": 3,
      "kb": 56
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1 de examen, enero 2027, con solución (asequible)",
+     "ruta": "asignaturas/energy-storage/simulacros/es-modelo-1-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 61
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/energy-storage/simulacros/es-modelo-2-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 70
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/energy-storage/simulacros/es-modelo-3-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 67
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4 de examen, enero 2027, con solución (difícil)",
+     "ruta": "asignaturas/energy-storage/simulacros/es-modelo-4-enero-2027-con-solucion.pdf",
+     "paginas": 6,
+     "kb": 70
     },
     {
      "cat": "simulacros",
@@ -1623,6 +1707,13 @@
      "ruta": "asignaturas/eficiencia-energetica/guia/ef-guia-de-estudio.pdf",
      "paginas": 3,
      "kb": 46
+    },
+    {
+     "cat": "apuntes",
+     "titulo": "Apuntes completos, enero 2027",
+     "ruta": "asignaturas/eficiencia-energetica/apuntes/ef-apuntes-completos-enero-2027.pdf",
+     "paginas": 33,
+     "kb": 269
     },
     {
      "cat": "apuntes",
@@ -1773,10 +1864,45 @@
     },
     {
      "cat": "resueltos",
+     "titulo": "Colección de ejercicios resueltos, enero 2027",
+     "ruta": "asignaturas/eficiencia-energetica/resueltos/ef-coleccion-ejercicios-resueltos-enero-2027.pdf",
+     "paginas": 19,
+     "kb": 134
+    },
+    {
+     "cat": "resueltos",
      "titulo": "Seis problemas tipo (energía primaria, cogeneración, pinch, VEEI, reactiva)",
      "ruta": "asignaturas/eficiencia-energetica/resueltos/ef-seis-problemas-tipo-energia-primaria-cogeneracion-pinch-veei-reactiva.pdf",
      "paginas": 6,
      "kb": 67
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1 de examen, enero 2027, con solución (asequible)",
+     "ruta": "asignaturas/eficiencia-energetica/simulacros/ef-modelo-1-enero-2027-con-solucion.pdf",
+     "paginas": 7,
+     "kb": 78
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/eficiencia-energetica/simulacros/ef-modelo-2-enero-2027-con-solucion.pdf",
+     "paginas": 7,
+     "kb": 79
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/eficiencia-energetica/simulacros/ef-modelo-3-enero-2027-con-solucion.pdf",
+     "paginas": 7,
+     "kb": 79
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4 de examen, enero 2027, con solución (difícil)",
+     "ruta": "asignaturas/eficiencia-energetica/simulacros/ef-modelo-4-enero-2027-con-solucion.pdf",
+     "paginas": 8,
+     "kb": 83
     },
     {
      "cat": "simulacros",
@@ -1848,6 +1974,13 @@
      "ruta": "asignaturas/energia-nuclear/guia/nuc-guia-de-estudio.pdf",
      "paginas": 4,
      "kb": 40
+    },
+    {
+     "cat": "apuntes",
+     "titulo": "Apuntes completos, enero 2027",
+     "ruta": "asignaturas/energia-nuclear/apuntes/nuc-apuntes-completos-enero-2027.pdf",
+     "paginas": 28,
+     "kb": 215
     },
     {
      "cat": "apuntes",
@@ -1988,6 +2121,41 @@
      "ruta": "asignaturas/energia-nuclear/formulario/nuc-chuleta-de-datos-y-ordenes-de-magnitud.pdf",
      "paginas": 2,
      "kb": 44
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Colección de ejercicios resueltos, enero 2027",
+     "ruta": "asignaturas/energia-nuclear/resueltos/nuc-coleccion-ejercicios-resueltos-enero-2027.pdf",
+     "paginas": 20,
+     "kb": 133
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1 de examen, enero 2027, con solución (asequible)",
+     "ruta": "asignaturas/energia-nuclear/simulacros/nuc-modelo-1-enero-2027-con-solucion.pdf",
+     "paginas": 5,
+     "kb": 42
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/energia-nuclear/simulacros/nuc-modelo-2-enero-2027-con-solucion.pdf",
+     "paginas": 5,
+     "kb": 41
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/energia-nuclear/simulacros/nuc-modelo-3-enero-2027-con-solucion.pdf",
+     "paginas": 5,
+     "kb": 41
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4 de examen, enero 2027, con solución (difícil)",
+     "ruta": "asignaturas/energia-nuclear/simulacros/nuc-modelo-4-enero-2027-con-solucion.pdf",
+     "paginas": 5,
+     "kb": 47
     },
     {
      "cat": "simulacros",
@@ -2280,6 +2448,13 @@
     },
     {
      "cat": "apuntes",
+     "titulo": "Apuntes completos, enero 2027",
+     "ruta": "asignaturas/economia-energia/apuntes/eco-apuntes-completos-enero-2027.pdf",
+     "paginas": 25,
+     "kb": 181
+    },
+    {
+     "cat": "apuntes",
      "titulo": "Temas 1 a 7",
      "ruta": "asignaturas/economia-energia/apuntes/eco-temas-1-a-7.pdf",
      "paginas": 10,
@@ -2427,10 +2602,45 @@
     },
     {
      "cat": "resueltos",
+     "titulo": "Colección de ejercicios resueltos, enero 2027",
+     "ruta": "asignaturas/economia-energia/resueltos/eco-coleccion-ejercicios-resueltos-enero-2027.pdf",
+     "paginas": 19,
+     "kb": 128
+    },
+    {
+     "cat": "resueltos",
      "titulo": "Diez problemas tipo examen",
      "ruta": "asignaturas/economia-energia/resueltos/eco-diez-problemas-tipo-examen.pdf",
      "paginas": 9,
      "kb": 82
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1 de examen, enero 2027, con solución (asequible)",
+     "ruta": "asignaturas/economia-energia/simulacros/eco-modelo-1-enero-2027-con-solucion.pdf",
+     "paginas": 4,
+     "kb": 49
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/economia-energia/simulacros/eco-modelo-2-enero-2027-con-solucion.pdf",
+     "paginas": 4,
+     "kb": 46
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3 de examen, enero 2027, con solución (nivel examen)",
+     "ruta": "asignaturas/economia-energia/simulacros/eco-modelo-3-enero-2027-con-solucion.pdf",
+     "paginas": 4,
+     "kb": 45
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4 de examen, enero 2027, con solución (difícil)",
+     "ruta": "asignaturas/economia-energia/simulacros/eco-modelo-4-enero-2027-con-solucion.pdf",
+     "paginas": 4,
+     "kb": 46
     },
     {
      "cat": "simulacros",
