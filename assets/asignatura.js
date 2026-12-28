@@ -2,7 +2,9 @@
    Las cajitas salen del propio HTML; sin JavaScript se ve la página entera, como lista.
    Va en <head> sin defer para que las secciones no aparezcan un instante antes de plegarse. */
 (function () {
-  const EXAMEN = ['simulacros', 'modelos-pec2', 'pec2'];
+  const EXAMEN = ['simulacros', 'modelos-pec2']; // se abren en el Banco de Exámenes
+  const banco = '/examenes/?asignatura=' + location.pathname.split('/')[2];
+  if (EXAMEN.includes(location.hash.slice(1))) location.replace(banco);
   const ICONO = {
     guia: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14',
     apuntes: 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2ZM12 6v14',
@@ -15,6 +17,7 @@
     utiles: 'M6 3h12v18l-6-4-6 4V3Z',
     evaluacion: 'M4 20V10M10 20V4M16 20v-7M21 20H3',
     test: 'M8 5v14l11-7L8 5Z',
+    pec2: 'M4 12l5 5L20 6',
     examen: 'M6 3h9l4 4v14H6ZM9 12h7M9 16h7M9 8h3'
   };
   ICONO.sim = ICONO.test;
@@ -22,19 +25,20 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('#contenido-asig .chips');
-    const paneles = [...document.querySelectorAll('.compacta > .seccion[id]:not(#contenido-asig)')];
+    const secciones = [...document.querySelectorAll('.compacta > .seccion[id]:not(#contenido-asig)')];
+    const paneles = secciones.filter(p => !EXAMEN.includes(p.id));
     const cajas = new Map(), material = document.createElement('div'), examenes = document.createElement('div');
 
     function caja(el, id, nombre, nota) {
       el.className = 'caja';
-      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONO[EXAMEN.includes(id) ? 'examen' : id] || ICONO.test}"/></svg><b></b><small></small>`;
+      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONO[id] || ICONO.test}"/></svg><b></b><small></small>`;
       el.querySelector('b').textContent = nombre;
       el.querySelector('small').textContent = nota;
-      (EXAMEN.includes(id) ? examenes : material).append(el);
+      (id === 'examen' ? examenes : material).append(el);
       return el;
     }
     const enlaces = [...nav.querySelectorAll('a:not([href^="#"])')]
-      .filter(a => !paneles.some(p => p.querySelector(`.doc[href="${a.getAttribute('href')}"]`)));
+      .filter(a => !secciones.some(p => p.querySelector(`.doc[href="${a.getAttribute('href')}"]`)));
 
     paneles.forEach(p => {
       const docs = p.querySelectorAll('.doc'), pdf = p.querySelector('.doc[href$=".pdf"]');
@@ -57,6 +61,11 @@
       if (n) n.remove();
       caja(a, 'test', a.textContent.trim(), nota);
     });
+    if (secciones.length > paneles.length) {
+      const a = document.createElement('a');
+      a.href = banco;
+      caja(a, 'examen', 'Exámenes', 'En el Banco de Exámenes');
+    }
 
     nav.className = 'cajas';
     nav.replaceChildren(...[['Apuntes y material', material], ['Exámenes', examenes]].filter(([, g]) => g.children.length).flatMap(([t, g]) => {
