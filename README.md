@@ -11,7 +11,7 @@ Web: https://etsiai.es/
 | `/` | Inicio |
 | `/quienes-somos/` | Quiénes somos |
 | `/proposito/` | Propósito y acciones |
-| `/recursos/` | Recursos (Repositorio MIEN) |
+| `/recursos/` | Recursos (Biblioteca Virtual) |
 | `/examenes/` | Banco de Exámenes |
 | `/metodologia/` | Metodología |
 | `/uso-responsable-ia/` | Guía de uso responsable de la IA |
