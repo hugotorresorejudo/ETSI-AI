@@ -74,6 +74,69 @@
      "curso": 1,
      "semestre": 1,
      "slug": "economia-energia"
+    },
+    {
+     "nombre": "Análisis de Datos",
+     "corto": "AD",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "analisis-datos"
+    },
+    {
+     "nombre": "Dirección Financiera",
+     "corto": "DF",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "direccion-financiera"
+    },
+    {
+     "nombre": "Gestión Técnica de Sistemas Eléctricos",
+     "corto": "GTSE",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "gestion-tecnica-sistemas-electricos"
+    },
+    {
+     "nombre": "Mercados Ambientales y de Energías Renovables",
+     "corto": "MAER",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "mercados-ambientales-energias-renovables"
+    },
+    {
+     "nombre": "Mercados de Electricidad",
+     "corto": "ME",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "mercados-electricidad"
+    },
+    {
+     "nombre": "Planificación Energética y Desarrollo Sostenible",
+     "corto": "PEDS",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "planificacion-energetica-desarrollo-sostenible"
+    },
+    {
+     "nombre": "SEN",
+     "corto": "SEN",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "sen"
+    },
+    {
+     "nombre": "Smart Grids",
+     "corto": "SG",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "smart-grids"
+    },
+    {
+     "nombre": "Tecnologías para el Uso Eficiente de la Energía",
+     "corto": "TUEE",
+     "curso": 1,
+     "semestre": 2,
+     "slug": "tecnologias-uso-eficiente-energia"
     }
    ]
   },
