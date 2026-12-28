@@ -30,3 +30,13 @@ test('no hay repetidos ni simulacros del catálogo fuera del Banco', () => {
   const sims = catalogo.asignaturas.flatMap(a => a.docs).filter(d => d.cat === 'simulacros');
   assert.deepEqual(sims.filter(d => !rutas.includes(d.ruta)).map(d => d.ruta), []);
 });
+
+test('las hojas de la cabecera abren exámenes que están en el Banco', () => {
+  const html = readFileSync(new URL('examenes/index.html', raiz), 'utf8');
+  const hojas = [...html.matchAll(/<a href="\/(asignaturas\/[^"]+\.pdf)"[^>]*><img src="\/([^"]+)"/g)];
+  assert.equal(hojas.length, 3);
+  for (const [, pdf, img] of hojas) {
+    assert.ok(examenes.some(x => x.ruta === pdf), pdf);
+    assert.ok(existsSync(new URL(img, raiz)), img);
+  }
+});

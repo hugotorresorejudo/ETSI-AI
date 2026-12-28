@@ -59,6 +59,8 @@ Comparten identidad con la portada, pero cada una tiene su propia composición y
 
 `/examenes/` lee `examenes/examenes.json`. Se puede enlazar ya filtrado, por ejemplo `/examenes/?asignatura=economia-energia&tipo=final`. Los PDF no se copian: `ruta` apunta al original.
 
+Las tres hojas de la cabecera son la primera página de tres modelos (`assets/examenes/*.webp`) y abren su PDF. Si cambia un PDF, hay que volver a sacar su imagen.
+
 Cada examen es una línea de `examenes`:
 
 | Campo | Valor |
