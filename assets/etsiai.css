@@ -1213,7 +1213,7 @@ a.sec__fila::after { transform: rotate(-45deg); }
 }
 
 /* ---------- Recursos: estantería. Cada lomo es una asignatura y su alto depende de --docs ---------- */
-.estante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); background: #DFF4FC; }
+.estante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); background: #DFF4FC; border-bottom: 14px solid var(--navy); }
 .estante__txt { padding: 48px 24px 48px var(--pad-x); align-self: center; }
 .estante h1 { margin: 0 0 20px; font: 800 clamp(38px, 5.2vw, 64px)/.97 var(--display); letter-spacing: -.045em; text-wrap: balance; }
 .estante h1 em { font-style: normal; color: var(--sky-ink); }
@@ -1232,11 +1232,6 @@ a.sec__fila::after { transform: rotate(-45deg); }
 .estante li a:focus-visible { outline: 3px solid var(--navy); outline-offset: -6px; }
 .estante li:nth-child(4n+1) a:focus-visible { outline-color: #fff; }
 .estante li span { margin: auto; padding-top: 14px; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 16px/1.1 var(--display); letter-spacing: -.01em; white-space: nowrap; }
-.estante__balda { grid-column: 1 / -1; background: var(--navy); color: #fff; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 44px; padding: 18px var(--pad-x); }
-.estante__balda div { display: flex; align-items: baseline; gap: 8px; }
-.estante__balda b { font: 800 28px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.estante__balda span { font-size: 15px; color: rgba(255,255,255,.82); }
-.estante__balda p { margin: 0 0 0 auto; font-weight: 600; }
 @media (max-width: 820px) {
   .estante { grid-template-columns: minmax(0, 1fr); }
   .estante__txt { padding: 36px var(--pad-x) 0; }
@@ -1246,9 +1241,4 @@ a.sec__fila::after { transform: rotate(-45deg); }
   .estante ul { height: 312px; }
   .estante li { height: calc(130px + var(--docs) * 2.5px); }
   .estante li span { font-size: 14px; }
-  .estante__balda { gap: 6px clamp(8px, 3.4vw, 22px); }
-  .estante__balda b { font-size: clamp(17px, 5.4vw, 23px); }
-  .estante__balda div { gap: 5px; }
-  .estante__balda span { font-size: clamp(12.5px, 3.5vw, 14px); }
-  .estante__balda p { margin: 0; width: 100%; font-size: 14.5px; }
 }

@@ -34,7 +34,7 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 ## Páginas de asignatura y /recursos/
 
 - `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una fila desplegable. Añadir una sección al HTML añade su fila; las de examen (`simulacros`, `modelos-pec2`) se juntan en una sola, que abre `/examenes/?asignatura=<slug>`.
-- La cabecera de `/recursos/` es una estantería: un lomo por asignatura, con `--docs` igual a su número de documentos. Los lomos y las cifras van en el HTML; `node --test tools/test-portada.mjs` avisa si dejan de coincidir con `catalogo.json`.
+- La cabecera de `/recursos/` es una estantería: un lomo por asignatura, con `--docs` igual a su número de documentos. Los lomos van en el HTML; `node --test tools/test-portada.mjs` avisa si dejan de coincidir con `catalogo.json`.
 - `/recursos/` lista los documentos por tipo desde `asignaturas/catalogo.json` (`docs` e `interactivos`): un PDF que no esté ahí no sale.
 
 ## Portada

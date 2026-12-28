@@ -23,9 +23,6 @@ test('los enlaces internos de la portada y las páginas del proyecto existen', (
 
 test('la estantería de /recursos/ coincide con el catálogo', () => {
   const rec = lee('recursos/index.html');
-  const docs = asignaturas.flatMap(a => a.docs);
   for (const a of asignaturas)
     assert.ok(rec.includes(`<li style="--docs:${a.docs.length}"><a href="/asignaturas/${a.slug}/"`), a.slug);
-  for (const n of [asignaturas.length, docs.length, docs.reduce((s, d) => s + d.paginas, 0)])
-    assert.ok(rec.includes(`<div><b>${n}</b>`), String(n));
 });
