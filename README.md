@@ -35,9 +35,9 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 - `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una fila desplegable. Añadir una sección al HTML añade su fila; las de examen (`simulacros`, `modelos-pec2`) se juntan en una sola, que abre `/examenes/?asignatura=<slug>`.
 - `/recursos/` lista los documentos por tipo desde `asignaturas/catalogo.json` (`docs` e `interactivos`): un PDF que no esté ahí no sale.
 
-## Clips de ejemplo
+## Miniaturas de ejemplo
 
-`/recursos/` enseña cada tipo de material con un clip mudo (`assets/ejemplos/`). Si cambia el PDF, el simulador o el test que sale en uno, se regenera con `node tools/clips/generar.js <id>`.
+`/recursos/` enseña cada tipo de material con una miniatura (`assets/ejemplos/<id>.webp`). Si cambia el PDF, el simulador o el test que sale en una, se regenera con `node tools/clips/generar.js <id>`, que también genera el clip `.mp4`, hoy sin usar en la web.
 
 ## Banco de Exámenes
 
