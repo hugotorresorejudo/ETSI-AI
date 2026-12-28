@@ -20,3 +20,9 @@ test('los enlaces internos de la portada y las páginas del proyecto existen', (
   for (const [, r] of (html + paginas).matchAll(/(?:href|src)="\/([^"?#]*)/g))
     assert.ok(existsSync(new URL(r.endsWith('/') || !r ? r + 'index.html' : r, raiz)), `/${r}`);
 });
+
+test('la estantería de /recursos/ coincide con el catálogo', () => {
+  const rec = lee('recursos/index.html');
+  for (const a of asignaturas)
+    assert.ok(rec.includes(`<li style="--docs:${a.docs.length}"><a href="/asignaturas/${a.slug}/"`), a.slug);
+});
