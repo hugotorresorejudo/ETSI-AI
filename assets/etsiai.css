@@ -664,28 +664,19 @@ a.bib__fila:hover b { color: var(--sky-ink); }
   .bib__ic { width: 36px; height: 36px; }
 }
 
-/* Tipos de material: un clip mudo de un ejemplo real por formato (assets/ejemplos.js); al pulsar salen sus documentos */
-.ejs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 24px var(--pad-x); }
-.ej { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; padding-bottom: 12px; }
-.ej:hover { border-color: var(--ink); }
-.ej[aria-expanded="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
-.ej__v { display: block; overflow: hidden; background: var(--mist); border-bottom: 1px solid var(--line); }
+/* Tipos de material: una fila por formato con su clip mudo (assets/ejemplos.js); al pulsar se despliegan sus documentos */
+.ejs { margin-top: 24px; border-top: 1px solid var(--line); }
+.ejf { border-bottom: 1px solid var(--line); scroll-margin-top: 73px; }
+.ej { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto 12px; gap: 18px; align-items: center; padding: 8px var(--pad-x); text-decoration: none; background: inherit; }
+.ej__v { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--mist); }
 .ej__v video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
-.ej h3 { margin: 10px 12px 3px; font: 700 14px/1.25 var(--display); letter-spacing: -.01em; }
-.ej__n { display: block; margin: 0 12px; font-size: 12.5px; color: var(--muted); }
-.ej[aria-expanded="true"] .ej__n { color: rgba(255,255,255,.76); }
-.ejs__pie { padding: 0 var(--pad-x) 20px; }
-.tipo { border-top: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.ej h3 { margin: 0; font: 700 16px/1.25 var(--display); letter-spacing: -.01em; }
+.ej__n { font-size: 13.5px; color: var(--muted); }
+.ejs__pie { padding: 14px var(--pad-x); }
 .tipo[hidden] { display: none; }
-.tipo__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 20px var(--pad-x) 12px; }
-.tipo__cab h3 { margin: 0; font: 800 22px/1.15 var(--display); letter-spacing: -.02em; }
-.tipo__cab p { margin: 0; font-size: 14px; color: var(--muted); }
-.tipo__cab .cerrar { margin-left: auto; }
-.tipo__filtro { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--pad-x) 4px; }
+.tipo__filtro { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px var(--pad-x); }
 .tipo .chip[aria-pressed="true"] b { color: #fff; }
-.tipo h4 { margin: 20px var(--pad-x) 10px; font: 700 14px/1.3 var(--font); color: var(--sky-ink); }
-@media (max-width: 900px) { .ejs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .ejs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.tipo h4 { margin: 0; padding: 14px var(--pad-x) 8px; font: 700 14px/1.3 var(--font); color: var(--sky-ink); }
 
 /* --- Páginas compactas: asignaturas y /recursos/ --- */
 html:has(.compacta) { scroll-padding-top: 88px; }
@@ -715,52 +706,56 @@ html:has(.compacta) { scroll-padding-top: 88px; }
 .compacta .bib { margin-top: 24px; }
 .compacta .bib__tits button { padding-top: 16px; padding-bottom: 16px; }
 
-.compacta .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 var(--pad-x); }
-.compacta .doc { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-.compacta .doc:hover { border-color: var(--ink); background: var(--mist); }
-.compacta .doc h3 { font-size: 15px; line-height: 1.3; }
-.compacta .doc p { font-size: 13px; margin-top: 3px; }
+.compacta .doc { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
+.compacta .doc > div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+.compacta .doc { padding: 10px var(--pad-x); border-top: 1px solid var(--line-soft); }
+.compacta .doc:hover { background: #E9F6FC; }
+.compacta .doc h3 { font: 500 15px/1.35 var(--font); letter-spacing: 0; }
+.compacta .doc p { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.compacta .doc[href$=".pdf"] h3 { flex: 1 1 55%; }
+.compacta .doc[href$=".pdf"] p { text-align: right; }
+.compacta .doc:not([href$=".pdf"]) > div { display: block; }
 .compacta .doc .pill { display: none; }
-.compacta .doc::after { content: "↗" / ""; color: var(--sky-ink); font-weight: 700; line-height: 1.3; }
+.compacta .doc::after { content: "↗" / ""; color: var(--sky-ink); font-weight: 700; }
 
-/* Cajitas de sección (assets/asignatura.js) */
-.cajas { padding: 24px var(--pad-x) 28px; }
-.cajas h2 { margin: 0 0 12px; font: 600 12px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--sky-ink); }
-.cajas__rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.cajas__rejilla + h2 { margin-top: 22px; }
-.caja { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; padding: 14px; text-align: left; text-decoration: none; cursor: pointer; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; }
-.caja:hover { border-color: var(--ink); background: var(--mist); }
-.caja svg { grid-row: 1 / 3; width: 24px; height: 24px; fill: none; stroke: var(--sky); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.caja b { font: 700 15px/1.25 var(--display); letter-spacing: -.01em; }
-.caja small { font-size: 13px; color: var(--muted); }
-.caja[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.caja[aria-expanded="true"] small { color: rgba(255,255,255,.76); }
-.js .compacta > .seccion[id]:not(#contenido-asig) { position: relative; padding-bottom: 28px; }
-.js .compacta > .seccion[id]:not(#contenido-asig):not(.abierto) { display: none; }
-.js .compacta > .seccion[id] .cab { padding: 24px 130px 16px var(--pad-x) !important; display: block; }
-.js .compacta > .seccion[id] .cab h2 { display: none; }
-.js .compacta > .seccion[id] .cab .etq { margin-bottom: 6px; font: 800 22px/1.15 var(--display); letter-spacing: -.02em; text-transform: none; color: var(--ink); }
-.js .compacta > .seccion[id] .cab .etq::before { display: none; }
-.js .compacta > .seccion[id] > .cerrar { position: absolute; right: var(--pad-x); top: 20px; z-index: 1; }
-.js #evaluacion .texto { padding-right: 130px; padding-bottom: 0; }
+/* Secciones como lista desplegable (assets/asignatura.js), en filas alternas */
+.secs h2 { margin: 0; padding: 22px var(--pad-x) 10px; font: 600 12px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--sky-ink); border-bottom: 1px solid var(--line); }
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 73px; }
+.sec:last-child { border-bottom: 0; }
+.sec, .ejf, .compacta .bib__fila { background: var(--paper); }
+.sec:nth-child(even of .sec), .ejf:nth-child(even), .compacta .bib__fila:nth-child(even) { background: #F5F7F9; }
+.sec__fila { width: 100%; display: grid; grid-template-columns: 22px 210px minmax(0, 1fr) auto 12px; gap: 16px; align-items: center; padding: 14px var(--pad-x); border: 0; background: inherit; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.sec__fila svg { width: 22px; height: 22px; fill: none; stroke: var(--sky); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sec__fila b { font: 700 16px/1.25 var(--display); letter-spacing: -.01em; }
+.sec__fila span { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec__fila small { font-size: 13.5px; color: var(--muted); }
+.sec__fila::after, .ej::after { content: ""; width: 7px; height: 7px; border: solid var(--sky-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+a.sec__fila::after { transform: rotate(-45deg); }
+.sec__fila:hover, .ej:hover { background: #E9F6FC; }
+.sec__fila:focus-visible, .ej:focus-visible, .compacta .doc:focus-visible { outline-offset: -2px; }
+/* La fila abierta se queda fija arriba mientras se recorren sus documentos, para poder cerrarla */
+.sec__fila[aria-expanded="true"], .ej[aria-expanded="true"] { position: sticky; top: 73px; z-index: 5; background: var(--navy); color: #fff; }
+.sec__fila[aria-expanded="true"] :is(span, small), .ej[aria-expanded="true"] .ej__n { color: rgba(255,255,255,.76); }
+.sec__fila[aria-expanded="true"]::after, .ej[aria-expanded="true"]::after { border-color: #fff; transform: rotate(-135deg) translate(-2px, -2px); }
+.js .sec > .seccion { border: 0; }
+.js .sec:not(.abierta) > .seccion, .js .sec > .seccion > .cab, .js #evaluacion h2 { display: none; }
+.js .sec .doc:first-child { border-top: 0; }
+.sec .doc { padding-left: calc(var(--pad-x) + 38px) !important; }
+.js #evaluacion .texto { display: block; padding: 20px var(--pad-x) 24px; }
 
-@media (min-width: 901px) {
-  .compacta .bib__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .compacta .bib__lista > :nth-child(even) { border-left: 1px solid var(--line-soft); }
-  .compacta .bib__vacio { grid-column: 1 / -1; }
-}
 @media (max-width: 900px) {
-  .compacta .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cajas__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sec__fila { grid-template-columns: 22px minmax(0, 1fr) auto 12px; }
+  .sec__fila span { display: none; }
 }
 @media (max-width: 600px) {
-  .compacta .docs { grid-template-columns: 1fr; gap: 8px; }
+  .sec, .ejf { scroll-margin-top: 61px; }
+  .sec__fila[aria-expanded="true"], .ej[aria-expanded="true"] { top: 61px; }
+  .sec__fila, .ej { gap: 12px; }
+  .ej { grid-template-columns: 56px minmax(0, 1fr) auto 12px; }
+  .sec__fila b, .ej h3 { font-size: 15px; }
+  .sec__fila small, .ej__n { font-size: 12.5px; }
+  .compacta .doc > div { display: block; }
+  .compacta .doc[href$=".pdf"] p { margin-top: 2px; text-align: left; }
   .compacta .bib__fila { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; }
   .compacta .bib__n { grid-column: auto; }
-  .cajas__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .caja { grid-template-columns: 20px minmax(0, 1fr); gap: 2px 10px; padding: 12px 10px; }
-  .caja svg { width: 20px; height: 20px; }
-  .caja b { font-size: 14px; }
-  .caja small { font-size: 12px; }
-  .js #evaluacion .texto { padding-top: 64px; padding-right: var(--pad-x); }
 }

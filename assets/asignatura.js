@@ -1,5 +1,5 @@
-/* Página de asignatura: cada sección con id se abre desde su cajita, de una en una.
-   Las cajitas salen del propio HTML; sin JavaScript se ve la página entera, como lista.
+/* Página de asignatura: cada sección con id es una fila de la lista que se despliega, de una en una.
+   Las filas salen del propio HTML; sin JavaScript se ve la página entera, como lista.
    Va en <head> sin defer para que las secciones no aparezcan un instante antes de plegarse. */
 (function () {
   const EXAMEN = ['simulacros', 'modelos-pec2']; // se abren en el Banco de Exámenes
@@ -26,69 +26,81 @@
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('#contenido-asig .chips');
     const secciones = [...document.querySelectorAll('.compacta > .seccion[id]:not(#contenido-asig)')];
-    const paneles = secciones.filter(p => !EXAMEN.includes(p.id));
-    const cajas = new Map(), material = document.createElement('div'), examenes = document.createElement('div');
-
-    function caja(el, id, nombre, nota) {
-      el.className = 'caja';
-      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONO[id] || ICONO.test}"/></svg><b></b><small></small>`;
-      el.querySelector('b').textContent = nombre;
-      el.querySelector('small').textContent = nota;
-      (id === 'examen' ? examenes : material).append(el);
-      return el;
-    }
+    const paneles = secciones.filter(p => !(p.hidden = EXAMEN.includes(p.id)));
     const enlaces = [...nav.querySelectorAll('a:not([href^="#"])')]
       .filter(a => !secciones.some(p => p.querySelector(`.doc[href="${a.getAttribute('href')}"]`)));
+    const botones = new Map(), lista = document.createElement('div');
+    lista.className = 'secs';
 
-    paneles.forEach(p => {
-      const docs = p.querySelectorAll('.doc'), pdf = p.querySelector('.doc[href$=".pdf"]');
-      const nota = !docs.length ? 'Qué entra y cómo puntúa' : !pdf ? 'En el navegador' : docs.length + (docs.length === 1 ? ' documento' : ' documentos');
-      const b = caja(document.createElement('button'), p.id, p.querySelector('.etq, h2').textContent, nota);
+    function fila(el, id, nombre, desc, nota) {
+      const caja = document.createElement('div');
+      caja.className = 'sec';
+      caja.dataset.id = id;
+      el.className = 'sec__fila';
+      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONO[id] || ICONO.test}"/></svg><b></b><span></span><small></small>`;
+      el.querySelector('b').textContent = nombre;
+      el.querySelector('span').textContent = desc;
+      el.querySelector('small').textContent = nota;
+      caja.append(el);
+      return caja;
+    }
+
+    const filas = paneles.map(p => {
+      const n = p.querySelectorAll('.doc').length, pdf = p.querySelector('.doc[href$=".pdf"]');
+      const nota = !n ? '' : !pdf ? 'En el navegador' : n + (n === 1 ? ' documento' : ' documentos');
+      const desc = p.querySelector('.cab p:not(.etq)');
+      const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-controls', p.id);
-      b.addEventListener('click', () => { abrir(p.classList.contains('abierto') ? null : p.id); guardar(); });
-      cajas.set(p.id, b);
-
-      const x = document.createElement('button');
-      x.type = 'button'; x.className = 'btn cerrar'; x.textContent = 'Cerrar';
-      x.setAttribute('aria-label', 'Cerrar y volver a las secciones');
-      x.addEventListener('click', () => { abrir(null); guardar(); b.focus(); });
-      p.prepend(x);
+      const caja = fila(b, p.id, p.querySelector('.etq, h2').textContent, desc ? desc.textContent : 'Qué entra y cómo puntúa.', nota);
+      b.addEventListener('click', () => { abrir(caja.classList.contains('abierta') ? null : p.id); guardar(); });
+      botones.set(p.id, b);
+      caja.append(p);
+      return caja;
     });
     enlaces.forEach(a => {
-      const n = a.querySelector('b');
-      const nota = n ? n.textContent + ' preguntas' : 'En el navegador';
+      const n = a.querySelector('b'), nota = n ? n.textContent + ' preguntas' : 'En el navegador';
       if (n) n.remove();
-      caja(a, 'test', a.textContent.trim(), nota);
+      filas.push(fila(a, 'test', a.textContent.trim(), 'Con corrección y explicación de cada respuesta.', nota));
     });
+
     if (secciones.length > paneles.length) {
       const a = document.createElement('a');
       a.href = banco;
-      caja(a, 'examen', 'Exámenes', 'En el Banco de Exámenes');
+      filas.push(fila(a, 'examen', 'Exámenes', 'Modelos y simulacros con solución, con filtros.', 'Banco de Exámenes'));
     }
 
-    nav.className = 'cajas';
-    nav.replaceChildren(...[['Apuntes y material', material], ['Exámenes', examenes]].filter(([, g]) => g.children.length).flatMap(([t, g]) => {
+    const esExamen = f => f.dataset.id === 'examen';
+    [['Apuntes y material', filas.filter(f => !esExamen(f))], ['Exámenes', filas.filter(esExamen)]].forEach(([t, g]) => {
+      if (!g.length) return;
       const h = document.createElement('h2');
       h.textContent = t;
-      g.className = 'cajas__rejilla';
-      return [h, g];
-    }));
+      lista.append(h, ...g);
+    });
+    nav.replaceWith(lista);
 
     function abrir(id) {
-      paneles.forEach(p => {
-        p.classList.toggle('abierto', p.id === id);
-        cajas.get(p.id).setAttribute('aria-expanded', p.id === id);
+      botones.forEach((b, k) => {
+        b.parentElement.classList.toggle('abierta', k === id);
+        b.setAttribute('aria-expanded', k === id);
       });
-      const p = id && document.getElementById(id);
-      const y = p ? p.getBoundingClientRect().top : 0;
-      if (y > innerHeight * .6) scrollBy({ top: y - innerHeight * .35 }); // deja a la vista las últimas cajitas
     }
+    // Al plegar la sección de encima cambia el alto: la fila pulsada tiene que seguir a la vista, y con sitio para sus documentos
+    function ver(b) {
+      const caja = b.parentElement, y = caja.getBoundingClientRect().top;
+      if (y < 72) caja.scrollIntoView();
+      else if (caja.classList.contains('abierta') && y > innerHeight * .6) scrollBy(0, y - innerHeight * .35);
+    }
+    lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ver(b); });
     function guardar() {
-      const p = paneles.find(x => x.classList.contains('abierto'));
-      history.replaceState(null, '', location.pathname + location.search + (p ? '#' + p.id : ''));
+      const a = lista.querySelector('.abierta');
+      history.replaceState(null, '', location.pathname + location.search + (a ? '#' + a.dataset.id : ''));
     }
-    function desdeHash() { const id = location.hash.slice(1); abrir(cajas.has(id) ? id : null); }
+    function desdeHash() {
+      const b = botones.get(location.hash.slice(1));
+      abrir(b ? location.hash.slice(1) : null);
+      if (b) b.parentElement.scrollIntoView();
+    }
     addEventListener('hashchange', desdeHash);
     desdeHash();
   });

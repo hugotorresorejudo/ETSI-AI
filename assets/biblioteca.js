@@ -95,8 +95,9 @@
         st.asig = 'todas';
         pintarTipo();
         guardar('#material');
-        const y = st.tipo ? panel.getBoundingClientRect().top : 0;
-        if (y > innerHeight * .6) scrollBy({ top: y - innerHeight * .35 }); // deja a la vista las tarjetas
+        const y = c.parentElement.getBoundingClientRect().top; // al plegar otra fila cambia el alto
+        if (y < 72) c.parentElement.scrollIntoView();
+        else if (st.tipo && y > innerHeight * .6) scrollBy(0, y - innerHeight * .35);
       };
       c.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); abrir(); });
       c.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); abrir(); } });
@@ -104,29 +105,22 @@
     panel.addEventListener('click', e => {
       const k = e.target.closest('button');
       if (!k) return;
-      if (k.dataset.asig) {
-        st.asig = k.dataset.asig;
-        pintarTipo();
-        panel.querySelector(`[data-asig="${st.asig}"]`).focus();
-      } else {
-        const c = cajas.find(x => x.dataset.tipo === st.tipo);
-        st.tipo = null;
-        pintarTipo();
-        guardar('#material');
-        c.focus();
-      }
+      st.asig = k.dataset.asig;
+      pintarTipo();
+      panel.querySelector(`[data-asig="${st.asig}"]`).focus();
     });
     if (!cajas.some(c => c.dataset.tipo === st.tipo)) st.tipo = null;
     pintarTipo();
-    if (st.tipo) panel.scrollIntoView(); // el listado de arriba acaba de cambiar de alto
+    if (st.tipo) panel.parentElement.scrollIntoView(); // el listado de arriba acaba de cambiar de alto
   }
 
   function pintarTipo() {
     cajas.forEach(c => c.setAttribute('aria-expanded', c.dataset.tipo === st.tipo));
     panel.hidden = !st.tipo;
     if (!st.tipo) return;
+    const abierta = cajas.find(c => c.dataset.tipo === st.tipo);
+    if (panel.parentElement !== abierta.parentElement) abierta.after(panel);
     const cat = catalogo.categorias.find(c => c.id === st.tipo);
-    const nombre = cat ? cat.nombre : cajas.find(c => c.dataset.tipo === st.tipo).querySelector('h3').textContent;
     const grupos = catalogo.asignaturas.map(a => ({
       ...a,
       docs: cat ? a.docs.filter(d => d.cat === st.tipo).map(d => ({ titulo: d.titulo, url: '/' + d.ruta, desc: `PDF, ${d.paginas} página${d.paginas === 1 ? '' : 's'}, ${d.kb} KB`, pdf: true }))
@@ -134,8 +128,7 @@
     })).filter(a => a.docs.length).sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
     const total = grupos.reduce((n, a) => n + a.docs.length, 0);
     const chip = (v, l, n) => `<button type="button" class="chip" aria-pressed="${v === st.asig}" data-asig="${v}">${esc(l)} <b>${n}</b></button>`;
-    panel.innerHTML = `<div class="tipo__cab"><h3>${esc(nombre)}</h3>${cat ? `<p>${esc(cat.desc)}</p>` : ''}<button type="button" class="btn cerrar" aria-label="Cerrar y volver a los tipos de material">Cerrar</button></div>
-      ${grupos.length > 1 ? `<div class="tipo__filtro" role="group" aria-label="Asignatura">${chip('todas', 'Todas', total)}${grupos.map(a => chip(a.clave, a.corto || a.nombre, a.docs.length)).join('')}</div>` : ''}
+    panel.innerHTML = `${grupos.length > 1 ? `<div class="tipo__filtro" role="group" aria-label="Asignatura">${chip('todas', 'Todas', total)}${grupos.map(a => chip(a.clave, a.corto || a.nombre, a.docs.length)).join('')}</div>` : ''}
       ${grupos.filter(a => st.asig === 'todas' || a.clave === st.asig).map(a => `<h4>${esc(a.nombre)}</h4><div class="docs">${a.docs.map(d =>
         `<a class="doc" href="${esc(d.url)}"${d.pdf ? ' target="_blank" rel="noopener"' : ''}><div><h3>${esc(d.titulo)}</h3><p>${esc(d.desc)}</p></div></a>`).join('')}</div>`).join('')}`;
   }
