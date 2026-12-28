@@ -29,6 +29,11 @@ Web: https://etsiai.es/
 
 Material de estudio no oficial: contrasta siempre con los apuntes de la asignatura. #ETSIAI
 
+## Páginas de asignatura y /recursos/
+
+- `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una cajita. Añadir una sección al HTML añade su cajita; las de examen (`simulacros`, `modelos-pec2`, `pec2`) van en su propio grupo.
+- `/recursos/` lista los documentos por tipo desde `asignaturas/catalogo.json` (`docs` e `interactivos`): un PDF que no esté ahí no sale.
+
 ## Clips de ejemplo
 
 `/recursos/` enseña cada tipo de material con un clip mudo (`assets/ejemplos/`). Si cambia el PDF, el simulador o el test que sale en uno, se regenera con `node tools/clips/generar.js <id>`.
