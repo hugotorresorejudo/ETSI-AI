@@ -8,6 +8,7 @@
 - [Quiénes somos](https://etsiai.es/quienes-somos/): equipo y origen del proyecto
 - [Propósito y acciones](https://etsiai.es/proposito/): objetivos de la comunidad
 - [Recursos](https://etsiai.es/recursos/): repositorio de material de estudio (Biblioteca Virtual)
+- [Banco de Exámenes](https://etsiai.es/examenes/): exámenes y modelos de examen por titulación y asignatura
 - [Metodología](https://etsiai.es/metodologia/): cómo se elabora el material
 - [Guía de uso responsable de la IA](https://etsiai.es/uso-responsable-ia/)
 - [Participa](https://etsiai.es/participa/): cómo colaborar

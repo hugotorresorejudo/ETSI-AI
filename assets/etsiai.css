@@ -759,3 +759,27 @@ a.sec__fila::after { transform: rotate(-45deg); }
   .compacta .bib__fila { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; }
   .compacta .bib__n { grid-column: auto; }
 }
+
+/* ---------- Banco de Exámenes (/examenes/) ---------- */
+.cab h1 { margin: 0; font: 800 clamp(30px, 3.6vw, 44px)/1.03 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.cab h1 em { font-style: normal; color: var(--sky); }
+.exa { margin-top: 24px; border-top: 1px solid var(--line); }
+.exa__donde, .exa__filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; padding: 16px var(--pad-x); border-bottom: 1px solid var(--line); }
+.exa__donde { background: var(--mist); }
+.exa label { flex: 1 1 130px; min-width: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.exa__donde label { flex-basis: 200px; }
+.exa select { width: 100%; min-width: 0; font: 600 14px/1.2 var(--font); color: var(--ink); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-overflow: ellipsis; }
+.exa details { border-bottom: 1px solid var(--line); }
+.exa summary { cursor: pointer; padding: 14px var(--pad-x); font-size: 14px; font-weight: 600; color: var(--sky-ink); }
+.exa__filtros { padding-top: 0; border-bottom: 0; }
+.exa .chip { padding: 12px 14px; }
+.exa__asig { grid-template-columns: 22px minmax(0, 1fr) auto 12px; }
+.compacta .exa__fila { grid-template-columns: minmax(0, 1fr) auto; }
+.exa__fila .bib__nom b { white-space: normal; }
+.exa__fila .bib__tags .exa__modelo { border-color: var(--sky-ink); color: var(--sky-ink); }
+.exa__fila .bib__tags .exa__oficial { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (max-width: 600px) {
+  .exa label, .exa__donde label { flex-basis: calc(50% - 8px); }
+}
+/* El menú con seis enlaces cabe en una línea justo antes de plegarse. */
+@media (min-width: 901px) and (max-width: 960px) { .site__nav a { padding-inline: 9px; } }
