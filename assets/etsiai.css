@@ -782,3 +782,99 @@ a.sec__fila::after { transform: rotate(-45deg); }
 }
 /* El menú con seis enlaces cabe en una línea justo antes de plegarse. */
 @media (min-width: 901px) and (max-width: 960px) { .site__nav a { padding-inline: 9px; } }
+
+/* ---------- Portada (/) ---------- */
+.portada__cab { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; padding: 44px var(--pad-x) 36px; }
+.portada__cab h1 { margin: 0; font: 800 clamp(36px, 5vw, 60px)/1 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.portada h1 em, .portada h2 em { font-style: normal; color: var(--sky); }
+.portada__cab p { margin: 0; font-size: 17px; color: var(--muted); }
+.puertas { display: grid; grid-template-columns: 1fr 1fr; }
+.puerta { position: relative; overflow: hidden; height: 420px; padding: 36px var(--pad-x); display: flex; flex-direction: column; align-items: flex-start; gap: 22px; text-decoration: none; }
+.puerta--navy { background: var(--navy); color: #fff; }
+.puerta--sky { background: var(--sky); color: var(--navy); }
+.puerta:focus-visible { outline: 3px solid var(--navy); outline-offset: -8px; }
+.puerta--navy:focus-visible { outline-color: #fff; }
+.puerta__txt { display: grid; gap: 10px; }
+.puerta strong { font: 800 clamp(30px, 3.6vw, 44px)/1.02 var(--display); letter-spacing: -.035em; }
+.puerta__txt > span { font-size: 17px; line-height: 1.45; max-width: 36ch; }
+.puerta small { font-size: 14px; font-weight: 600; }
+.puerta__ir { position: relative; z-index: 1; border-radius: 999px; padding: 16px 26px; font: 700 16px/1 var(--font); background: #fff; color: var(--navy); }
+.puerta--sky .puerta__ir { background: var(--navy); color: #fff; }
+.puerta__ir > span { display: inline-block; transition: transform .2s ease; }
+.puerta:hover .puerta__ir > span { transform: translateX(5px); }
+.puerta__hojas img { position: absolute; width: 270px; height: auto; right: 24px; top: 236px; box-shadow: 0 10px 30px rgba(11,37,69,.3); transition: transform .25s ease; }
+.puerta__hojas img:first-child { right: 120px; top: 262px; transform: rotate(-7deg); }
+.puerta__hojas img:last-child { transform: rotate(3deg); }
+.puerta:hover .puerta__hojas img:first-child { transform: translateY(-10px) rotate(-8deg); }
+.puerta:hover .puerta__hojas img:last-child { transform: translateY(-16px) rotate(3deg); }
+.portada__hoy { margin: 0; padding: 18px var(--pad-x); font-size: 14.5px; color: var(--muted); }
+
+.proceso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.proceso__guia { padding: 48px var(--pad-x); }
+.proceso h2 { margin: 0 0 12px; font: 800 clamp(30px, 3.6vw, 44px)/1.04 var(--display); letter-spacing: -.035em; }
+.proceso__guia > p { margin: 0 0 28px; color: var(--muted); }
+.pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.pasos li { position: relative; padding: 0 0 22px 52px; }
+.pasos li:last-child { padding-bottom: 0; }
+.pasos li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--line); }
+.pasos li.hecho:not(:last-child)::before { background: var(--sky); }
+.pasos button { counter-increment: paso; display: block; border: 0; background: none; padding: 6px 0; font: 700 19px/1.25 var(--display); letter-spacing: -.015em; cursor: pointer; }
+.pasos button::before { content: counter(paso); position: absolute; left: 0; top: 0; box-sizing: border-box; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); font-size: 15px; letter-spacing: 0; }
+.pasos .hecho button::before { border-color: var(--sky); }
+.pasos [aria-current]::before { background: var(--navy); border-color: var(--navy) !important; color: #fff; }
+.pasos button:hover { color: var(--sky-ink); }
+.pasos p { margin: 0; font-size: 15px; color: var(--muted); }
+/* Flecha de vuelta de Publicación a Revisión */
+.pasos li:nth-child(3)::after { content: ""; position: absolute; left: -16px; top: 17px; bottom: -18px; width: 14px; border: 2px dashed var(--sky); border-right: 0; border-radius: 12px 0 0 12px; opacity: 0; transition: opacity .3s ease; }
+.pasos.vuelta li:nth-child(3)::after { opacity: 1; }
+.pasos li:nth-child(3) button::after { content: ""; position: absolute; left: -9px; top: 12px; border: solid transparent; border-width: 6px 0 6px 8px; border-left-color: var(--sky); opacity: 0; transition: opacity .3s ease; }
+.pasos.vuelta li:nth-child(3) button::after { opacity: 1; }
+
+.mesa { background: var(--mist); border-left: 1px solid var(--line); padding: 48px var(--pad-x); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.hoja { background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(11,37,69,.1); padding: 26px 28px 28px; display: grid; gap: 18px; }
+.hoja__cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); font: 700 20px/1.2 var(--display); letter-spacing: -.02em; }
+.hoja__sello { font: 600 13px/1 var(--font); letter-spacing: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.mesa[data-paso="4"] .hoja__sello, .mesa.resuelto .hoja__sello { background: var(--navy); border-color: var(--navy); color: #fff; }
+/* Temario y ejercicio comparten celda para que la hoja no cambie de alto entre pasos */
+.hoja__temas, .hoja__ej { grid-column: 1; grid-row: 2; transition: opacity .3s ease, transform .3s ease, visibility .3s; }
+.hoja__temas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-content: center; }
+.hoja__temas li { padding: 15px 18px; border-left: 3px solid var(--sky); background: var(--mist); font-size: 17px; font-weight: 600; }
+.mesa:not([data-paso="1"]) .hoja__temas { opacity: 0; visibility: hidden; transform: translateY(-12px); }
+.mesa[data-paso="1"] .hoja__ej { opacity: 0; visibility: hidden; transform: translateY(12px); }
+.hoja__ej { display: grid; gap: 8px; }
+.hoja__ej p { margin: 0 0 8px; font-size: 16px; }
+.linea { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; width: 100%; padding: 13px 14px; border: 1px solid transparent; border-radius: 10px; background: var(--mist); color: var(--ink); text-align: left; font-size: 15px; }
+.linea > span { color: var(--muted); }
+.linea b { font-variant-numeric: tabular-nums; }
+.linea:enabled { cursor: pointer; border-color: var(--sky-ink); background: #fff; }
+.linea:enabled:hover { background: #E9F6FC; }
+.linea.bien { background: var(--ok-soft); border-color: var(--ok); }
+.mesa__pie { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 48px; }
+.mesa__pie p { margin: 0; font-size: 15px; }
+.mesa__pie .pill { flex: none; }
+
+@media (max-width: 900px) {
+  .portada__cab, .proceso { grid-template-columns: 1fr; }
+  .mesa { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+  .portada__cab { padding-top: 28px; padding-bottom: 24px; }
+  .portada__cab p { font-size: 16px; }
+  .puertas { grid-template-columns: 1fr; }
+  .puerta { height: 290px; padding-top: 26px; gap: 16px; }
+  .puerta__txt > span { font-size: 16px; }
+  .puerta__hojas img { width: 170px; top: 196px; right: -24px; }
+  .puerta__hojas img:first-child { display: none; }
+  .proceso__guia { padding-bottom: 24px; padding-top: 36px; }
+  /* Los cuatro pasos en fila, con el texto del actual debajo, para que la hoja quede a la vista */
+  .js .pasos { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .js .pasos li { display: contents; }
+  .js .pasos li::before, .js .pasos li::after, .js .pasos button::after { content: none !important; }
+  .js .pasos button { position: relative; padding: 44px 0 0; font-size: 14px; text-align: center; }
+  .js .pasos button::before { left: calc(50% - 18px); }
+  .js .pasos p { display: none; grid-row: 2; grid-column: 1 / -1; padding-top: 14px; }
+  .js .pasos [aria-current] + p { display: block; }
+  .mesa { padding-top: 24px; padding-bottom: 32px; }
+  .hoja { padding: 20px 18px; }
+  .mesa__pie { min-height: 72px; }
+}
