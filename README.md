@@ -18,6 +18,7 @@ Web: https://etsiai.es/
 | `/participa/` | Participa |
 | `/novedades/` | Novedades |
 | `/aviso-legal/` | Aviso legal y privacidad |
+| `/tests/` | Tests y simulaciones |
 | `/tests/energy-storage/` | Test de Energy Storage |
 | `/tests/impactos-medioambientales/` | Test de Impactos Medioambientales |
 
@@ -34,6 +35,11 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 
 - `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una fila desplegable. Añadir una sección al HTML añade su fila; las de examen (`simulacros`, `modelos-pec2`) se juntan en una sola, que abre `/examenes/?asignatura=<slug>`.
 - `/recursos/` lista los documentos por tipo desde `asignaturas/catalogo.json` (`docs` e `interactivos`): un PDF que no esté ahí no sale.
+
+## Portada
+
+- Las cifras de los dos botones grandes van escritas en `index.html`. `node --test tools/test-portada.mjs` avisa si dejan de coincidir con `catalogo.json` y `examenes.json`.
+- El recorrido «Cómo funcionamos» está en `assets/portada.js`.
 
 ## Miniaturas de ejemplo
 

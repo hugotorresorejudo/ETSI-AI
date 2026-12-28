@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const raiz = new URL('../', import.meta.url);
+const lee = f => readFileSync(new URL(f, raiz), 'utf8');
+const { asignaturas } = JSON.parse(lee('asignaturas/catalogo.json'));
+const { examenes } = JSON.parse(lee('examenes/examenes.json'));
+const html = lee('index.html');
+
+test('las cifras de la portada coinciden con los datos', () => {
+  const docs = asignaturas.reduce((n, a) => n + a.docs.length, 0);
+  assert.ok(html.includes(`${asignaturas.length} asignaturas | ${docs} documentos`));
+  assert.ok(html.includes(`${new Set(examenes.map(x => x.asignatura)).size} asignaturas | ${examenes.length} modelos`));
+});
+
+test('los enlaces internos de la portada y de /tests/ existen', () => {
+  for (const [, r] of (html + lee('tests/index.html')).matchAll(/(?:href|src)="\/([^"?#]*)/g))
+    assert.ok(existsSync(new URL(r.endsWith('/') || !r ? r + 'index.html' : r, raiz)), `/${r}`);
+});
