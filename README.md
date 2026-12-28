@@ -12,6 +12,7 @@ Web: https://etsiai.es/
 | `/quienes-somos/` | Quiénes somos |
 | `/proposito/` | Propósito y acciones |
 | `/recursos/` | Recursos (Repositorio MIEN) |
+| `/examenes/` | Banco de Exámenes |
 | `/metodologia/` | Metodología |
 | `/uso-responsable-ia/` | Guía de uso responsable de la IA |
 | `/participa/` | Participa |
@@ -31,9 +32,31 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 
 ## Páginas de asignatura y /recursos/
 
-- `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una fila desplegable. Añadir una sección al HTML añade su fila; las de examen (`simulacros`, `modelos-pec2`, `pec2`) van en su propio grupo.
+- `assets/asignatura.js` convierte cada `<section id>` de una asignatura en una fila desplegable. Añadir una sección al HTML añade su fila; las de examen (`simulacros`, `modelos-pec2`) se juntan en una sola, que abre `/examenes/?asignatura=<slug>`.
 - `/recursos/` lista los documentos por tipo desde `asignaturas/catalogo.json` (`docs` e `interactivos`): un PDF que no esté ahí no sale.
 
 ## Clips de ejemplo
 
 `/recursos/` enseña cada tipo de material con un clip mudo (`assets/ejemplos/`). Si cambia el PDF, el simulador o el test que sale en uno, se regenera con `node tools/clips/generar.js <id>`.
+
+## Banco de Exámenes
+
+`/examenes/` lee `examenes/examenes.json`. Se puede enlazar ya filtrado, por ejemplo `/examenes/?asignatura=economia-energia&tipo=final`. Los PDF no se copian: `ruta` apunta al original.
+
+Cada examen es una línea de `examenes`:
+
+| Campo | Valor |
+|---|---|
+| `titulacion` | `id` de la titulación en `asignaturas/planes.json` |
+| `asignatura` | `slug` de la asignatura en `asignaturas/planes.json` |
+| `titulo` | Texto que se muestra |
+| `tipo` | `final`, `parcial` o `practica` |
+| `anio` | Año de la convocatoria (o de elaboración, si no imita ninguna) |
+| `convocatoria` | Mes en minúscula, o `null` |
+| `origen` | `oficial` o `modelo` |
+| `autoriza` | Obligatorio si es `oficial`: quién ha autorizado publicarlo |
+| `solucion` | `true` si incluye la solución |
+| `nivel` | Opcional |
+| `ruta`, `paginas`, `kb` | PDF dentro del repositorio, páginas y tamaño |
+
+Para añadir otra escuela: su entrada en `universidades`, su titulación en `asignaturas/planes.json` y sus exámenes. Después, `node --test tools/test-examenes.mjs`.
