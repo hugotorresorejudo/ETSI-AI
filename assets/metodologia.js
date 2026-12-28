@@ -1,5 +1,12 @@
-/* Metodología: el visitante hace de revisor y decide si cada recurso de ejemplo se publica. */
+/* Metodología: compara borrador y versión publicada; después, el visitante hace de revisor y decide si cada recurso de ejemplo se publica. */
 (function () {
+  const caja = document.querySelector('.compara__caja');
+  if (caja) {
+    const asa = caja.querySelector('input');
+    asa.hidden = false;
+    asa.addEventListener('input', () => caja.style.setProperty('--x', asa.value + '%'));
+  }
+
   const pie = document.querySelector('.juego__pie');
   if (!pie) return;
   /* falla: control que no pasa, o null si se puede publicar */

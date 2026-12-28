@@ -43,11 +43,11 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 
 ## Quiénes somos, Metodología y Participa
 
-Comparten los bloques de la portada (`.puertas`, `.proceso`, `.mesa`). Cada una tiene su script:
+Comparten identidad con la portada, pero cada una tiene su propia composición y su script:
 
-- `assets/quienes-somos.js`: diagrama de quién hace qué y las cuatro reglas.
-- `assets/metodologia.js`: juego «¿Tú lo publicarías?». Los ejemplos están en `CASOS`.
-- `assets/participa.js`: prepara el mensaje y lo abre en el correo. No envía ni guarda datos. `/participa/#profesores` entra con el perfil de profesor.
+- `assets/quienes-somos.js`: círculos de quién hace qué y las cuatro reglas.
+- `assets/metodologia.js`: comparador de borrador y versión publicada, y juego «¿Tú lo publicarías?». Los ejemplos están en `CASOS`.
+- `assets/participa.js`: convierte la frase con huecos en un mensaje y lo abre en el correo. No envía ni guarda datos. `/participa/#profesores` entra con el perfil de profesor.
 
 ## Miniaturas de ejemplo
 

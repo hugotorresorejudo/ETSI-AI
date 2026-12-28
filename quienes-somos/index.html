@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css?v=20261228b">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261228c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,52 +38,32 @@
   </div>
 </header>
 <div class="marco portada" id="contenido">
-  <section class="seccion portada__cab portada__cab--ancha">
-    <h1>Estudiantes que quieren <em>aprender mejor con IA</em>.</h1>
+  <section class="seccion retrato">
+    <img class="retrato__alas" src="/assets/brand/simbolo-mono-blanco.svg" alt="" width="760" height="760">
+    <div class="retrato__txt">
+      <p>Quién está detrás</p>
+      <h1>Hugo Torres</h1>
+      <p class="retrato__rol">Founder &amp; Lead. Ingeniero de la Energía por la UPM.</p>
+      <div class="botones"><a class="boton" href="https://www.linkedin.com/in/hugotorresorejudo/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn de Hugo</a><a class="boton boton--linea" href="mailto:htorresorejudo@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Escribirle</a></div>
+    </div>
+    <img class="retrato__foto" src="/assets/equipo/hugo-torres.webp" alt="Hugo Torres" width="900" height="953">
+    <ul class="retrato__hace"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Coordina el proyecto</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l2 2 3.4-3.8"/></svg>Revisa lo que se publica</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19zM14 7l3 3"/></svg>Diseña web y recursos</li></ul>
+  </section>
+
+  <section class="seccion manifiesto">
+    <h2>Somos estudiantes que quieren <em>aprender mejor con IA</em>.</h2>
     <p>Una comunidad independiente, nacida en el Máster en Ingeniería de la Energía de la UPM.</p>
   </section>
 
-  <section class="seccion puertas" aria-label="Quién está detrás">
-    <div class="puerta puerta--navy puerta--hugo">
-      <div class="puerta__txt"><small>Quién está detrás</small><h2>Hugo Torres</h2><span>Founder &amp; Lead. Ingeniero de la Energía por la UPM.</span></div>
-      <div class="puerta__botones">
-        <a class="puerta__ir" href="https://www.linkedin.com/in/hugotorresorejudo/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn de Hugo</a>
-        <a class="puerta__ir puerta__ir--linea" href="mailto:htorresorejudo@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Escribirle</a>
-      </div>
-      <img class="puerta__marca" src="/assets/brand/simbolo-negativo.svg" alt="" width="330" height="330">
-    </div>
-    <div class="puerta puerta--sky">
-      <blockquote class="frase"><p>La IA es una herramienta muy potente y es crucial aprender a sacarle todo su potencial de forma colectiva.</p></blockquote>
-      <ul class="tareas">
-        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><b>Coordina</b><span>el proyecto</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l2 2 3.4-3.8"/></svg><b>Revisa</b><span>lo que se publica</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19zM14 7l3 3"/></svg><b>Diseña</b><span>web y recursos</span></li>
-      </ul>
-    </div>
+  <section class="seccion trio" aria-label="Quién hace qué" data-activo="est">
+    <article data-actor="est"><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.5 9 2.5 12 0v-5.500M22 9v6"/></svg><b>Estudiantes</b></button><p>Escriben apuntes y ejercicios, programan simulaciones y firman lo que hacen.</p></article>
+    <article data-actor="ia"><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg><b>IA</b></button><p>Propone preguntas, redacta borradores y ayuda a comprobar cálculos. No publica nada por su cuenta.</p></article>
+    <article data-actor="pro"><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21l4-5 4 5M7 12l3-3 2 2 4-4"/></svg><b>Profesores</b></button><p>Revisan el material de su asignatura y prueban con nosotros ideas con IA en clase.</p></article>
   </section>
 
-  <section class="seccion proceso" aria-labelledby="red-h">
-    <div class="proceso__guia">
-      <h2 id="red-h">Quién <em>hace qué</em>.</h2>
-      <p>El Lab junta a tres. Toca cada uno para ver qué pone.</p>
-      <div class="actores">
-        <article data-actor="est"><h3>Crean el material</h3><p>Escriben apuntes y ejercicios, programan simulaciones y cuentan qué les ha servido.</p><p class="actores__nota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Firman lo que hacen.</p></article>
-        <article data-actor="pro"><h3>Aportan el criterio</h3><p>Revisan el material de su asignatura y prueban con nosotros ideas con IA en clase.</p><p class="actores__nota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Miden con nosotros si ayuda.</p></article>
-        <article data-actor="ia"><h3>Acelera el trabajo</h3><p>Propone preguntas, redacta borradores y ayuda a comprobar cálculos.</p><p class="actores__nota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>No publica nada por su cuenta.</p></article>
-      </div>
-    </div>
-    <div class="red" data-activo="est">
-      <svg class="red__lineas" viewBox="0 0 400 360" aria-hidden="true"><path class="red__aro" d="M200 62L342 286H58Z"/><path data-l="est" d="M200 212V62"/><path data-l="pro" d="M200 212L342 286"/><path data-l="ia" d="M200 212L58 286"/></svg>
-      <span class="red__centro" aria-hidden="true"><img src="/assets/brand/simbolo-negativo.svg" alt="" width="46" height="46"></span>
-      <button type="button" class="nodo nodo--est" data-actor="est"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.5 9 2.5 12 0v-5.500M22 9v6"/></svg><b>Estudiantes</b></button>
-      <button type="button" class="nodo nodo--pro" data-actor="pro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21l4-5 4 5M7 12l3-3 2 2 4-4"/></svg><b>Profesores</b></button>
-      <button type="button" class="nodo nodo--ia" data-actor="ia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg><b>IA</b></button>
-    </div>
-  </section>
-
-  <section class="seccion reglas" aria-labelledby="reg-h">
-    <div class="reglas__cab"><h2 id="reg-h">Lo que <em>no negociamos</em>.</h2><p id="reg-msg" aria-live="polite">Cuatro reglas para todo lo que publicamos.</p></div>
-    <ul class="reglas__lista">
+  <section class="seccion ajustes" aria-labelledby="reg-h">
+    <div class="ajustes__cab"><h2 id="reg-h">Lo que <em>no negociamos</em>.</h2><p id="reg-msg" aria-live="polite">Cuatro reglas para todo lo que publicamos.</p></div>
+    <ul>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/></svg><h3>Rigor</h3><p>Si no se puede comprobar, no se publica.</p></li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 7.7-1.500M12 15v2.5"/></svg><h3>Abierto</h3><p>Gratis y sin registro.</p></li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg><h3>Transparente</h3><p>Decimos qué está hecho con IA.</p></li>
@@ -91,10 +71,9 @@
     </ul>
   </section>
 
-  <section class="seccion cierre">
-    <h2>Este equipo tiene sitio para ti.</h2>
-    <div class="cierre__ir"><a class="puerta__ir" href="/participa/">Únete al Lab <span aria-hidden="true">→</span></a><a class="puerta__ir puerta__ir--linea" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn del Lab</a></div>
-    <img src="/assets/brand/simbolo-mono-blanco.svg" alt="" width="420" height="420">
+  <section class="seccion voz">
+    <blockquote><p>La IA es una herramienta muy potente y es crucial aprender a sacarle todo su potencial de forma colectiva.</p><cite>Hugo Torres</cite></blockquote>
+    <div class="botones"><a class="boton" href="/participa/">Únete al Lab <span aria-hidden="true">→</span></a><a class="boton boton--linea" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn del Lab</a></div>
   </section>
 </div>
 <footer class="pie">

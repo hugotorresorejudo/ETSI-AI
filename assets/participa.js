@@ -1,42 +1,33 @@
-/* Participa: monta el mensaje según el perfil y lo abre en el correo. No envía ni guarda nada. */
+/* Participa: la frase con huecos se convierte en un mensaje y se abre en el correo. No envía ni guarda nada. */
 (function () {
   const form = document.getElementById('monta');
   if (!form) return;
-  document.documentElement.classList.add('js');
   const $ = id => document.getElementById(id);
-  const grupos = form.querySelectorAll('[data-de]'), nota = $('c-nota'), avisoNota = nota.textContent;
-  const QUIERO = {
-    'Apuntes y ejercicios': 'hacer apuntes y ejercicios', 'Simulaciones': 'programar simulaciones',
-    'Prompts y skills de IA': 'crear prompts y skills de IA', 'Comunicación y eventos': 'ayudar con comunicación y eventos',
-    'Probar una idea en clase': 'probar una idea con IA en clase', 'Revisar material de mi asignatura': 'revisar material de mi asignatura',
-    'Dar una charla': 'dar una charla'
-  };
+  const campo = form.elements, nota = $('c-nota'), avisoNota = nota.textContent;
+  let texto;
 
   function pinta() {
-    const d = new FormData(form), perfil = d.get('perfil'), que = d.get(perfil);
-    const nombre = d.get('nombre').trim(), donde = d.get('donde').trim();
-    grupos.forEach(g => { g.hidden = g.dataset.de !== perfil; });
-    const quien = perfil === 'profesor' ? `Doy clase${donde ? ` de ${donde}` : ''}` : `Estudio${donde ? ` ${donde}` : ' ingeniería'}`;
-    const asunto = `${perfil === 'profesor' ? 'Profesor' : 'Estudiante'} | ${que}`;
-    const texto = `Hola, Hugo:\n\n${nombre ? `Soy ${nombre}. ` : ''}${quien} y me gustaría ${QUIERO[que]} en ETSI-AI Open Lab.\n\n¿Por dónde empiezo?${nombre ? `\n\n${nombre}` : ''}`;
-    $('c-asunto').textContent = asunto;
-    $('c-texto').textContent = texto;
-    $('c-mail').href = `mailto:htorresorejudo@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto.replace(/\n/g, '\r\n'))}`;
+    const profe = campo.perfil.value === 'profesor', que = campo[campo.perfil.value].value;
+    const nombre = campo.nombre.value.trim(), donde = campo.donde.value.trim();
+    form.querySelectorAll('[data-de]').forEach(s => { s.hidden = s.dataset.de !== campo.perfil.value; });
+    $('m-verbo').textContent = profe ? 'Doy clase de' : 'Estudio';
+    campo.donde.placeholder = profe ? 'tu asignatura' : 'tu titulación';
+    texto = `Hola, Hugo:\n\nSoy ${campo.perfil.value}${nombre ? `, me llamo ${nombre}` : ''} y me gustaría ${que} en ETSI-AI Open Lab.${donde ? ` ${$('m-verbo').textContent} ${donde}.` : ''}\n\n¿Por dónde empiezo?`;
+    $('c-mail').href = `mailto:htorresorejudo@gmail.com?subject=${encodeURIComponent('Quiero participar en el Lab')}&body=${encodeURIComponent(texto.replace(/\n/g, '\r\n'))}`;
     $('d-nombre').textContent = nombre || 'Tu nombre';
-    $('d-que').textContent = que;
+    $('d-que').textContent = que[0].toUpperCase() + que.slice(1);
     nota.textContent = avisoNota;
   }
-  function perfil(p) { form.elements.perfil.value = p; pinta(); }
 
   form.addEventListener('input', pinta);
   form.addEventListener('submit', e => e.preventDefault());
-  document.querySelectorAll('a[data-perfil]').forEach(a => a.addEventListener('click', () => perfil(a.dataset.perfil)));
   $('c-copia').hidden = false;
   $('c-copia').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText($('c-texto').textContent);
+      await navigator.clipboard.writeText(texto);
       nota.textContent = 'Copiado. Pégalo donde quieras.';
-    } catch { nota.textContent = 'No se ha podido copiar. Selecciona el texto a mano.'; }
+    } catch { nota.textContent = 'No se ha podido copiar. Usa el botón de correo.'; }
   });
-  if (location.hash === '#profesores') perfil('profesor'); else pinta();
+  if (location.hash === '#profesores') campo.perfil.value = 'profesor';
+  pinta();
 })();

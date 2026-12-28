@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css?v=20261228b">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261228c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,54 +38,21 @@
   </div>
 </header>
 <div class="marco portada" id="contenido">
-  <section class="seccion portada__cab">
-    <h1>El Lab es de quien <em>lo construye</em>.</h1>
-    <p>Elige tu perfil, dinos qué te apetece hacer y te dejamos el mensaje escrito.</p>
-  </section>
-
-  <section class="seccion puertas" aria-label="Elige tu perfil">
-    <a class="puerta puerta--navy" href="#colabora" data-perfil="estudiante">
-      <span class="puerta__txt"><strong>Soy estudiante</strong><span>Crea material con nosotros y fírmalo con tu nombre.</span></span>
-      <span class="puerta__ir">Quiero colaborar <span aria-hidden="true">→</span></span>
-      <span class="puerta__hojas" aria-hidden="true"><img src="/assets/portada/biblioteca-2.webp" width="620" height="713" alt=""><img src="/assets/portada/biblioteca-1.webp" width="620" height="713" alt=""></span>
-    </a>
-    <a class="puerta puerta--sky" id="profesores" href="#colabora" data-perfil="profesor">
-      <span class="puerta__txt"><strong>Soy profesor</strong><span>Prueba una idea con IA en tu asignatura y medimos si ayuda.</span></span>
-      <span class="puerta__ir">Tengo una idea <span aria-hidden="true">→</span></span>
-      <svg class="puerta__dib puerta__dib--aula" viewBox="0 0 300 260" aria-hidden="true"><rect x="30" y="16" width="250" height="150" fill="#fff"/><rect x="30" y="16" width="250" height="150" fill="none" stroke="#0B2545" stroke-width="8"/><g fill="none" stroke="#0B2545" stroke-width="4" stroke-linecap="round"><path d="M62 60h74M62 82h52"/></g><path d="M206 44Q210 84 250 88Q210 92 206 132Q202 92 162 88Q202 84 206 44Z" fill="#00A8E8"/><g fill="#0B2545"><circle cx="70" cy="206" r="22"/><path d="M28 270c0-30 18-42 42-42s42 12 42 42z"/><circle cx="160" cy="212" r="22"/><path d="M118 276c0-30 18-42 42-42s42 12 42 42z"/><circle cx="250" cy="206" r="22"/><path d="M208 270c0-30 18-42 42-42s42 12 42 42z"/><path d="M188 256l14-62" stroke="#0B2545" stroke-width="14" stroke-linecap="round"/></g></svg>
-    </a>
-  </section>
-
-  <section class="seccion proceso" id="colabora" aria-labelledby="col-h">
-    <form class="proceso__guia monta" id="monta">
-      <h2 id="col-h">Prepara <em>tu mensaje</em>.</h2>
-      <fieldset class="monta__perfil"><legend>Soy</legend>
-        <label><input type="radio" name="perfil" value="estudiante" checked><span>Estudiante</span></label>
-        <label><input type="radio" name="perfil" value="profesor"><span>Profesor</span></label>
-      </fieldset>
-      <fieldset class="monta__op" data-de="estudiante"><legend>Me gustaría</legend>
-          <label><input type="radio" name="estudiante" value="Apuntes y ejercicios" checked><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Apuntes y ejercicios</span></label>
-          <label><input type="radio" name="estudiante" value="Simulaciones"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M6 13c2-6 4-6 6-2.500s4 2.5 6-2.5"/></svg>Simulaciones</span></label>
-          <label><input type="radio" name="estudiante" value="Prompts y skills de IA"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg>Prompts y skills de IA</span></label>
-          <label><input type="radio" name="estudiante" value="Comunicación y eventos"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v5h4l8 4V6l-8 4zM19 9.500c1 1.5 1 4 0 5.5"/></svg>Comunicación y eventos</span></label>
-      </fieldset>
-      <fieldset class="monta__op" data-de="profesor"><legend>Me gustaría</legend>
-          <label><input type="radio" name="profesor" value="Probar una idea en clase" checked><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21l4-5 4 5M7 12l3-3 2 2 4-4"/></svg>Probar una idea en clase</span></label>
-          <label><input type="radio" name="profesor" value="Revisar material de mi asignatura"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l2 2 3.4-3.8"/></svg>Revisar material de mi asignatura</span></label>
-          <label><input type="radio" name="profesor" value="Dar una charla"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H11l-5 4v-4H3zM8 10h.01M12 10h.01M16 10h.01"/></svg>Dar una charla</span></label>
-      </fieldset>
-      <div class="monta__datos">
-        <label for="m-nombre">Tu nombre<input id="m-nombre" name="nombre" autocomplete="name" maxlength="60"></label>
-        <label for="m-donde">Titulación o asignatura<input id="m-donde" name="donde" maxlength="80"></label>
-      </div>
+  <section class="seccion hueco" id="colabora">
+    <span id="profesores"></span>
+    <h1>Únete <em>completando la frase</em>.</h1>
+    <form id="monta">
+      <p>Hola, Hugo. Soy <span class="junto"><select name="perfil" aria-label="Tu perfil"><option value="estudiante">estudiante</option><option value="profesor">profesor</option></select>,</span> me llamo <input name="nombre" aria-label="Tu nombre" placeholder="tu nombre" autocomplete="name" maxlength="60"> y me gustaría <span class="junto"><select name="estudiante" data-de="estudiante" aria-label="Qué te gustaría hacer"><option>hacer apuntes y ejercicios</option><option>programar simulaciones</option><option>crear prompts y skills de IA</option><option>ayudar con comunicación y eventos</option></select><select name="profesor" data-de="profesor" aria-label="Qué te gustaría hacer"><option>probar una idea con IA en clase</option><option>revisar material de mi asignatura</option><option>dar una charla</option></select>.</span> <span id="m-verbo">Estudio</span> <span class="junto"><input name="donde" aria-label="Titulación o asignatura" placeholder="tu titulación" maxlength="80">.</span></p>
     </form>
-    <div class="mesa carta">
-      <div class="hoja">
-        <div class="hoja__cab"><b id="c-asunto">Quiero participar en el Lab</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div>
-        <p id="c-texto">Hola, Hugo: me gustaría participar en ETSI-AI Open Lab. ¿Por dónde empiezo?</p>
-      </div>
-      <div class="carta__ir"><a class="puerta__ir" id="c-mail" href="mailto:htorresorejudo@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Enviar por correo</a><button type="button" class="puerta__ir puerta__ir--linea" id="c-copia" hidden>Copiar texto</button></div>
-      <p class="carta__nota" id="c-nota" aria-live="polite">Se abre en tu correo. La web no guarda nada.</p>
+    <div class="botones"><a class="boton" id="c-mail" href="mailto:htorresorejudo@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Enviar por correo</a><button type="button" class="boton boton--linea" id="c-copia" hidden>Copiar el mensaje</button></div>
+    <p class="hueco__nota" id="c-nota" aria-live="polite">Se abre en tu correo, listo para enviar. La web no guarda nada.</p>
+  </section>
+
+  <section class="seccion premio" aria-labelledby="pre-h">
+    <div class="diploma" aria-label="Ejemplo de certificado"><img src="/assets/brand/logo-horizontal-color.svg" alt="" width="109" height="34"><small>Certificado de colaboración</small><b id="d-nombre">Tu nombre</b><span id="d-que">Hacer apuntes y ejercicios</span><i>Ejemplo</i></div>
+    <div>
+      <h2 id="pre-h">Lo que te llevas.</h2>
+      <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19zM14 7l3 3"/></svg>Tu nombre en cada recurso que firmes</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Un certificado con tu rol y tu aportación</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>Difusión en LinkedIn, si quieres</li></ul>
     </div>
   </section>
 
@@ -99,14 +66,6 @@
     </ol>
   </section>
 
-  <section class="seccion premio" aria-labelledby="pre-h">
-    <div class="premio__txt">
-      <h2 id="pre-h">Lo que te llevas.</h2>
-      <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19zM14 7l3 3"/></svg>Tu nombre en cada recurso que firmes</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Un certificado con tu rol y tu aportación</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>Difusión en LinkedIn, si quieres</li></ul>
-    </div>
-    <div class="diploma" aria-label="Ejemplo de certificado"><img src="/assets/brand/logo-horizontal-color.svg" alt="" width="109" height="34"><small>Certificado de colaboración</small><b id="d-nombre">Tu nombre</b><span id="d-que">Apuntes y ejercicios</span><i>Ejemplo</i></div>
-  </section>
-
   <section class="seccion faq" aria-label="Preguntas frecuentes">
     <details><summary>¿Necesito saber programar?</summary><p>No. Solo ayuda si quieres hacer simulaciones.</p></details>
     <details><summary>¿Cuánto tiempo tengo que dedicar?</summary><p>El que puedas. Un solo recurso bien hecho ya cuenta.</p></details>
@@ -114,10 +73,9 @@
     <details><summary>¿Cuesta algo?</summary><p>No. Ni usar los recursos ni colaborar.</p></details>
   </section>
 
-  <section class="seccion cierre">
-    <h2>¿Prefieres escribirnos por redes?</h2>
-    <div class="cierre__ir"><a class="puerta__ir" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn</a><a class="puerta__ir puerta__ir--linea" href="https://www.instagram.com/etsi.ai/" target="_blank" rel="noopener">Instagram @etsi.ai</a></div>
-    <img src="/assets/brand/simbolo-mono-blanco.svg" alt="" width="420" height="420">
+  <section class="seccion fila-final">
+    <h2>¿Prefieres redes?</h2>
+    <div class="botones"><a class="boton" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.9 2.5 4.9 5.9V21h-4v-5.2c0-1.4-.1-3-2-3s-2.5 1.4-2.5 2.9V21h-4z"/></svg>LinkedIn</a><a class="boton boton--linea" href="https://www.instagram.com/etsi.ai/" target="_blank" rel="noopener">Instagram @etsi.ai</a></div>
   </section>
 </div>
 <footer class="pie">

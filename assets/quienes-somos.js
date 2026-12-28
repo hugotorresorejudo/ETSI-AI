@@ -1,20 +1,21 @@
-/* Quiénes somos: diagrama de quién hace qué y las cuatro reglas, que no se pueden apagar. */
+/* Quiénes somos: quién hace qué (crece el círculo que tocas) y las cuatro reglas, que no se pueden apagar. */
 (function () {
-  const red = document.querySelector('.red');
-  if (!red) return;
+  const trio = document.querySelector('.trio');
+  if (!trio) return;
   document.documentElement.classList.add('js');
-  const nodos = red.querySelectorAll('.nodo'), fichas = document.querySelectorAll('.actores article');
-  function elige(a) {
-    red.dataset.activo = a;
-    nodos.forEach(n => n.setAttribute('aria-pressed', n.dataset.actor === a));
-    fichas.forEach(f => f.classList.toggle('activa', f.dataset.actor === a));
+  const fichas = trio.querySelectorAll('article');
+  function elige(ficha) {
+    fichas.forEach(f => {
+      f.classList.toggle('activa', f === ficha);
+      f.querySelector('button').setAttribute('aria-expanded', f === ficha);
+    });
   }
-  nodos.forEach(n => n.addEventListener('click', () => elige(n.dataset.actor)));
-  elige('est');
+  fichas.forEach(f => f.querySelector('button').addEventListener('click', () => elige(f)));
+  elige(fichas[0]);
 
   const msg = document.getElementById('reg-msg');
   msg.textContent = 'Intenta apagar alguna.';
-  document.querySelectorAll('.reglas__lista li').forEach(li => {
+  document.querySelectorAll('.ajustes li').forEach(li => {
     const regla = li.querySelector('h3').textContent, b = document.createElement('button');
     b.type = 'button';
     b.className = 'interruptor';
