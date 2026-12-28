@@ -571,6 +571,202 @@
      "kb": 164
     },
     {
+     "cat": "resueltos",
+     "titulo": "Reto 1.1. Potencia media",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.1-potencia-media.pdf",
+     "paginas": 2,
+     "kb": 49
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 1.2. Capacidad de la batería",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.2-capacidad-de-la-bateria.pdf",
+     "paginas": 2,
+     "kb": 58
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 1.3. Montaje del banco",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.3-montaje-del-banco.pdf",
+     "paginas": 3,
+     "kb": 53
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 1.4. Energía y capacidad total",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.4-energia-y-capacidad-total.pdf",
+     "paginas": 2,
+     "kb": 44
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 1.5. Celdas y corriente máxima",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.5-celdas-y-corriente-maxima.pdf",
+     "paginas": 3,
+     "kb": 54
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 1.6. Examen de almacenamiento",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-1.6-examen-de-almacenamiento.pdf",
+     "paginas": 3,
+     "kb": 64
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.1. Potencias del convertidor",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.1-potencias-del-convertidor.pdf",
+     "paginas": 2,
+     "kb": 57
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.2. Panel con resistencia",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.2-panel-con-resistencia.pdf",
+     "paginas": 2,
+     "kb": 32
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.3. Panel con carga de corriente",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.3-panel-con-carga-de-corriente.pdf",
+     "paginas": 2,
+     "kb": 32
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.4. Panel con batería",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.4-panel-con-bateria.pdf",
+     "paginas": 2,
+     "kb": 32
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.5. Panel con convertidor",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.5-panel-con-convertidor.pdf",
+     "paginas": 3,
+     "kb": 60
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 2.6. Examen de panel",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-2.6-examen-de-panel.pdf",
+     "paginas": 3,
+     "kb": 52
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 3.1. Tensiones armónicas",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-3.1-tensiones-armonicas.pdf",
+     "paginas": 2,
+     "kb": 60
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 3.2. Corrientes y potencia",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-3.2-corrientes-y-potencia.pdf",
+     "paginas": 2,
+     "kb": 67
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 3.3. Factores de potencia",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-3.3-factores-de-potencia.pdf",
+     "paginas": 2,
+     "kb": 51
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 3.4. Onda cuadrada completa",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-3.4-onda-cuadrada-completa.pdf",
+     "paginas": 3,
+     "kb": 80
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Reto 3.5. Examen de inversor",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-3.5-examen-de-inversor.pdf",
+     "paginas": 3,
+     "kb": 80
+    },
+    {
+     "cat": "resueltos",
+     "titulo": "Simulacro de examen: tres ejercicios, 3 + 3 + 4 puntos",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/resueltos/pec2/geee-pec2-simulacro.pdf",
+     "paginas": 7,
+     "kb": 95
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 1. El ejercicio de clase: banco de baterías, panel calcado de enero 2024 y rectificador con R y C",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-01.pdf",
+     "paginas": 5,
+     "kb": 90
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 2. Dron con batería o supercondensadores, panel con carga R y rectificador con cuatro armónicos",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-02.pdf",
+     "paginas": 5,
+     "kb": 82
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 3. Cuestiones de baterías, panel con batería directa e interpretación de ondas",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-03.pdf",
+     "paginas": 5,
+     "kb": 78
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 4. Banco para instalación aislada, panel con carga de corriente e inversor de onda cuadrada",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-04.pdf",
+     "paginas": 5,
+     "kb": 99
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 5. Batería frente a supercondensadores, panel con convertidor y rectificador con R y C",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-05.pdf",
+     "paginas": 5,
+     "kb": 88
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 6. Curva de descarga, punto de máxima potencia y cadena rectificador, inversor y filtro",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-06.pdf",
+     "paginas": 5,
+     "kb": 97
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 7. Híbrido batería y supercondensadores, panel con cuatro puntos y rectificador con L en serie",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-07.pdf",
+     "paginas": 5,
+     "kb": 85
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 8. Estado de carga del banco, panel con carga variable e inversor cuasi-cuadrado",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-08.pdf",
+     "paginas": 5,
+     "kb": 80
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 9. Una instalación encadenada: banco, panel y carga desde la red",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-09.pdf",
+     "paginas": 5,
+     "kb": 92
+    },
+    {
+     "cat": "simulacros",
+     "titulo": "Modelo 10. Calcado de la PEC2 2025 con el ejercicio de clase en serie",
+     "ruta": "asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-10.pdf",
+     "paginas": 5,
+     "kb": 85
+    },
+    {
      "cat": "cuestionarios",
      "titulo": "Test 1: Fourier, filtros, convertidores y control (30 preguntas)",
      "ruta": "asignaturas/gestion-electronica-energia-electrica/cuestionarios/geee-cuestionario-01-test-1-fourier-filtros-convertidores-y-control-30-preguntas.pdf",
@@ -2699,6 +2895,50 @@
      "kb": 51
     }
    ]
+  }
+ ],
+ "interactivos": [
+  {
+   "tipo": "tests",
+   "clave": "ES",
+   "titulo": "Energy Storage",
+   "desc": "117 preguntas en 2 tests",
+   "url": "/tests/energy-storage/"
+  },
+  {
+   "tipo": "tests",
+   "clave": "TAER",
+   "titulo": "Energía Solar de Concentración (CSP)",
+   "desc": "215 preguntas en 5 tests",
+   "url": "/tests/csp/"
+  },
+  {
+   "tipo": "tests",
+   "clave": "IMP",
+   "titulo": "Impactos Medioambientales",
+   "desc": "262 preguntas en 7 bloques y 5 exámenes",
+   "url": "/tests/impactos-medioambientales/"
+  },
+  {
+   "tipo": "tests",
+   "clave": "GEEE",
+   "titulo": "GEEE PEC2",
+   "desc": "217 preguntas en 5 tests",
+   "url": "/tests/geee-pec2/"
+  },
+  {
+   "tipo": "simulaciones",
+   "clave": "GEEE",
+   "titulo": "Entrenador de Bode",
+   "desc": "Diagrama de Bode con los ejemplos del temario",
+   "url": "/simulaciones/bode/"
+  },
+  {
+   "tipo": "simulaciones",
+   "clave": "GEEE",
+   "titulo": "Estación Solar ETSI",
+   "desc": "17 retos de la PEC2 y simulacro completo",
+   "url": "/simulaciones/geee-pec2/"
   }
  ]
 }
