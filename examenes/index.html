@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261228f">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,9 +38,20 @@
   </div>
 </header>
 <div class="marco compacta" id="contenido">
-  <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Banco de Exámenes</span></nav>
-  <section class="seccion" id="banco">
-    <div class="cab"><p class="etq">Banco de Exámenes</p><h1>Practica con <em>exámenes</em>.</h1><p>Elige asignatura y abre el examen que quieras. Los apuntes y el resto del material están en la <a href="/recursos/">Biblioteca Virtual</a>.</p></div>
+  <section class="seccion mesa-examen">
+    <div class="mesa-examen__txt">
+      <h1>Practica con <em>exámenes</em>.</h1>
+      <p>Modelos originales del Lab, con el formato de cada asignatura. Toca una hoja para abrirla.</p>
+      <div class="botones"><a class="boton boton--cielo" href="#banco">Elegir asignatura</a><a class="boton boton--linea" href="/recursos/">Ver apuntes</a></div>
+    </div>
+    <div class="mesa-examen__hojas">
+      <a href="/asignaturas/economia-energia/simulacros/eco-modelo-3-enero-2027-con-solucion.pdf" target="_blank" rel="noopener" aria-label="Abrir Economía de la Energía, Modelo 3 (PDF)" title="Economía de la Energía, Modelo 3"><img src="/assets/examenes/economia.webp" width="760" height="1075" alt=""></a>
+      <a href="/asignaturas/tecnologia-electrica-y-redes/simulacros/ter-modelo-2-enero-2027-con-solucion.pdf" target="_blank" rel="noopener" aria-label="Abrir Tecnología Eléctrica y Redes, Modelo 2 (PDF)" title="Tecnología Eléctrica y Redes, Modelo 2"><img src="/assets/examenes/electricidad.webp" width="760" height="1075" alt=""></a>
+      <a href="/asignaturas/gestion-electronica-energia-electrica/modelos-pec2/geee-pec2-modelo-08.pdf" target="_blank" rel="noopener" aria-label="Abrir Gestión Electrónica de la Energía Eléctrica, Modelo 8 (PDF)" title="Gestión Electrónica de la Energía Eléctrica, Modelo 8"><img src="/assets/examenes/gestion.webp" width="760" height="1075" alt=""></a>
+    </div>
+  </section>
+
+  <section class="seccion" id="banco" aria-label="Buscar exámenes">
     <form class="exa" id="exa" role="search" aria-label="Filtrar exámenes">
       <div class="exa__donde">
         <label>Universidad<select name="universidad"></select></label>

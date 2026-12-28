@@ -3,7 +3,7 @@
    Va en <head> sin defer para que las secciones no aparezcan un instante antes de plegarse. */
 (function () {
   const EXAMEN = ['simulacros', 'modelos-pec2']; // se abren en el Banco de Exámenes
-  const banco = '/examenes/?asignatura=' + location.pathname.split('/')[2];
+  const banco = '/examenes/?asignatura=' + location.pathname.split('/')[2] + '#banco';
   if (EXAMEN.includes(location.hash.slice(1))) location.replace(banco);
   const ICONO = {
     guia: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14',
