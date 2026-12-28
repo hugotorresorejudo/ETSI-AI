@@ -41,11 +41,12 @@ Material de estudio no oficial: contrasta siempre con los apuntes de la asignatu
 - Las cifras de los dos botones grandes van escritas en `index.html`. `node --test tools/test-portada.mjs` avisa si dejan de coincidir con `catalogo.json` y `examenes.json`.
 - El recorrido «Cómo funcionamos» está en `assets/portada.js`.
 
-## Quiénes somos, Metodología y Participa
+## Quiénes somos, Propósito, Metodología y Participa
 
 Comparten identidad con la portada, pero cada una tiene su propia composición y su script:
 
 - `assets/quienes-somos.js`: círculos de quién hace qué y las cuatro reglas.
+- `assets/proposito.js`: dos maneras de usar la IA, que cambian el color de la cabecera.
 - `assets/metodologia.js`: comparador de borrador y versión publicada, y juego «¿Tú lo publicarías?». Los ejemplos están en `CASOS`.
 - `assets/participa.js`: convierte la frase con huecos en un mensaje y lo abre en el correo. No envía ni guarda datos. `/participa/#profesores` entra con el perfil de profesor.
 
