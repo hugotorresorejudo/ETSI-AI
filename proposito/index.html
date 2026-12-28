@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261228d">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -37,66 +37,52 @@
     <details class="menu"><summary>Menú</summary><nav aria-label="Principal (móvil)"><a href="/">Inicio</a><a href="/quienes-somos/">Quiénes somos</a><a href="/proposito/" aria-current="page">Propósito</a><a href="/recursos/">Recursos</a><a href="/examenes/">Exámenes</a><a href="/metodologia/">Metodología</a><a href="/participa/">Participa</a><a href="/participa/">Únete a la comunidad</a></nav></details>
   </div>
 </header>
-<div class="marco" id="contenido">
-  <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Propósito y acciones</span></nav>
-  <section class="seccion lema">
-    <p class="etq" style="font-size:12px;letter-spacing:.14em">Propósito</p>
-    <p>Que cada ingeniero salga sabiendo <em>usar bien la IA</em>.</p>
-    <small>Acercamos la inteligencia artificial a estudiantes y docentes para capacitarse, colaborar y compartir conocimiento abierto, con rigor técnico y criterio práctico.</small>
-  </section>
-
-  <section class="seccion">
-    <div class="texto">
-      <h2>El <em>problema</em></h2>
-      <div class="cuerpo">
-        <p>La IA resuelve en segundos un ejercicio que antes llevaba una tarde. Bien usada, multiplica lo que aprendes. Mal usada, te da la respuesta y te deja sin entenderla.</p>
-        <p class="sec">Las universidades todavía están decidiendo cómo integrarla. Mientras tanto, cada estudiante improvisa. Nosotros preferimos aprender juntos, con método, y medir si de verdad ayuda.</p>
+<div class="marco portada" id="contenido">
+  <section class="seccion giro" data-modo="copiar">
+    <h1>Que cada ingeniero salga sabiendo <em>usar bien la IA</em>.</h1>
+    <div class="giro__caja">
+      <div class="giro__modos">
+        <button type="button" data-modo="copiar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Pedirle la respuesta</button>
+        <button type="button" data-modo="aprender"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Aprender con ella</button>
+      </div>
+      <div class="giro__chats">
+        <div class="chat" data-de="copiar"><p class="chat__yo">Resuélveme este ejercicio.</p><p class="chat__ia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg>Aquí tienes la solución completa.</p><p class="chat__fin">Tienes la respuesta, pero no sabes de dónde sale.</p></div>
+        <div class="chat" data-de="aprender"><p class="chat__yo">Este es mi resultado. ¿Qué compruebo antes de darlo por bueno?</p><p class="chat__ia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg>Las unidades, el orden de magnitud y la fuente del dato. ¿Qué unidades te salen?</p><p class="chat__fin">Lo resuelves tú y lo entiendes.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="seccion">
-    <div class="cab"><p class="etq">Acciones</p><h2>Lo que hacemos para <em>conseguirlo</em>.</h2><p>Cada línea de trabajo indica en qué punto está.</p></div>
-    <div class="celdas celdas--2">
-      <div id="repositorio"><span class="estado estado--ok">Disponible</span><h3>Repositorio de estudio</h3><p>El material de cada asignatura en un solo sitio, elaborado con IA a partir de sus contenidos.</p><ul><li>Guía de estudio y hoja de ruta</li><li>Apuntes, formularios y chuletas</li><li>Ejercicios resueltos y simulacros originales</li><li>Tests con corrección y explicación</li></ul><a class="mas" href="/recursos/">Ver recursos</a></div>
-      <div id="simulaciones"><span class="estado estado--ok">Disponible</span><h3>Simulaciones interactivas</h3><p>Modelos visuales que se ejecutan en el navegador para entender un fenómeno moviendo sus parámetros.</p><ul><li>Diagrama de Bode interactivo (GEEE)</li><li>Estación Solar ETSI: laboratorio de GEEE PEC2 con 17 retos</li><li>Mercados, ciclos y sistemas eléctricos</li><li>Validadas contra resultados de referencia</li></ul><a class="mas" href="/#herramientas">Abrir simulaciones</a></div>
-      <div id="skills"><span class="estado">En preparación</span><h3>AI Skills y uso responsable</h3><p>Métodos para que la IA trabaje como un ingeniero: plantear, comprobar y verificar.</p><ul><li>Prompts sistemáticos para problemas de ingeniería</li><li>Skills de Claude y herramientas en Python</li><li>Guía de uso responsable de la IA en la carrera</li></ul><a class="mas" href="/uso-responsable-ia/">Leer la guía</a></div>
-      <div id="comunidad"><span class="estado">Próximamente</span><h3>Talleres y charlas</h3><p>Aprender en persona, con gente que está en lo mismo.</p><ul><li>Talleres prácticos de IA aplicada a la ingeniería</li><li>Charlas informales entre alumnos y profesores</li><li>Al menos un evento sobre IA en la UPM este curso</li></ul></div>
-      <div id="impacto"><span class="estado">En preparación</span><h3>Medición de impacto</h3><p>Comprobar con datos si lo que hacemos ayuda a aprender.</p><ul><li>Encuestas breves y anónimas, sin datos personales</li><li>Pilotos con profesores y seguimiento educativo</li><li>Resultados publicados en abierto</li></ul></div>
-      <div><span class="estado estado--ok">Siempre</span><h3>Contarlo en abierto</h3><p>Lo que funciona, lo que no y los errores que cometemos por el camino.</p><ul><li>Publicaciones en LinkedIn e Instagram</li><li>Casos y entrevistas en esta web</li></ul><a class="mas" href="/novedades/">Ver novedades</a></div>
+  <section class="seccion tablero" aria-labelledby="tab-h">
+    <h2 id="tab-h">En qué <em>estamos</em>.</h2>
+    <div class="tablero__cols">
+      <div class="tablero__col tablero__col--ok"><h3>Disponible</h3><ul><li><a href="/recursos/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><b>Biblioteca y exámenes</b><span>Apuntes, ejercicios y modelos de examen.</span></a></li><li><a href="/tests/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M6 13c2-6 4-6 6-2.500s4 2.5 6-2.5"/></svg><b>Tests y simulaciones</b><span>Para practicar en el navegador.</span></a></li><li><a href="/novedades/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v5h4l8 4V6l-8 4zM19 9.500c1 1.5 1 4 0 5.5"/></svg><b>Todo en abierto</b><span>Contamos lo que funciona y lo que no.</span></a></li></ul></div>
+      <div class="tablero__col tablero__col--prep"><h3>En preparación</h3><ul><li><a href="/uso-responsable-ia/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg><b>Skills de IA</b><span>Métodos para que la IA trabaje como un ingeniero. La guía ya se puede leer.</span></a></li><li><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M10 20V9M16 20v-9M22 20V4"/></svg><b>Medir el impacto</b><span>Datos para saber si esto ayuda a aprender.</span></div></li></ul></div>
+      <div class="tablero__col tablero__col--prox"><h3>Próximamente</h3><ul><li><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H11l-5 4v-4H3zM8 10h.01M12 10h.01M16 10h.01"/></svg><b>Talleres y charlas</b><span>Aprender en persona, entre alumnos y profesores.</span></div></li></ul></div>
     </div>
   </section>
 
-  <section class="seccion">
-    <div class="cab"><p class="etq">Objetivos 2026–27</p><h2>Qué queremos <em>conseguir este curso</em>.</h2><p>Metas concretas para saber si vamos bien. Las revisaremos en público al final del curso.</p></div>
-    <div class="celdas celdas--4">
-      <div><h3>Cubrir el semestre</h3><p>Material de las diez asignaturas del primer semestre del máster.</p></div>
-      <div><h3>Llegar a más escuelas</h3><p>Abrir el Lab a otros grados, másteres y escuelas.</p></div>
-      <div><h3>Encontrarnos</h3><p>Charlas informales periódicas y al menos un evento sobre IA en la UPM.</p></div>
-      <div><h3>Probar en clase</h3><p>Primeros pilotos con profesores, con seguimiento de resultados.</p></div>
+  <section class="seccion escalera" aria-labelledby="esc-h">
+    <h2 id="esc-h">Cómo vamos a <em>crecer</em>.</h2>
+    <ol>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><h3>Biblioteca</h3><p>Material del máster para preparar los exámenes de enero.</p></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.5 9 2.5 12 0v-5.500M22 9v6"/></svg><h3>En clase</h3><p>Presentamos el Lab en persona y pasamos la primera encuesta.</p></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H11l-5 4v-4H3zM8 10h.01M12 10h.01M16 10h.01"/></svg><h3>Charlas y talleres</h3><p>Con al menos un evento sobre IA en la UPM.</p></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21l4-5 4 5M7 12l3-3 2 2 4-4"/></svg><h3>Con profesores</h3><p>Pilotos en asignaturas, midiendo si ayudan.</p></li>
+    </ol>
+    <p class="escalera__meta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.5 9 2.5 12 0v-5.500M22 9v6"/></svg>Y después, otros grados, másteres y escuelas.</p>
+  </section>
+
+  <section class="seccion pulso" aria-labelledby="pul-h">
+    <div class="pulso__voto">
+      <h2 id="pul-h">¿Te ha servido el material?</h2>
+      <div class="pulso__op">
+        <a href="mailto:htorresorejudo@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20material&amp;body=El%20material%20me%20ha%20servido%20mucho.%20Lo%20que%20m%C3%A1s%3A%20">Mucho</a><a href="mailto:htorresorejudo@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20material&amp;body=El%20material%20me%20ha%20servido%20a%20medias.%20Mejorar%C3%ADa%3A%20">A medias</a><a href="mailto:htorresorejudo@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20material&amp;body=El%20material%20me%20ha%20servido%20poco.%20Me%20ha%20faltado%3A%20">Poco</a>
+      </div>
+      <p>Se abre un correo ya empezado. Solo tienes que terminar la frase.</p>
     </div>
-  </section>
-
-  <section class="seccion">
-    <div class="cab"><p class="etq">Indicadores</p><h2>Cómo vamos a <em>medir</em> si ayuda.</h2><p>Encuestas anónimas y breves, sin datos personales. Solo preguntamos por el aprendizaje.</p></div>
-    <div class="celdas celdas--4">
-      <div><span class="ic"></span><h3>Uso</h3><p>Qué recursos se consultan y en qué momentos del curso.</p></div>
-      <div><span class="ic"></span><h3>Utilidad</h3><p>Si el material ayuda a preparar el examen, según quien lo usa.</p></div>
-      <div><span class="ic"></span><h3>Tiempo</h3><p>Cuánto tiempo de estudio ahorra o reorganiza.</p></div>
-      <div><span class="ic"></span><h3>Adopción docente</h3><p>Cuántos profesores prueban ideas con nosotros y con qué resultado.</p></div>
-    </div>
-  </section>
-
-  <section class="seccion">
-    <div class="cab"><p class="etq">Hoja de ruta</p><h2>Cómo vamos a <em>crecer</em>.</h2><p>Fases del curso 2026–27. Las fechas exactas se anunciarán en LinkedIn.</p></div>
-    <div class="ruta" style="margin-top:48px"><div><b>Fase 1</b><h3>Repositorio MIEN</h3><p>Material de las asignaturas del primer semestre para preparar los exámenes de enero.</p></div><div><b>Fase 2</b><h3>Presentación en clase</h3><p>Damos a conocer el Lab en persona y recogemos la primera encuesta de utilidad.</p></div><div><b>Fase 3</b><h3>Charlas y talleres</h3><p>Primeras charlas informales y un evento sobre IA en la UPM.</p></div><div><b>Fase 4</b><h3>Prototipos con profesores</h3><p>Pilotos en asignaturas con seguimiento educativo y repositorio de skills de IA.</p></div></div>
-  </section>
-
-  <section class="seccion cta-band">
-    <img src="/assets/brand/simbolo-mono-blanco.svg" alt="">
-    <div class="cta-band__in">
-      <h2>Ayúdanos a <em>medir</em> si funciona.</h2>
-      <div><p>Si has usado alguno de nuestros recursos, cuéntanos en dos líneas si te ha servido. Cada respuesta mejora el siguiente.</p><div class="row"><a class="pill pill--sky" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener">Enviar mi opinión</a><a class="pill pill--ghost" href="/recursos/">Ver recursos</a></div></div>
+    <div class="pulso__mide">
+      <h3>Lo que vamos a medir</h3>
+      <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg><b>Uso</b><span>Qué se consulta y cuándo</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg><b>Utilidad</b><span>Si ayuda en el examen</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>Tiempo</b><span>Cuánto estudio ahorra</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M1.5 20c0-4 3-6 6.5-6s6.500 2 6.500 6M15.500 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.500 1 4.500 2.500 4.500 5.500"/></svg><b>Docentes</b><span>Cuántos prueban ideas</span></li></ul>
     </div>
   </section>
 </div>
@@ -135,5 +121,6 @@
     </div>
   </div>
 </footer>
+<script src="/assets/proposito.js" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ test('las cifras de la portada coinciden con los datos', () => {
   assert.ok(html.includes(`${new Set(examenes.map(x => x.asignatura)).size} asignaturas | ${examenes.length} modelos`));
 });
 
-const paginas = ['tests', 'quienes-somos', 'metodologia', 'participa'].map(p => lee(`${p}/index.html`)).join('');
+const paginas = ['tests', 'quienes-somos', 'metodologia', 'participa', 'proposito'].map(p => lee(`${p}/index.html`)).join('');
 
 test('los enlaces internos de la portada y las páginas del proyecto existen', () => {
   for (const [, r] of (html + paginas).matchAll(/(?:href|src)="\/([^"?#]*)/g))
