@@ -895,16 +895,19 @@ a.sec__fila::after { transform: rotate(-45deg); }
 .fila-final h2 { font-size: clamp(26px, 3vw, 36px); }
 
 /* Quiénes somos: retrato */
-.retrato { position: relative; overflow: hidden; background: var(--sky); color: var(--navy); min-height: 610px; padding: 64px var(--pad-x) 0; display: flex; flex-direction: column; justify-content: space-between; }
-.retrato__alas { position: absolute; right: -90px; top: -60px; width: 760px; height: 760px; opacity: .22; transform: rotate(-8deg); }
+/* --hx y --hy: centro del halo, detrás de la cara, medido desde la derecha y desde abajo */
+.retrato { --hx: 269px; --hy: 400px; --hr: 510px; position: relative; overflow: hidden; background: url(/assets/brand/red-nodos.svg) left top no-repeat, radial-gradient(circle var(--hr) at right var(--hx) bottom var(--hy), #26B0E8 0%, #25ACE4 10%, #23A1D7 20%, #2091C3 30%, #1C7CAB 40%, #186691 50%, #135078 60%, #103D62 70%, #0D2F51 80%, #0B2748 90%, #0B2545 100%); color: #fff; min-height: 610px; padding: 64px var(--pad-x) 0; display: flex; flex-direction: column; justify-content: space-between; }
+.retrato__alas { position: absolute; right: -90px; top: -60px; width: 760px; height: 760px; transform: rotate(-8deg); background: linear-gradient(200deg, rgba(138,214,245,.34), rgba(0,168,232,.3) 55%, rgba(0,168,232,.12)); -webkit-mask: url(/assets/brand/simbolo-mono-blanco.svg) center / contain no-repeat; mask: url(/assets/brand/simbolo-mono-blanco.svg) center / contain no-repeat; }
 .retrato__foto { position: absolute; right: 24px; bottom: 74px; width: 490px; height: auto; }
 .retrato__txt { position: relative; z-index: 1; max-width: 600px; }
 .retrato__txt p { margin: 0; font-size: 18px; font-weight: 600; }
 .retrato h1 { margin: 14px 0 22px; font: 800 clamp(64px, 11.4vw, 146px)/.86 var(--display); letter-spacing: -.06em; }
 .retrato .retrato__rol { max-width: 30ch; margin-bottom: 28px; font-weight: 500; font-size: 20px; line-height: 1.4; }
-.retrato__hace { position: relative; z-index: 1; list-style: none; margin: 40px calc(var(--pad-x) * -1) 0; padding: 0 var(--pad-x); min-height: 74px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 44px; background: var(--navy); color: #fff; font-weight: 600; }
+.retrato .boton:not(.boton--linea) { background: var(--sky); border-color: var(--sky); color: var(--navy); }
+.retrato .boton:focus-visible { outline-color: #fff; }
+.retrato__hace { position: relative; z-index: 1; list-style: none; margin: 40px calc(var(--pad-x) * -1) 0; padding: 0 var(--pad-x); min-height: 74px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 44px; background: var(--sky); color: var(--navy); font-weight: 600; }
 .retrato__hace li { display: flex; align-items: center; gap: 12px; }
-.retrato__hace .ico { width: 26px; height: 26px; color: var(--sky); }
+.retrato__hace .ico { width: 26px; height: 26px; }
 .manifiesto { padding: 72px var(--pad-x) 68px; }
 .manifiesto h2 { font-size: clamp(36px, 6vw, 76px); line-height: .98; letter-spacing: -.045em; max-width: 15ch; }
 .manifiesto p { margin: 26px 0 0; font-size: 18px; color: var(--muted); max-width: 50ch; }
@@ -1056,8 +1059,9 @@ a.sec__fila::after { transform: rotate(-45deg); }
 .camino p { margin: 0; font-size: 15.5px; color: var(--muted); }
 
 @media (max-width: 1040px) {
-  .retrato { min-height: 540px; }
+  .retrato { --hx: 22%; --hy: calc(74px + 29vw); --hr: 50vw; min-height: 540px; }
   .retrato__foto { width: 44%; right: 0; }
+  .retrato__alas { width: 600px; height: 600px; }
   .retrato__txt { max-width: 56%; }
   .trio article { width: 210px; height: 210px; margin: 0 -8px; }
   .js .trio .activa { width: 330px; height: 330px; }
@@ -1083,7 +1087,7 @@ a.sec__fila::after { transform: rotate(-45deg); }
   .ajustes li { padding-left: var(--pad-x); }
 }
 @media (max-width: 720px) {
-  .retrato { padding-top: 32px; min-height: 0; }
+  .retrato { --hx: 50%; --hy: calc(150px + min(210px, 55vw)); --hr: 340px; padding-top: 32px; min-height: 0; }
   .retrato__txt { max-width: none; }
   .retrato h1 { font-size: clamp(60px, 19.5vw, 120px); margin: 8px 0 14px; }
   .retrato .retrato__rol { font-size: 17px; margin-bottom: 20px; }
