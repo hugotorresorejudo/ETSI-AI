@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/etsiai.css">
+<link rel="stylesheet" href="/assets/etsiai.css?v=20261228c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -37,58 +37,62 @@
     <details class="menu"><summary>Menú</summary><nav aria-label="Principal (móvil)"><a href="/">Inicio</a><a href="/quienes-somos/">Quiénes somos</a><a href="/proposito/">Propósito</a><a href="/recursos/">Recursos</a><a href="/examenes/">Exámenes</a><a href="/metodologia/" aria-current="page">Metodología</a><a href="/participa/">Participa</a><a href="/participa/">Únete a la comunidad</a></nav></details>
   </div>
 </header>
-<div class="marco" id="contenido">
-  <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a><span class="sl" aria-hidden="true">/</span><span aria-current="page">Metodología</span></nav>
-  <section class="seccion lema">
-    <p class="etq" style="font-size:12px;letter-spacing:.14em">Metodología</p>
-    <p>Cómo hacemos <em>lo que publicamos</em>.</p>
-    <small>Un recurso de estudio solo sirve si te puedes fiar de él. Por eso todo el material del Lab sigue el mismo proceso y los mismos criterios, estén hechos a mano o con ayuda de IA.</small>
-  </section>
-
-  <section class="seccion">
-    <div class="cab"><p class="etq">Proceso editorial</p><h2>Cinco pasos antes de <em>publicar</em>.</h2><p>Ningún recurso sale sin pasar por todos.</p></div>
-    <div class="ruta" style="margin-top:48px"><div><b>Paso 1</b><h3>Elegir qué hace falta</h3><p>Priorizamos las asignaturas con examen más próximo y los temas que más cuestan.</p></div><div><b>Paso 2</b><h3>Redactar</h3><p>Con palabras propias, a partir de lo visto en clase. Los problemas tipo examen se escriben nuevos; si un test recoge preguntas de cursos anteriores, lo indica en su fuente.</p></div><div><b>Paso 3</b><h3>Verificar</h3><p>Unidades, análisis dimensional, órdenes de magnitud y comparación con la fuente o con un caso conocido.</p></div><div><b>Paso 4</b><h3>Revisar</h3><p>Una segunda persona repasa el material. Si un profesor colabora en la asignatura, también lo revisa.</p></div><div><b>Paso 5</b><h3>Publicar y corregir</h3><p>Se publica con su fuente y se corrige cuando alguien encuentra una errata.</p></div></div>
-  </section>
-
-  <section class="seccion">
-    <div class="cab"><p class="etq">Criterios de calidad</p><h2>Lo que comprobamos <em>siempre</em>.</h2><p>Si un recurso no cumple alguno, no se publica.</p></div>
-    <div class="celdas celdas--3">
-      <div><span class="ic"></span><h3>Coherencia física</h3><p>Unidades correctas de principio a fin y resultados con un orden de magnitud razonable.</p></div>
-      <div><span class="ic"></span><h3>Fuente visible</h3><p>Cada pregunta, ejercicio o dato indica de dónde sale para que puedas contrastarlo.</p></div>
-      <div><span class="ic"></span><h3>Redacción propia</h3><p>No copiamos diapositivas ni apuntes. Cuando un recurso se apoya en exámenes o cuestionarios anteriores, lo dice en su fuente.</p></div>
-      <div><span class="ic"></span><h3>Claridad</h3><p>Frases cortas, notación consistente y cada paso explicado, no solo el resultado.</p></div>
-      <div><span class="ic"></span><h3>IA declarada</h3><p>Si algo se ha generado con IA, lo decimos y explicamos cómo se ha revisado.</p></div>
-      <div><span class="ic"></span><h3>Mejora continua</h3><p>Cada errata que nos llega se corrige y se tiene en cuenta en el siguiente recurso.</p></div>
+<div class="marco portada" id="contenido">
+  <section class="seccion compara">
+    <h1>La IA propone. <em>Nosotros comprobamos</em>.</h1>
+    <p>Arrastra para ver qué cambia entre el borrador y lo que publicamos.</p>
+    <div class="compara__caja">
+      <div class="hoja compara__despues"><div class="hoja__cab"><span class="hoja__sello">Publicado</span></div><p>Una caldera consume 10 kWh de gas y entrega 9 kWh de calor. ¿Qué rendimiento tiene?</p><p class="compara__res">η = 9 / 10 = <mark>90 %</mark></p><ul><li>Fuente: Tema 2, calderas</li><li>Hecho con IA y revisado</li></ul></div>
+      <div class="hoja compara__antes"><div class="hoja__cab"><span class="hoja__sello">Borrador de la IA</span></div><p>Una caldera consume 10 kWh de gas y entrega 9 kWh de calor. ¿Qué rendimiento tiene?</p><p class="compara__res">η = 10 / 9 = <mark>111 %</mark></p><ul><li>Fuente: sin indicar</li><li>Sin revisar</li></ul></div>
+      <span class="compara__asa" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="55" aria-label="Comparar el borrador con la versión publicada" hidden>
+    </div>
+    <div class="compara__pie">
+      <p><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg>La IA</b>Redacta borradores, propone preguntas y genera audios.</p>
+      <p><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l2 2 3.4-3.8"/></svg>Nosotros</b>Rehacemos las cuentas, contrastamos la fuente y leemos página a página.</p>
     </div>
   </section>
 
-  <section class="seccion">
-    <div class="texto">
-      <h2>Cómo usamos <em>la IA</em></h2>
-      <div class="cuerpo">
-        <p>Usamos la IA, sobre todo Claude, como ayudante: para proponer preguntas a partir de nuestros apuntes, revisar redacciones, comprobar cálculos o generar audios de repaso. Nunca publicamos lo que devuelve sin verificarlo.</p>
-        <p>El material del repositorio (guías, apuntes, formularios, ejercicios y simulacros) lo elabora Claude a partir de los contenidos de cada asignatura. Los ejercicios son siempre nuevos, sus cifras se recalculan con código y cada documento se compila y se revisa página a página antes de publicarse.</p>
-        <p class="sec">Si quieres saber cómo aplicar el mismo criterio a tu forma de estudiar, lee nuestra <a href="/uso-responsable-ia/">guía de uso responsable de la IA</a>.</p>
+  <section class="seccion banco-pruebas" aria-labelledby="juego-h">
+    <h2 id="juego-h">¿Tú lo <em>publicarías</em>?</h2>
+    <p>Todo pasa cuatro controles. Prueba a hacer de revisor.</p>
+    <div class="banco-pruebas__mesa">
+      <ul class="controles">
+        <li data-c="cifras"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.500h.01M12 16.500h.01M15.5 16.500h.01"/></svg><b>Cifras y unidades</b><span>Todo cuadra al rehacerlo.</span></li>
+        <li data-c="fuente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><b>Fuente</b><span>Sabes de dónde sale.</span></li>
+      </ul>
+      <div class="juego">
+        <div class="hoja">
+          <div class="hoja__cab"><b id="j-tit">Consumo de una bomba</b><span class="hoja__sello" id="j-sello">Ejemplo</span></div>
+          <div class="juego__txt"><p id="j-txt">Una bomba de 2 kW funciona 3 horas. ¿Qué energía consume?</p><p class="juego__res" id="j-res">2 kW × 3 h = 6 kW</p></div>
+          <dl class="juego__datos"><div><dt>Fuente</dt><dd id="j-fuente">Tema 1, potencia y energía</dd></div><div><dt>Redacción</dt><dd id="j-propia">Propia</dd></div><div><dt>IA</dt><dd id="j-ia">Hecho con IA y revisado</dd></div></dl>
+        </div>
+        <p class="juego__msg" id="j-msg" aria-live="polite">La energía se mide en kWh: son 6 kWh, no 6 kW. Se devuelve.</p>
+        <div class="juego__pie" hidden>
+          <button type="button" class="boton boton--linea" data-v="no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Devolver</button>
+          <button type="button" class="boton" data-v="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Publicar</button>
+          <button type="button" class="boton" id="j-sig" hidden>Siguiente</button>
+        </div>
+        <p class="juego__n" id="j-n"></p>
       </div>
+      <ul class="controles">
+        <li data-c="propia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19zM14 7l3 3"/></svg><b>Redacción propia</b><span>Escrito de nuevo, sin copiar.</span></li>
+        <li data-c="ia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M12 9.500v5M9.5 12h5"/></svg><b>IA declarada</b><span>Si la ha usado, lo dice.</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="seccion">
-    <div class="texto">
-      <h2>Propiedad <em>intelectual</em></h2>
-      <div class="cuerpo">
-        <p>Las asignaturas, temarios y exámenes son de sus profesores y de la universidad. Nuestro material se basa en lo visto en clase, está redactado de nuevo y no reproduce diapositivas ni exámenes oficiales.</p>
-        <p class="sec">Si eres autor de algún material y crees que algo de lo que publicamos lo reproduce, escríbenos (<a href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener">LinkedIn del Lab ↗</a>) y lo retiramos mientras lo revisamos.</p>
-      </div>
-    </div>
+  <section class="seccion entra" aria-label="Qué material entra en el Lab">
+    <h2>Entra</h2>
+    <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Temario explicado de nuevo</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Ejercicios nuevos</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.5"/></svg>Exámenes modelo</li></ul>
+    <h2>No entra</h2>
+    <ul class="entra__no"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Diapositivas de los profesores</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Apuntes copiados</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Exámenes oficiales sin permiso</li></ul>
+    <p>¿Eres autor y crees que algo reproduce tu material? <a href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener">Escríbenos</a> y lo retiramos mientras lo revisamos.</p>
   </section>
 
-  <section class="seccion cta-band">
-    <img src="/assets/brand/simbolo-mono-blanco.svg" alt="">
-    <div class="cta-band__in">
-      <h2>¿Ves algo que <em>mejorar</em>?</h2>
-      <div><p>Erratas, dudas o propuestas sobre cómo trabajamos: todo nos ayuda a hacerlo mejor.</p><div class="row"><a class="pill pill--sky" href="https://www.linkedin.com/company/etsi-ai-open-lab" target="_blank" rel="noopener">Escríbenos</a><a class="pill pill--ghost" href="/participa/">Participa</a></div></div>
-    </div>
+  <section class="seccion fila-final">
+    <h2>¿Has visto una errata?</h2>
+    <div class="botones"><a class="boton" href="mailto:htorresorejudo@gmail.com?subject=Errata%20en%20etsiai.es"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Avísanos</a><a class="boton boton--linea" href="/uso-responsable-ia/">Guía para usar bien la IA <span aria-hidden="true">→</span></a></div>
   </section>
 </div>
 <footer class="pie">
@@ -126,5 +130,6 @@
     </div>
   </div>
 </footer>
+<script src="/assets/metodologia.js" defer></script>
 </body>
 </html>
